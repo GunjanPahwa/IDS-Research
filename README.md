@@ -67,12 +67,14 @@ The primary evaluation across all 6 datasets is performed on the **Common-5** ca
 
 | Dataset | Native Features | Common-5 Features (Primary) | Common-5 Accuracy |
 | :--- | :---: | :---: | :---: |
-| **KDD99** | **99.99%** | 99.92% | 99.92% |
-| **NSL-KDD** | 79.02% | **83.27%** | 83.27% |
-| **UNSW-NB15** | **90.99%** | 90.41% | 90.41% |
+| **KDD99** | **100.00%** | 99.95% | 99.95% |
+| **NSL-KDD** | 79.09% | **83.98%** | 83.98% |
+| **UNSW-NB15** | **90.93%** | 90.62% | 90.62% |
 | **CIC-IDS2017** | **99.89%** | 98.59% | 98.59% |
 | **CSE-CIC-IDS2018** | **97.96%** | 95.98% | 95.98% |
 | **UWF-ZeekData24** | **99.88%** | 99.61% | 99.61% |
+
+*KDD99, NSL-KDD and UNSW-NB15 rows were regenerated with the corrected pipeline; the CIC-IDS2017, CSE-CIC-IDS2018 and UWF-ZeekData24 rows are from the earlier run and are pending re-run.*
 
 #### Two-Stage Cascaded vs. Unified Single-Stage Performance (Common-5 Canonical Space)
 
@@ -80,24 +82,25 @@ The primary evaluation across all 6 datasets is performed on the **Common-5** ca
 
 | Dataset | Model Architecture | Macro Precision | Macro Recall | Macro F1-Score | Weighted F1-Score | Overall Accuracy | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **KDD99** | Two-Stage Cascaded | 0.7734 | 0.5949 | 0.6536 | 0.9931 | 99.41% | ✓ Reproduced |
-| **KDD99** | Unified Single-Stage | **0.9707** | **0.8114** | **0.8606** | **0.9931** | **99.41%** | ✓ Reproduced |
-| **NSL-KDD** | Two-Stage Cascaded | **0.5106** | **0.3434** | **0.3767** | **0.7239** | **75.57%** | ✓ Reproduced |
-| **NSL-KDD** | Unified Single-Stage | 0.5056 | 0.3191 | 0.3494 | 0.7061 | 74.21% | ✓ Reproduced |
-| **UNSW-NB15** | Two-Stage Cascaded | **0.7095** | **0.5501** | **0.5476** | **0.7902** | **80.33%** | ✓ Reproduced |
-| **UNSW-NB15** | Unified Single-Stage | 0.6513 | 0.5275 | 0.5336 | 0.7720 | 78.38% | ✓ Reproduced |
-| **CIC-IDS2017** | Two-Stage Cascaded | — | — | — | — | — | Not reproduced (no raw data) |
-| **CIC-IDS2017** | Unified Single-Stage | — | — | — | — | — | Not reproduced (no raw data) |
-| **CSE-CIC-IDS2018** | Two-Stage Cascaded | — | — | — | — | — | Not reproduced (no raw data) |
-| **CSE-CIC-IDS2018** | Unified Single-Stage | — | — | — | — | — | Not reproduced (no raw data) |
-| **UWF-ZeekData24** | Two-Stage Cascaded | — | — | — | — | — | Not reproduced (no raw data) |
-| **UWF-ZeekData24** | Unified Single-Stage | — | — | — | — | — | Not reproduced (no raw data) |
+| **KDD99** | Two-Stage Cascaded | **0.6705** | 0.6466 | 0.5768 | 0.8654 | **78.16%** | ✓ Reproduced |
+| **KDD99** | Unified Single-Stage | 0.5767 | **0.8064** | **0.5898** | 0.8651 | 78.12% | ✓ Reproduced |
+| **NSL-KDD** | Two-Stage Cascaded | 0.4588 | 0.2893 | 0.3179 | 0.6827 | 71.78% | ✓ Reproduced |
+| **NSL-KDD** | Unified Single-Stage | **0.4882** | **0.3289** | **0.3633** | **0.7025** | **73.01%** | ✓ Reproduced |
+| **UNSW-NB15** | Two-Stage Cascaded | **0.5763** | **0.6518** | **0.5836** | **0.8002** | **77.96%** | ✓ Reproduced |
+| **UNSW-NB15** | Unified Single-Stage | 0.5178 | 0.6371 | 0.5370 | 0.7559 | 73.18% | ✓ Reproduced |
+| **CIC-IDS2017** | Two-Stage Cascaded | — | — | — | — | — | Pending re-run |
+| **CIC-IDS2017** | Unified Single-Stage | — | — | — | — | — | Pending re-run |
+| **CSE-CIC-IDS2018** | Two-Stage Cascaded | — | — | — | — | — | Pending re-run |
+| **CSE-CIC-IDS2018** | Unified Single-Stage | — | — | — | — | — | Pending re-run |
+| **UWF-ZeekData24** | Two-Stage Cascaded | — | — | — | — | — | Pending re-run |
+| **UWF-ZeekData24** | Unified Single-Stage | — | — | — | — | — | Pending re-run |
 
 > **Notes on Reproduction**:
-> - **Reproduced Datasets**: Evaluated on full test splits (`UNSW_NB15_testing-set.csv`, `KDDTest+.txt`, `kddcup.data` 80/20 test split with `random_state=42`) using pre-trained offline models in `models/`.
-> - **Unreproduced Datasets**: Raw data files for `CIC-IDS2017`, `CSE-CIC-IDS2018`, and `UWF-ZeekData24` are absent from the local repository; live metrics could not be computed.
+> - **Regenerated datasets** (`KDD99`, `NSL-KDD`, `UNSW-NB15`): preprocessing, Stage 1, Stage 2 and unified models were re-run with `python src/train_and_evaluate.py --datasets kdd99 nsl-kdd unsw-nb15` using balanced class weights (all three models), unscaled Common-5/Common-7 features and the corrected NSL-KDD label mapping. Unified metrics were re-computed from the saved models by `scripts/headline_results.py` (output in `results/headline_results.json`, identical to `results/model_benchmarks.json`). KDD99 uses the stratified 80/20 split (`random_state=42`) that preprocessing uses; earlier README values came from an unstratified split and are superseded.
+> - **Pending re-run** (`CIC-IDS2017`, `CSE-CIC-IDS2018`, `UWF-ZeekData24`): raw data is available locally, but these datasets have not yet been regenerated under the corrected pipeline, so no numbers are reported for them here.
+> - **Overlap caveat**: `scripts/headline_results.py` finds that 95.40% of KDD99 test rows have a Common-5 feature vector that also occurs in train.
 
-*Finding*: On the 3 reproduced datasets (`KDD99`, `NSL-KDD`, `UNSW-NB15`), Two-Stage Cascaded and Unified Single-Stage architectures achieve comparable performance on the Common-5 feature space. For `KDD99`, Unified achieves higher Macro F1 (`0.8606` vs `0.6536`), whereas for `NSL-KDD` and `UNSW-NB15`, Two-Stage Cascaded achieves slightly higher Macro F1 (`0.3767` vs `0.3494` on NSL-KDD; `0.5476` vs `0.5336` on UNSW-NB15).
+*Finding*: On the 3 regenerated datasets, Two-Stage Cascaded and Unified Single-Stage architectures achieve comparable Macro F1 on the Common-5 feature space, and the sign of the difference is not consistent across datasets. Unified is ahead on `KDD99` (`0.5898` vs `0.5768`) and `NSL-KDD` (`0.3633` vs `0.3179`), whereas Two-Stage is ahead on `UNSW-NB15` (`0.5836` vs `0.5370`). These are single-run differences without confidence intervals and should not be read as a stable ranking.
 
 ---
 

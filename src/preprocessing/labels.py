@@ -48,10 +48,15 @@ class LabelProcessingError(ValueError):
     """Raised when a label cannot be processed under the configured policy."""
 
 
+class UnknownLabelError(LabelProcessingError):
+    """Raised when a raw label has no entry in data/label_mapping.csv."""
+
+
 def normalize_cic2017_web_attack_label(label: str) -> str:
     """Normalize corrupted Web Attack separators (U+FFFD / en-dash) to ASCII hyphen."""
     text = str(label).strip()
-    text = re.sub(r"\s[\u2013\u2014\ufffd\u00ad]\s", " - ", text)
+    # "ï¿½" is how U+FFFD appears when the CSV is read as latin-1.
+    text = re.sub(r"\s(?:[\u2013\u2014\ufffd\u00ad]|\u00ef\u00bf\u00bd)\s", " - ", text)
     text = re.sub(r"\s+", " ", text)
     return text
 
@@ -132,23 +137,26 @@ class BinaryLabelProcessor:
             elif lbl_str in {"1", "True"}:
                 std_lbl = "Other"
             else:
-                std_lbl = "Other"
+                raise UnknownLabelError(
+                    f"Label {lbl_str!r} for dataset {ds_family} is not in the label mapping."
+                )
 
         return 0 if std_lbl == "BENIGN" else 1
 
     def process_series(self, series: pd.Series, dataset_name: str) -> tuple[np.ndarray, np.ndarray]:
-        """Return (y_binary, keep_mask). keep_mask False where rows should be dropped."""
-        values = []
-        keep = []
-        for val in series:
-            binary = self.to_binary(val, dataset_name)
-            if binary is None:
-                keep.append(False)
-                values.append(np.nan)
-            else:
-                keep.append(True)
-                values.append(binary)
-        return np.array(values, dtype=float), np.array(keep, dtype=bool)
+        """Return (y_binary, keep_mask). keep_mask False where rows should be dropped.
+
+        Vectorized: the scalar rule runs once per unique label value, then results are broadcast.
+        """
+        codes, uniques = pd.factorize(series, use_na_sentinel=False)
+        unique_vals = np.full(len(uniques), np.nan, dtype=float)
+        unique_keep = np.zeros(len(uniques), dtype=bool)
+        for i, label in enumerate(uniques):
+            binary = self.to_binary(label, dataset_name)
+            if binary is not None:
+                unique_vals[i] = binary
+                unique_keep[i] = True
+        return unique_vals[codes], unique_keep[codes]
 
 
 class MulticlassLabelProcessor:
@@ -206,7 +214,11 @@ class MulticlassLabelProcessor:
             if lbl_str == "Normal":
                 return "BENIGN"
             std = self.lookup.get((ds_family, lbl_str))
-            return std if std is not None else lbl_str
+            if std is None:
+                raise UnknownLabelError(
+                    f"Label {lbl_str!r} for dataset {ds_family} is not in the label mapping."
+                )
+            return std
 
         lbl_str = apply_label_aliases(ds_family, label_val)
         std_lbl = self.lookup.get((ds_family, lbl_str))
@@ -217,7 +229,9 @@ class MulticlassLabelProcessor:
         lbl_lower = lbl_str.lower()
         if lbl_lower in BENIGN_KEYWORDS:
             return "BENIGN"
-        return "Other"
+        raise UnknownLabelError(
+            f"Label {lbl_str!r} for dataset {ds_family} is not in the label mapping."
+        )
 
     def process_dataframe(
         self,
@@ -225,20 +239,31 @@ class MulticlassLabelProcessor:
         dataset_name: str,
         multiclass_col: str = "label",
     ) -> tuple[np.ndarray, np.ndarray]:
-        values = []
-        keep = []
-        for idx, val in df[multiclass_col].items():
-            row = df.loc[idx]
+        """Vectorized: the scalar rule runs once per unique (label[, UWF tactic/technique/binary]) combination."""
+        n = len(df)
+        if n == 0:
+            return np.array([], dtype=object), np.array([], dtype=bool)
+
+        key_cols = [multiclass_col]
+        if get_dataset_family(dataset_name) == "UWF ZeekData":
+            key_cols += [
+                c for c in ("label_tactic", "label_technique", "label_binary")
+                if c in df.columns and c != multiclass_col
+            ]
+        group_ids = df[key_cols].groupby(key_cols, sort=False, dropna=False).ngroup().to_numpy()
+        _, first_pos = np.unique(group_ids, return_index=True)
+
+        unique_vals = np.empty(len(first_pos), dtype=object)
+        unique_keep = np.zeros(len(first_pos), dtype=bool)
+        for g, pos in enumerate(first_pos):
+            row = df.iloc[pos]
             try:
-                std = self.to_standard(val, dataset_name, row=row)
+                std = self.to_standard(row[multiclass_col], dataset_name, row=row)
+            except UnknownLabelError:
+                raise
             except LabelProcessingError:
-                keep.append(False)
-                values.append(None)
-                continue
-            if std is None:
-                keep.append(False)
-                values.append(None)
-            else:
-                keep.append(True)
-                values.append(std)
-        return np.array(values, dtype=object), np.array(keep, dtype=bool)
+                std = None
+            if std is not None:
+                unique_vals[g] = std
+                unique_keep[g] = True
+        return unique_vals[group_ids], unique_keep[group_ids]

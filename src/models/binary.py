@@ -10,24 +10,29 @@ from xgboost import XGBClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 
+from src.models.weights import DEFAULT_WEIGHT_SCHEME, class_sample_weight
+
 
 class Stage1BinaryClassifier:
     """Stage 1 Binary Classifier (0 = BENIGN, 1 = ATTACK).
     
-    Supports loss-gradient class weighting (scale_pos_weight) for XGBoost to handle class imbalance.
+    Handles class imbalance with sample weights (default: square-root balanced, see
+    src/models/weights.py); ``class_weight`` selects "none", "balanced" or "sqrt_balanced".
     """
 
-    def __init__(self, model_type: str = "xgboost", params: Optional[dict[str, Any]] = None):
+    def __init__(
+        self,
+        model_type: str = "xgboost",
+        params: Optional[dict[str, Any]] = None,
+        class_weight: str = DEFAULT_WEIGHT_SCHEME,
+    ):
+        self.class_weight = class_weight
         self.model_type = model_type.lower()
         self.params = params or {}
         self.model: Any = None
         self.is_fitted = False
 
     def _init_model(self, y_train: np.ndarray):
-        n_neg = int((y_train == 0).sum())
-        n_pos = int((y_train == 1).sum())
-        spw = round(n_neg / n_pos, 4) if n_pos > 0 else 1.0
-
         if self.model_type == "xgboost":
             default_params = dict(
                 n_estimators=200,
@@ -38,7 +43,6 @@ class Stage1BinaryClassifier:
                 random_state=42,
                 eval_metric="logloss",
                 verbosity=0,
-                scale_pos_weight=spw,
             )
             default_params.update(self.params)
             self.model = XGBClassifier(**default_params)
@@ -46,7 +50,6 @@ class Stage1BinaryClassifier:
             default_params = dict(
                 n_estimators=100,
                 max_depth=15,
-                class_weight="balanced",
                 n_jobs=-1,
                 random_state=42,
             )
@@ -55,7 +58,6 @@ class Stage1BinaryClassifier:
         elif self.model_type == "logistic_regression":
             default_params = dict(
                 max_iter=500,
-                class_weight="balanced",
                 random_state=42,
                 n_jobs=-1,
             )
@@ -66,7 +68,7 @@ class Stage1BinaryClassifier:
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> Stage1BinaryClassifier:
         self._init_model(y)
-        self.model.fit(X, y)
+        self.model.fit(X, y, sample_weight=class_sample_weight(y, self.class_weight))
         self.is_fitted = True
         return self
 

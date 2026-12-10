@@ -9,6 +9,13 @@ from sklearn.preprocessing import LabelEncoder
 from xgboost import XGBClassifier
 from sklearn.ensemble import RandomForestClassifier
 
+from src.models.weights import DEFAULT_WEIGHT_SCHEME, class_sample_weight
+
+
+def _fit_weighted(model: Any, X: np.ndarray, y_encoded: np.ndarray, class_weight: str) -> None:
+    """Fit with class sample weights (default: square-root balanced)."""
+    model.fit(X, y_encoded, sample_weight=class_sample_weight(y_encoded, class_weight))
+
 
 class Stage2MultiClassClassifier:
     """Stage 2 Multi-class Attack-Type Classifier.
@@ -17,7 +24,13 @@ class Stage2MultiClassClassifier:
     Maps multi-class string attack labels to integer codes using LabelEncoder.
     """
 
-    def __init__(self, model_type: str = "xgboost", params: Optional[dict[str, Any]] = None):
+    def __init__(
+        self,
+        model_type: str = "xgboost",
+        params: Optional[dict[str, Any]] = None,
+        class_weight: str = DEFAULT_WEIGHT_SCHEME,
+    ):
+        self.class_weight = class_weight
         self.model_type = model_type.lower()
         self.params = params or {}
         self.label_encoder = LabelEncoder()
@@ -45,7 +58,6 @@ class Stage2MultiClassClassifier:
             default_params = dict(
                 n_estimators=100,
                 max_depth=15,
-                class_weight="balanced",
                 n_jobs=-1,
                 random_state=42,
             )
@@ -54,7 +66,7 @@ class Stage2MultiClassClassifier:
         else:
             raise ValueError(f"Unsupported model_type: {self.model_type}")
 
-        self.model.fit(X_attack, y_encoded)
+        _fit_weighted(self.model, X_attack, y_encoded, self.class_weight)
         self.is_fitted = True
         return self
 
@@ -76,7 +88,13 @@ class UnifiedSingleStageClassifier:
     Classifies 'BENIGN' + all specific attack categories in a single model pass.
     """
 
-    def __init__(self, model_type: str = "xgboost", params: Optional[dict[str, Any]] = None):
+    def __init__(
+        self,
+        model_type: str = "xgboost",
+        params: Optional[dict[str, Any]] = None,
+        class_weight: str = DEFAULT_WEIGHT_SCHEME,
+    ):
+        self.class_weight = class_weight
         self.model_type = model_type.lower()
         self.params = params or {}
         self.label_encoder = LabelEncoder()
@@ -104,7 +122,6 @@ class UnifiedSingleStageClassifier:
             default_params = dict(
                 n_estimators=100,
                 max_depth=15,
-                class_weight="balanced",
                 n_jobs=-1,
                 random_state=42,
             )
@@ -113,7 +130,7 @@ class UnifiedSingleStageClassifier:
         else:
             raise ValueError(f"Unsupported model_type: {self.model_type}")
 
-        self.model.fit(X, y_encoded)
+        _fit_weighted(self.model, X, y_encoded, self.class_weight)
         self.is_fitted = True
         return self
 
