@@ -1,0 +1,1439 @@
+{
+ "dataset": "uwf_zeekdata",
+ "feature_space": "Common-5",
+ "scheme": "sqrt_balanced",
+ "cells": {
+  "(none)": {
+   "stage1": {
+    "accuracy": 0.996102,
+    "precision": 0.996525,
+    "recall": 0.995603,
+    "f1": 0.996064,
+    "confusion_matrix": [
+     [
+      190969,
+      653
+     ],
+     [
+      827,
+      187274
+     ]
+    ],
+    "roc_auc": 0.999889,
+    "fpr": 0.003408,
+    "fnr": 0.004397
+   },
+   "cascaded": {
+    "accuracy": 0.992136,
+    "macro_precision": 0.868585,
+    "macro_recall": 0.845937,
+    "macro_f1": 0.855165,
+    "weighted_precision": 0.991742,
+    "weighted_recall": 0.992136,
+    "weighted_f1": 0.991899,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190969,
+      0,
+      0,
+      16,
+      637
+     ],
+     [
+      0,
+      174111,
+      0,
+      1,
+      125
+     ],
+     [
+      0,
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      6,
+      7,
+      0,
+      468,
+      849
+     ],
+     [
+      821,
+      39,
+      0,
+      483,
+      10238
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.995688,
+      "recall": 0.996592,
+      "f1": 0.99614,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.999724,
+      "recall": 0.999277,
+      "f1": 0.999501,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.483471,
+      "recall": 0.35188,
+      "f1": 0.407311,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.864039,
+      "recall": 0.884034,
+      "f1": 0.873922,
+      "support": 11581
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.991494,
+    "macro_precision": 0.867433,
+    "macro_recall": 0.846484,
+    "macro_f1": 0.852454,
+    "weighted_precision": 0.991422,
+    "weighted_recall": 0.991494,
+    "weighted_f1": 0.99132,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190423,
+      0,
+      0,
+      13,
+      1186
+     ],
+     [
+      0,
+      174101,
+      0,
+      1,
+      135
+     ],
+     [
+      0,
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      4,
+      4,
+      0,
+      436,
+      886
+     ],
+     [
+      573,
+      26,
+      0,
+      400,
+      10582
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.996979,
+      "recall": 0.993743,
+      "f1": 0.995358,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.999816,
+      "recall": 0.999219,
+      "f1": 0.999518,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.512941,
+      "recall": 0.32782,
+      "f1": 0.4,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.82743,
+      "recall": 0.913738,
+      "f1": 0.868445,
+      "support": 11581
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.991967,
+    "macro_precision": 0.852632,
+    "macro_recall": 0.826184,
+    "macro_f1": 0.836441,
+    "weighted_precision": 0.991147,
+    "weighted_recall": 0.991967,
+    "weighted_f1": 0.991454,
+    "labels": [
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      174111,
+      0,
+      1,
+      125
+     ],
+     [
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      7,
+      0,
+      469,
+      854
+     ],
+     [
+      39,
+      0,
+      483,
+      11059
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 379723,
+   "dropped_columns": [],
+   "n_features": 17
+  },
+  "duration": {
+   "stage1": {
+    "accuracy": 0.970228,
+    "precision": 0.998787,
+    "recall": 0.941042,
+    "f1": 0.969055,
+    "confusion_matrix": [
+     [
+      191407,
+      215
+     ],
+     [
+      11090,
+      177011
+     ]
+    ],
+    "roc_auc": 0.99791,
+    "fpr": 0.001122,
+    "fnr": 0.058958
+   },
+   "cascaded": {
+    "accuracy": 0.970202,
+    "macro_precision": 0.967436,
+    "macro_recall": 0.688731,
+    "macro_f1": 0.739657,
+    "weighted_precision": 0.96993,
+    "weighted_recall": 0.970202,
+    "weighted_f1": 0.962411,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      191407,
+      0,
+      0,
+      0,
+      215
+     ],
+     [
+      1099,
+      173137,
+      0,
+      1,
+      0
+     ],
+     [
+      2,
+      0,
+      951,
+      0,
+      0
+     ],
+     [
+      1027,
+      0,
+      0,
+      303,
+      0
+     ],
+     [
+      8962,
+      0,
+      0,
+      9,
+      2610
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.945234,
+      "recall": 0.998878,
+      "f1": 0.971316,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 1.0,
+      "recall": 0.993687,
+      "f1": 0.996833,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.968051,
+      "recall": 0.22782,
+      "f1": 0.368837,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.923894,
+      "recall": 0.225369,
+      "f1": 0.362349,
+      "support": 11581
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.959294,
+    "macro_precision": 0.879886,
+    "macro_recall": 0.829825,
+    "macro_f1": 0.785682,
+    "weighted_precision": 0.982462,
+    "weighted_recall": 0.959294,
+    "weighted_f1": 0.965953,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      178302,
+      0,
+      0,
+      0,
+      13320
+     ],
+     [
+      0,
+      173138,
+      0,
+      0,
+      1099
+     ],
+     [
+      0,
+      0,
+      951,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      303,
+      1027
+     ],
+     [
+      0,
+      0,
+      0,
+      9,
+      11572
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 1.0,
+      "recall": 0.930488,
+      "f1": 0.963993,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 1.0,
+      "recall": 0.993692,
+      "f1": 0.996836,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.971154,
+      "recall": 0.22782,
+      "f1": 0.369062,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.428275,
+      "recall": 0.999223,
+      "f1": 0.59957,
+      "support": 11581
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.988634,
+    "macro_precision": 0.953181,
+    "macro_recall": 0.804658,
+    "macro_f1": 0.820023,
+    "weighted_precision": 0.990211,
+    "weighted_recall": 0.988634,
+    "weighted_f1": 0.987394,
+    "labels": [
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      173137,
+      0,
+      1,
+      1099
+     ],
+     [
+      0,
+      951,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      303,
+      1027
+     ],
+     [
+      0,
+      0,
+      9,
+      11572
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 379723,
+   "dropped_columns": [
+    "duration"
+   ],
+   "n_features": 16
+  },
+  "src_bytes": {
+   "stage1": {
+    "accuracy": 0.996102,
+    "precision": 0.996525,
+    "recall": 0.995603,
+    "f1": 0.996064,
+    "confusion_matrix": [
+     [
+      190969,
+      653
+     ],
+     [
+      827,
+      187274
+     ]
+    ],
+    "roc_auc": 0.999889,
+    "fpr": 0.003408,
+    "fnr": 0.004397
+   },
+   "cascaded": {
+    "accuracy": 0.992134,
+    "macro_precision": 0.868485,
+    "macro_recall": 0.845727,
+    "macro_f1": 0.855024,
+    "weighted_precision": 0.99174,
+    "weighted_recall": 0.992134,
+    "weighted_f1": 0.991897,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190969,
+      0,
+      0,
+      16,
+      637
+     ],
+     [
+      0,
+      174111,
+      0,
+      1,
+      125
+     ],
+     [
+      0,
+      2,
+      950,
+      1,
+      0
+     ],
+     [
+      6,
+      7,
+      0,
+      468,
+      849
+     ],
+     [
+      821,
+      39,
+      0,
+      483,
+      10238
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.995688,
+      "recall": 0.996592,
+      "f1": 0.99614,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.999724,
+      "recall": 0.999277,
+      "f1": 0.999501,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.996852,
+      "f1": 0.998424,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.482972,
+      "recall": 0.35188,
+      "f1": 0.407134,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.864039,
+      "recall": 0.884034,
+      "f1": 0.873922,
+      "support": 11581
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.991494,
+    "macro_precision": 0.867433,
+    "macro_recall": 0.846484,
+    "macro_f1": 0.852454,
+    "weighted_precision": 0.991422,
+    "weighted_recall": 0.991494,
+    "weighted_f1": 0.99132,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190423,
+      0,
+      0,
+      13,
+      1186
+     ],
+     [
+      0,
+      174101,
+      0,
+      1,
+      135
+     ],
+     [
+      0,
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      3,
+      5,
+      0,
+      436,
+      886
+     ],
+     [
+      573,
+      26,
+      0,
+      400,
+      10582
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.996984,
+      "recall": 0.993743,
+      "f1": 0.995361,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.99981,
+      "recall": 0.999219,
+      "f1": 0.999515,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.512941,
+      "recall": 0.32782,
+      "f1": 0.4,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.82743,
+      "recall": 0.913738,
+      "f1": 0.868445,
+      "support": 11581
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.991962,
+    "macro_precision": 0.852503,
+    "macro_recall": 0.825922,
+    "macro_f1": 0.836264,
+    "weighted_precision": 0.991143,
+    "weighted_recall": 0.991962,
+    "weighted_f1": 0.99145,
+    "labels": [
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      174111,
+      0,
+      1,
+      125
+     ],
+     [
+      2,
+      950,
+      1,
+      0
+     ],
+     [
+      7,
+      0,
+      469,
+      854
+     ],
+     [
+      39,
+      0,
+      483,
+      11059
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 379723,
+   "dropped_columns": [
+    "src_bytes"
+   ],
+   "n_features": 16
+  },
+  "dst_bytes": {
+   "stage1": {
+    "accuracy": 0.996102,
+    "precision": 0.996525,
+    "recall": 0.995603,
+    "f1": 0.996064,
+    "confusion_matrix": [
+     [
+      190969,
+      653
+     ],
+     [
+      827,
+      187274
+     ]
+    ],
+    "roc_auc": 0.999889,
+    "fpr": 0.003408,
+    "fnr": 0.004397
+   },
+   "cascaded": {
+    "accuracy": 0.992371,
+    "macro_precision": 0.879618,
+    "macro_recall": 0.841675,
+    "macro_f1": 0.854945,
+    "weighted_precision": 0.991879,
+    "weighted_recall": 0.992371,
+    "weighted_f1": 0.992017,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190969,
+      0,
+      0,
+      10,
+      643
+     ],
+     [
+      0,
+      174112,
+      0,
+      0,
+      125
+     ],
+     [
+      0,
+      3,
+      950,
+      0,
+      0
+     ],
+     [
+      6,
+      7,
+      0,
+      426,
+      891
+     ],
+     [
+      821,
+      39,
+      0,
+      352,
+      10369
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.995688,
+      "recall": 0.996592,
+      "f1": 0.99614,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.999719,
+      "recall": 0.999283,
+      "f1": 0.999501,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.996852,
+      "f1": 0.998424,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.540609,
+      "recall": 0.320301,
+      "f1": 0.402266,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.862072,
+      "recall": 0.895346,
+      "f1": 0.878394,
+      "support": 11581
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.991494,
+    "macro_precision": 0.867553,
+    "macro_recall": 0.846276,
+    "macro_f1": 0.852386,
+    "weighted_precision": 0.991422,
+    "weighted_recall": 0.991494,
+    "weighted_f1": 0.991319,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190423,
+      0,
+      0,
+      13,
+      1186
+     ],
+     [
+      0,
+      174102,
+      0,
+      0,
+      135
+     ],
+     [
+      0,
+      3,
+      950,
+      0,
+      0
+     ],
+     [
+      3,
+      5,
+      0,
+      436,
+      886
+     ],
+     [
+      573,
+      26,
+      0,
+      400,
+      10582
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.996984,
+      "recall": 0.993743,
+      "f1": 0.995361,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.999805,
+      "recall": 0.999225,
+      "f1": 0.999515,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.996852,
+      "f1": 0.998424,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.513545,
+      "recall": 0.32782,
+      "f1": 0.400184,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.82743,
+      "recall": 0.913738,
+      "f1": 0.868445,
+      "support": 11581
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.99244,
+    "macro_precision": 0.866061,
+    "macro_recall": 0.820856,
+    "macro_f1": 0.835877,
+    "weighted_precision": 0.991397,
+    "weighted_recall": 0.99244,
+    "weighted_f1": 0.991668,
+    "labels": [
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      174112,
+      0,
+      0,
+      125
+     ],
+     [
+      3,
+      950,
+      0,
+      0
+     ],
+     [
+      7,
+      0,
+      427,
+      896
+     ],
+     [
+      39,
+      0,
+      352,
+      11190
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 379723,
+   "dropped_columns": [
+    "dst_bytes"
+   ],
+   "n_features": 16
+  },
+  "protocol": {
+   "stage1": {
+    "accuracy": 0.995718,
+    "precision": 0.995757,
+    "recall": 0.995598,
+    "f1": 0.995678,
+    "confusion_matrix": [
+     [
+      190824,
+      798
+     ],
+     [
+      828,
+      187273
+     ]
+    ],
+    "roc_auc": 0.999872,
+    "fpr": 0.004164,
+    "fnr": 0.004402
+   },
+   "cascaded": {
+    "accuracy": 0.991755,
+    "macro_precision": 0.866495,
+    "macro_recall": 0.845786,
+    "macro_f1": 0.854014,
+    "weighted_precision": 0.991422,
+    "weighted_recall": 0.991755,
+    "weighted_f1": 0.991544,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190824,
+      0,
+      0,
+      16,
+      782
+     ],
+     [
+      0,
+      174111,
+      0,
+      1,
+      125
+     ],
+     [
+      0,
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      7,
+      6,
+      0,
+      468,
+      849
+     ],
+     [
+      821,
+      39,
+      0,
+      483,
+      10238
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.99568,
+      "recall": 0.995836,
+      "f1": 0.995758,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.99973,
+      "recall": 0.999277,
+      "f1": 0.999503,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.483471,
+      "recall": 0.35188,
+      "f1": 0.407311,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.853593,
+      "recall": 0.884034,
+      "f1": 0.868547,
+      "support": 11581
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.991112,
+    "macro_precision": 0.865578,
+    "macro_recall": 0.846333,
+    "macro_f1": 0.851351,
+    "weighted_precision": 0.991138,
+    "weighted_recall": 0.991112,
+    "weighted_f1": 0.990971,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190278,
+      0,
+      0,
+      13,
+      1331
+     ],
+     [
+      0,
+      174101,
+      0,
+      1,
+      135
+     ],
+     [
+      0,
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      4,
+      4,
+      0,
+      436,
+      886
+     ],
+     [
+      573,
+      26,
+      0,
+      400,
+      10582
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.996977,
+      "recall": 0.992986,
+      "f1": 0.994977,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.999816,
+      "recall": 0.999219,
+      "f1": 0.999518,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.512941,
+      "recall": 0.32782,
+      "f1": 0.4,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.818154,
+      "recall": 0.913738,
+      "f1": 0.863308,
+      "support": 11581
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.991967,
+    "macro_precision": 0.852632,
+    "macro_recall": 0.826184,
+    "macro_f1": 0.836441,
+    "weighted_precision": 0.991147,
+    "weighted_recall": 0.991967,
+    "weighted_f1": 0.991454,
+    "labels": [
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      174111,
+      0,
+      1,
+      125
+     ],
+     [
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      7,
+      0,
+      469,
+      854
+     ],
+     [
+      39,
+      0,
+      483,
+      11059
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 379723,
+   "dropped_columns": [
+    "protocol_tcp",
+    "protocol_udp",
+    "protocol_icmp",
+    "protocol_other"
+   ],
+   "n_features": 13
+  },
+  "service": {
+   "stage1": {
+    "accuracy": 0.996102,
+    "precision": 0.996525,
+    "recall": 0.995603,
+    "f1": 0.996064,
+    "confusion_matrix": [
+     [
+      190969,
+      653
+     ],
+     [
+      827,
+      187274
+     ]
+    ],
+    "roc_auc": 0.999889,
+    "fpr": 0.003408,
+    "fnr": 0.004397
+   },
+   "cascaded": {
+    "accuracy": 0.992139,
+    "macro_precision": 0.868692,
+    "macro_recall": 0.846087,
+    "macro_f1": 0.855304,
+    "weighted_precision": 0.991746,
+    "weighted_recall": 0.992139,
+    "weighted_f1": 0.991903,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190969,
+      0,
+      0,
+      16,
+      637
+     ],
+     [
+      0,
+      174111,
+      0,
+      1,
+      125
+     ],
+     [
+      0,
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      6,
+      6,
+      0,
+      469,
+      849
+     ],
+     [
+      821,
+      39,
+      0,
+      483,
+      10238
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.995688,
+      "recall": 0.996592,
+      "f1": 0.99614,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.99973,
+      "recall": 0.999277,
+      "f1": 0.999503,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.484004,
+      "recall": 0.352632,
+      "f1": 0.408003,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.864039,
+      "recall": 0.884034,
+      "f1": 0.873922,
+      "support": 11581
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.991494,
+    "macro_precision": 0.867433,
+    "macro_recall": 0.846484,
+    "macro_f1": 0.852454,
+    "weighted_precision": 0.991422,
+    "weighted_recall": 0.991494,
+    "weighted_f1": 0.99132,
+    "labels": [
+     "BENIGN",
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      190423,
+      0,
+      0,
+      13,
+      1186
+     ],
+     [
+      0,
+      174101,
+      0,
+      1,
+      135
+     ],
+     [
+      0,
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      4,
+      4,
+      0,
+      436,
+      886
+     ],
+     [
+      573,
+      26,
+      0,
+      400,
+      10582
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.996979,
+      "recall": 0.993743,
+      "f1": 0.995358,
+      "support": 191622
+     },
+     "Credential/Access Attack": {
+      "precision": 0.999816,
+      "recall": 0.999219,
+      "f1": 0.999518,
+      "support": 174237
+     },
+     "Infiltration": {
+      "precision": 1.0,
+      "recall": 0.997901,
+      "f1": 0.99895,
+      "support": 953
+     },
+     "Other": {
+      "precision": 0.512941,
+      "recall": 0.32782,
+      "f1": 0.4,
+      "support": 1330
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.82743,
+      "recall": 0.913738,
+      "f1": 0.868445,
+      "support": 11581
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.991972,
+    "macro_precision": 0.852767,
+    "macro_recall": 0.826372,
+    "macro_f1": 0.836615,
+    "weighted_precision": 0.991156,
+    "weighted_recall": 0.991972,
+    "weighted_f1": 0.991461,
+    "labels": [
+     "Credential/Access Attack",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      174111,
+      0,
+      1,
+      125
+     ],
+     [
+      2,
+      951,
+      0,
+      0
+     ],
+     [
+      6,
+      0,
+      470,
+      854
+     ],
+     [
+      39,
+      0,
+      483,
+      11059
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 379723,
+   "dropped_columns": [
+    "service_http",
+    "service_ftp",
+    "service_smtp",
+    "service_ssh",
+    "service_dns",
+    "service_telnet",
+    "service_dhcp",
+    "service_ntp",
+    "service_snmp",
+    "service_other"
+   ],
+   "n_features": 7
+  }
+ }
+}

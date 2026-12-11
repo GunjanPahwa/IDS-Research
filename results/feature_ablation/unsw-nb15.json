@@ -1,0 +1,2099 @@
+{
+ "dataset": "unsw-nb15",
+ "feature_space": "Common-5",
+ "scheme": "sqrt_balanced",
+ "cells": {
+  "(none)": {
+   "stage1": {
+    "accuracy": 0.888695,
+    "precision": 0.857038,
+    "recall": 0.95758,
+    "f1": 0.904524,
+    "confusion_matrix": [
+     [
+      29759,
+      7241
+     ],
+     [
+      1923,
+      43409
+     ]
+    ],
+    "roc_auc": 0.978563,
+    "fpr": 0.195703,
+    "fnr": 0.04242
+   },
+   "cascaded": {
+    "accuracy": 0.779697,
+    "macro_precision": 0.562808,
+    "macro_recall": 0.631695,
+    "macro_f1": 0.575223,
+    "weighted_precision": 0.810794,
+    "weighted_recall": 0.779697,
+    "weighted_f1": 0.788958,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      29759,
+      11,
+      83,
+      1266,
+      6,
+      5185,
+      690
+     ],
+     [
+      0,
+      29,
+      0,
+      9,
+      0,
+      6,
+      0
+     ],
+     [
+      76,
+      6,
+      2850,
+      930,
+      62,
+      123,
+      42
+     ],
+     [
+      335,
+      26,
+      2950,
+      7276,
+      112,
+      436,
+      375
+     ],
+     [
+      2,
+      0,
+      500,
+      36,
+      44,
+      1,
+      0
+     ],
+     [
+      1481,
+      13,
+      1264,
+      820,
+      20,
+      21320,
+      15
+     ],
+     [
+      29,
+      10,
+      902,
+      266,
+      20,
+      30,
+      2916
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.939303,
+      "recall": 0.804297,
+      "f1": 0.866573,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.305263,
+      "recall": 0.659091,
+      "f1": 0.417266,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.333372,
+      "recall": 0.696992,
+      "f1": 0.451021,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.686221,
+      "recall": 0.632146,
+      "f1": 0.658074,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.166667,
+      "recall": 0.075472,
+      "f1": 0.103896,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.786687,
+      "recall": 0.855092,
+      "f1": 0.819464,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.72214,
+      "recall": 0.698778,
+      "f1": 0.710267,
+      "support": 4173
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.764976,
+    "macro_precision": 0.545006,
+    "macro_recall": 0.636572,
+    "macro_f1": 0.559838,
+    "weighted_precision": 0.801252,
+    "weighted_recall": 0.764976,
+    "weighted_f1": 0.774235,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      28396,
+      13,
+      89,
+      1027,
+      2,
+      5993,
+      1480
+     ],
+     [
+      0,
+      32,
+      2,
+      5,
+      0,
+      5,
+      0
+     ],
+     [
+      110,
+      5,
+      2887,
+      888,
+      42,
+      105,
+      52
+     ],
+     [
+      391,
+      40,
+      2987,
+      7169,
+      86,
+      422,
+      415
+     ],
+     [
+      11,
+      0,
+      499,
+      30,
+      40,
+      3,
+      0
+     ],
+     [
+      1253,
+      16,
+      1286,
+      795,
+      23,
+      21537,
+      23
+     ],
+     [
+      99,
+      10,
+      893,
+      218,
+      12,
+      20,
+      2921
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.938401,
+      "recall": 0.767459,
+      "f1": 0.844365,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.275862,
+      "recall": 0.727273,
+      "f1": 0.4,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.334028,
+      "recall": 0.706041,
+      "f1": 0.453503,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.70756,
+      "recall": 0.62285,
+      "f1": 0.662508,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.195122,
+      "recall": 0.068611,
+      "f1": 0.101523,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.766851,
+      "recall": 0.863795,
+      "f1": 0.812441,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.597219,
+      "recall": 0.699976,
+      "f1": 0.644528,
+      "support": 4173
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.794803,
+    "macro_precision": 0.572401,
+    "macro_recall": 0.615781,
+    "macro_f1": 0.569465,
+    "weighted_precision": 0.841334,
+    "weighted_recall": 0.794803,
+    "weighted_f1": 0.809367,
+    "labels": [
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      29,
+      0,
+      9,
+      0,
+      6,
+      0
+     ],
+     [
+      7,
+      2866,
+      935,
+      62,
+      157,
+      62
+     ],
+     [
+      26,
+      2961,
+      7447,
+      115,
+      535,
+      426
+     ],
+     [
+      0,
+      500,
+      36,
+      45,
+      2,
+      0
+     ],
+     [
+      15,
+      1272,
+      878,
+      27,
+      22726,
+      15
+     ],
+     [
+      10,
+      905,
+      275,
+      23,
+      43,
+      2917
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 82332,
+   "dropped_columns": [],
+   "n_features": 17
+  },
+  "duration": {
+   "stage1": {
+    "accuracy": 0.884626,
+    "precision": 0.856044,
+    "recall": 0.950256,
+    "f1": 0.900693,
+    "confusion_matrix": [
+     [
+      29756,
+      7244
+     ],
+     [
+      2255,
+      43077
+     ]
+    ],
+    "roc_auc": 0.97485,
+    "fpr": 0.195784,
+    "fnr": 0.049744
+   },
+   "cascaded": {
+    "accuracy": 0.773733,
+    "macro_precision": 0.557269,
+    "macro_recall": 0.649521,
+    "macro_f1": 0.548914,
+    "weighted_precision": 0.805707,
+    "weighted_recall": 0.773733,
+    "weighted_f1": 0.783115,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      29756,
+      48,
+      145,
+      1903,
+      4,
+      4702,
+      442
+     ],
+     [
+      0,
+      36,
+      0,
+      8,
+      0,
+      0,
+      0
+     ],
+     [
+      106,
+      23,
+      2904,
+      852,
+      17,
+      142,
+      45
+     ],
+     [
+      480,
+      90,
+      3055,
+      6852,
+      49,
+      570,
+      414
+     ],
+     [
+      6,
+      1,
+      501,
+      35,
+      39,
+      1,
+      0
+     ],
+     [
+      1638,
+      35,
+      1291,
+      753,
+      13,
+      21186,
+      17
+     ],
+     [
+      25,
+      11,
+      920,
+      222,
+      11,
+      54,
+      2930
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.929555,
+      "recall": 0.804216,
+      "f1": 0.862355,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.147541,
+      "recall": 0.818182,
+      "f1": 0.25,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.329401,
+      "recall": 0.710198,
+      "f1": 0.450058,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.644894,
+      "recall": 0.595308,
+      "f1": 0.61911,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.293233,
+      "recall": 0.066895,
+      "f1": 0.108939,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.794823,
+      "recall": 0.849717,
+      "f1": 0.821354,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.761435,
+      "recall": 0.702133,
+      "f1": 0.730582,
+      "support": 4173
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.763045,
+    "macro_precision": 0.54388,
+    "macro_recall": 0.646245,
+    "macro_f1": 0.54239,
+    "weighted_precision": 0.797802,
+    "weighted_recall": 0.763045,
+    "weighted_f1": 0.772405,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      28607,
+      36,
+      113,
+      1752,
+      5,
+      5156,
+      1331
+     ],
+     [
+      0,
+      36,
+      0,
+      7,
+      0,
+      1,
+      0
+     ],
+     [
+      102,
+      16,
+      2876,
+      870,
+      18,
+      140,
+      67
+     ],
+     [
+      475,
+      67,
+      2999,
+      6989,
+      42,
+      469,
+      469
+     ],
+     [
+      8,
+      0,
+      501,
+      36,
+      37,
+      1,
+      0
+     ],
+     [
+      1476,
+      34,
+      1291,
+      752,
+      12,
+      21348,
+      20
+     ],
+     [
+      115,
+      13,
+      917,
+      180,
+      4,
+      14,
+      2930
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.929312,
+      "recall": 0.773162,
+      "f1": 0.844076,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.178218,
+      "recall": 0.818182,
+      "f1": 0.292683,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.330689,
+      "recall": 0.70335,
+      "f1": 0.449867,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.660212,
+      "recall": 0.607211,
+      "f1": 0.632603,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.313559,
+      "recall": 0.063465,
+      "f1": 0.105563,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.786907,
+      "recall": 0.856215,
+      "f1": 0.820099,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.608262,
+      "recall": 0.702133,
+      "f1": 0.651835,
+      "support": 4173
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.788383,
+    "macro_precision": 0.563769,
+    "macro_recall": 0.639529,
+    "macro_f1": 0.542898,
+    "weighted_precision": 0.836913,
+    "weighted_recall": 0.788383,
+    "weighted_f1": 0.802066,
+    "labels": [
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      36,
+      0,
+      8,
+      0,
+      0,
+      0
+     ],
+     [
+      25,
+      2921,
+      870,
+      19,
+      183,
+      71
+     ],
+     [
+      90,
+      3061,
+      7079,
+      58,
+      747,
+      475
+     ],
+     [
+      1,
+      502,
+      35,
+      44,
+      1,
+      0
+     ],
+     [
+      38,
+      1303,
+      828,
+      19,
+      22727,
+      18
+     ],
+     [
+      11,
+      925,
+      235,
+      12,
+      58,
+      2932
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 82332,
+   "dropped_columns": [
+    "duration"
+   ],
+   "n_features": 16
+  },
+  "src_bytes": {
+   "stage1": {
+    "accuracy": 0.845297,
+    "precision": 0.801957,
+    "recall": 0.954822,
+    "f1": 0.871739,
+    "confusion_matrix": [
+     [
+      26311,
+      10689
+     ],
+     [
+      2048,
+      43284
+     ]
+    ],
+    "roc_auc": 0.957301,
+    "fpr": 0.288892,
+    "fnr": 0.045178
+   },
+   "cascaded": {
+    "accuracy": 0.711825,
+    "macro_precision": 0.454679,
+    "macro_recall": 0.508196,
+    "macro_f1": 0.450584,
+    "weighted_precision": 0.783103,
+    "weighted_recall": 0.711825,
+    "weighted_f1": 0.734845,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      26311,
+      19,
+      40,
+      1157,
+      1,
+      3529,
+      5943
+     ],
+     [
+      3,
+      8,
+      0,
+      27,
+      0,
+      2,
+      4
+     ],
+     [
+      117,
+      14,
+      2656,
+      1021,
+      34,
+      102,
+      145
+     ],
+     [
+      706,
+      110,
+      2813,
+      6794,
+      72,
+      548,
+      467
+     ],
+     [
+      5,
+      0,
+      404,
+      137,
+      29,
+      3,
+      5
+     ],
+     [
+      1169,
+      15,
+      1058,
+      990,
+      10,
+      20502,
+      1189
+     ],
+     [
+      48,
+      29,
+      795,
+      614,
+      5,
+      376,
+      2306
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.927783,
+      "recall": 0.711108,
+      "f1": 0.805122,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.041026,
+      "recall": 0.181818,
+      "f1": 0.066946,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.342004,
+      "recall": 0.649548,
+      "f1": 0.448081,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.632588,
+      "recall": 0.590269,
+      "f1": 0.610697,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.192053,
+      "recall": 0.049743,
+      "f1": 0.079019,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.818051,
+      "recall": 0.822284,
+      "f1": 0.820162,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.229247,
+      "recall": 0.5526,
+      "f1": 0.324058,
+      "support": 4173
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.69589,
+    "macro_precision": 0.442844,
+    "macro_recall": 0.506103,
+    "macro_f1": 0.442974,
+    "weighted_precision": 0.777656,
+    "weighted_recall": 0.69589,
+    "weighted_f1": 0.719802,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      24679,
+      10,
+      97,
+      1353,
+      8,
+      4500,
+      6353
+     ],
+     [
+      3,
+      9,
+      1,
+      24,
+      0,
+      2,
+      5
+     ],
+     [
+      77,
+      10,
+      2663,
+      1024,
+      38,
+      127,
+      150
+     ],
+     [
+      508,
+      133,
+      2822,
+      6865,
+      100,
+      623,
+      459
+     ],
+     [
+      2,
+      0,
+      403,
+      137,
+      31,
+      5,
+      5
+     ],
+     [
+      871,
+      20,
+      1068,
+      954,
+      17,
+      20812,
+      1191
+     ],
+     [
+      44,
+      38,
+      789,
+      640,
+      10,
+      417,
+      2235
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.942522,
+      "recall": 0.667,
+      "f1": 0.781179,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.040909,
+      "recall": 0.204545,
+      "f1": 0.068182,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.339538,
+      "recall": 0.651259,
+      "f1": 0.446363,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.624261,
+      "recall": 0.596438,
+      "f1": 0.610032,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.151961,
+      "recall": 0.053173,
+      "f1": 0.07878,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.785774,
+      "recall": 0.834717,
+      "f1": 0.809506,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.214945,
+      "recall": 0.535586,
+      "f1": 0.306774,
+      "support": 4173
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.745081,
+    "macro_precision": 0.461558,
+    "macro_recall": 0.487346,
+    "macro_f1": 0.452286,
+    "weighted_precision": 0.781943,
+    "weighted_recall": 0.745081,
+    "weighted_f1": 0.757047,
+    "labels": [
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      8,
+      0,
+      27,
+      0,
+      5,
+      4
+     ],
+     [
+      14,
+      2666,
+      1057,
+      35,
+      145,
+      172
+     ],
+     [
+      118,
+      2828,
+      7144,
+      78,
+      799,
+      543
+     ],
+     [
+      0,
+      404,
+      138,
+      29,
+      7,
+      5
+     ],
+     [
+      16,
+      1062,
+      1027,
+      12,
+      21623,
+      1193
+     ],
+     [
+      29,
+      795,
+      615,
+      5,
+      423,
+      2306
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 82332,
+   "dropped_columns": [
+    "src_bytes"
+   ],
+   "n_features": 16
+  },
+  "dst_bytes": {
+   "stage1": {
+    "accuracy": 0.847447,
+    "precision": 0.811272,
+    "recall": 0.942094,
+    "f1": 0.871803,
+    "confusion_matrix": [
+     [
+      27065,
+      9935
+     ],
+     [
+      2625,
+      42707
+     ]
+    ],
+    "roc_auc": 0.960758,
+    "fpr": 0.268514,
+    "fnr": 0.057906
+   },
+   "cascaded": {
+    "accuracy": 0.728915,
+    "macro_precision": 0.524855,
+    "macro_recall": 0.584258,
+    "macro_f1": 0.524533,
+    "weighted_precision": 0.768363,
+    "weighted_recall": 0.728915,
+    "weighted_f1": 0.738891,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      27065,
+      13,
+      56,
+      3437,
+      17,
+      6281,
+      131
+     ],
+     [
+      0,
+      27,
+      0,
+      10,
+      0,
+      7,
+      0
+     ],
+     [
+      131,
+      12,
+      2696,
+      969,
+      84,
+      169,
+      28
+     ],
+     [
+      761,
+      58,
+      2885,
+      6495,
+      130,
+      1048,
+      133
+     ],
+     [
+      12,
+      0,
+      500,
+      42,
+      26,
+      3,
+      0
+     ],
+     [
+      1668,
+      21,
+      1258,
+      883,
+      20,
+      21069,
+      14
+     ],
+     [
+      53,
+      9,
+      889,
+      508,
+      25,
+      54,
+      2635
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.911586,
+      "recall": 0.731486,
+      "f1": 0.811666,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.192857,
+      "recall": 0.613636,
+      "f1": 0.293478,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.325447,
+      "recall": 0.65933,
+      "f1": 0.435788,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.526167,
+      "recall": 0.564292,
+      "f1": 0.544563,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.086093,
+      "recall": 0.044597,
+      "f1": 0.058757,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.735881,
+      "recall": 0.845025,
+      "f1": 0.786685,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.895954,
+      "recall": 0.63144,
+      "f1": 0.740793,
+      "support": 4173
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.720145,
+    "macro_precision": 0.51572,
+    "macro_recall": 0.592768,
+    "macro_f1": 0.520983,
+    "weighted_precision": 0.758754,
+    "weighted_recall": 0.720145,
+    "weighted_f1": 0.728927,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      26248,
+      14,
+      70,
+      3409,
+      3,
+      6951,
+      305
+     ],
+     [
+      0,
+      31,
+      1,
+      7,
+      0,
+      5,
+      0
+     ],
+     [
+      160,
+      9,
+      2675,
+      980,
+      72,
+      160,
+      33
+     ],
+     [
+      896,
+      65,
+      2838,
+      6460,
+      111,
+      966,
+      174
+     ],
+     [
+      8,
+      0,
+      497,
+      50,
+      21,
+      7,
+      0
+     ],
+     [
+      1604,
+      22,
+      1264,
+      800,
+      18,
+      21214,
+      11
+     ],
+     [
+      102,
+      9,
+      882,
+      493,
+      19,
+      26,
+      2642
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.904542,
+      "recall": 0.709405,
+      "f1": 0.795177,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.206667,
+      "recall": 0.704545,
+      "f1": 0.319588,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.325149,
+      "recall": 0.654194,
+      "f1": 0.434394,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.529552,
+      "recall": 0.561251,
+      "f1": 0.544941,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.086066,
+      "recall": 0.036021,
+      "f1": 0.050786,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.723311,
+      "recall": 0.85084,
+      "f1": 0.78191,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.834755,
+      "recall": 0.633118,
+      "f1": 0.720087,
+      "support": 4173
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.769964,
+    "macro_precision": 0.538633,
+    "macro_recall": 0.578992,
+    "macro_f1": 0.525746,
+    "weighted_precision": 0.813632,
+    "weighted_recall": 0.769964,
+    "weighted_f1": 0.782301,
+    "labels": [
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      27,
+      0,
+      10,
+      0,
+      7,
+      0
+     ],
+     [
+      13,
+      2708,
+      1028,
+      90,
+      222,
+      28
+     ],
+     [
+      58,
+      2895,
+      6951,
+      145,
+      1328,
+      133
+     ],
+     [
+      0,
+      500,
+      43,
+      34,
+      6,
+      0
+     ],
+     [
+      23,
+      1260,
+      1054,
+      33,
+      22549,
+      14
+     ],
+     [
+      9,
+      892,
+      521,
+      28,
+      88,
+      2635
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 82332,
+   "dropped_columns": [
+    "dst_bytes"
+   ],
+   "n_features": 16
+  },
+  "protocol": {
+   "stage1": {
+    "accuracy": 0.883472,
+    "precision": 0.849961,
+    "recall": 0.957359,
+    "f1": 0.900469,
+    "confusion_matrix": [
+     [
+      29339,
+      7661
+     ],
+     [
+      1933,
+      43399
+     ]
+    ],
+    "roc_auc": 0.97697,
+    "fpr": 0.207054,
+    "fnr": 0.042641
+   },
+   "cascaded": {
+    "accuracy": 0.774535,
+    "macro_precision": 0.579253,
+    "macro_recall": 0.630182,
+    "macro_f1": 0.576883,
+    "weighted_precision": 0.80705,
+    "weighted_recall": 0.774535,
+    "weighted_f1": 0.783665,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      29339,
+      11,
+      169,
+      1363,
+      8,
+      5285,
+      825
+     ],
+     [
+      0,
+      29,
+      2,
+      12,
+      0,
+      1,
+      0
+     ],
+     [
+      85,
+      4,
+      2867,
+      904,
+      25,
+      163,
+      41
+     ],
+     [
+      346,
+      22,
+      2945,
+      7287,
+      46,
+      466,
+      398
+     ],
+     [
+      5,
+      0,
+      489,
+      45,
+      41,
+      3,
+      0
+     ],
+     [
+      1461,
+      10,
+      1285,
+      867,
+      12,
+      21280,
+      18
+     ],
+     [
+      36,
+      10,
+      894,
+      264,
+      8,
+      35,
+      2926
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.938188,
+      "recall": 0.792946,
+      "f1": 0.859474,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.337209,
+      "recall": 0.659091,
+      "f1": 0.446154,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.331407,
+      "recall": 0.701149,
+      "f1": 0.450078,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.678365,
+      "recall": 0.633102,
+      "f1": 0.654952,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.292857,
+      "recall": 0.070326,
+      "f1": 0.113416,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.781405,
+      "recall": 0.853487,
+      "f1": 0.815857,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.695342,
+      "recall": 0.701174,
+      "f1": 0.698246,
+      "support": 4173
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.764065,
+    "macro_precision": 0.544554,
+    "macro_recall": 0.632506,
+    "macro_f1": 0.559091,
+    "weighted_precision": 0.799292,
+    "weighted_recall": 0.764065,
+    "weighted_f1": 0.773282,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      28399,
+      14,
+      143,
+      1273,
+      12,
+      5795,
+      1364
+     ],
+     [
+      2,
+      31,
+      1,
+      5,
+      0,
+      5,
+      0
+     ],
+     [
+      123,
+      4,
+      2879,
+      840,
+      40,
+      153,
+      50
+     ],
+     [
+      382,
+      38,
+      2984,
+      7196,
+      83,
+      410,
+      417
+     ],
+     [
+      9,
+      0,
+      486,
+      45,
+      38,
+      5,
+      0
+     ],
+     [
+      1369,
+      16,
+      1277,
+      796,
+      16,
+      21438,
+      21
+     ],
+     [
+      111,
+      9,
+      883,
+      207,
+      10,
+      27,
+      2926
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.934331,
+      "recall": 0.767541,
+      "f1": 0.842763,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.276786,
+      "recall": 0.704545,
+      "f1": 0.397436,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.332717,
+      "recall": 0.704084,
+      "f1": 0.451891,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.694461,
+      "recall": 0.625195,
+      "f1": 0.65801,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.190955,
+      "recall": 0.06518,
+      "f1": 0.097187,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.770237,
+      "recall": 0.859824,
+      "f1": 0.812569,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.61239,
+      "recall": 0.701174,
+      "f1": 0.653782,
+      "support": 4173
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.79456,
+    "macro_precision": 0.596985,
+    "macro_recall": 0.616021,
+    "macro_f1": 0.575256,
+    "weighted_precision": 0.840207,
+    "weighted_recall": 0.79456,
+    "weighted_f1": 0.808142,
+    "labels": [
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      29,
+      2,
+      12,
+      0,
+      1,
+      0
+     ],
+     [
+      6,
+      2885,
+      918,
+      26,
+      197,
+      57
+     ],
+     [
+      22,
+      2956,
+      7469,
+      50,
+      572,
+      441
+     ],
+     [
+      0,
+      489,
+      47,
+      42,
+      5,
+      0
+     ],
+     [
+      13,
+      1298,
+      922,
+      15,
+      22667,
+      18
+     ],
+     [
+      10,
+      899,
+      276,
+      11,
+      50,
+      2927
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 82332,
+   "dropped_columns": [
+    "protocol_tcp",
+    "protocol_udp",
+    "protocol_icmp",
+    "protocol_other"
+   ],
+   "n_features": 13
+  },
+  "service": {
+   "stage1": {
+    "accuracy": 0.882804,
+    "precision": 0.846161,
+    "recall": 0.962058,
+    "f1": 0.900395,
+    "confusion_matrix": [
+     [
+      29071,
+      7929
+     ],
+     [
+      1720,
+      43612
+     ]
+    ],
+    "roc_auc": 0.977735,
+    "fpr": 0.214297,
+    "fnr": 0.037942
+   },
+   "cascaded": {
+    "accuracy": 0.771814,
+    "macro_precision": 0.535129,
+    "macro_recall": 0.642782,
+    "macro_f1": 0.551006,
+    "weighted_precision": 0.806461,
+    "weighted_recall": 0.771814,
+    "weighted_f1": 0.782075,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      29071,
+      52,
+      64,
+      1635,
+      14,
+      5254,
+      910
+     ],
+     [
+      0,
+      33,
+      0,
+      8,
+      0,
+      3,
+      0
+     ],
+     [
+      70,
+      8,
+      2828,
+      942,
+      63,
+      118,
+      60
+     ],
+     [
+      285,
+      48,
+      2959,
+      7347,
+      105,
+      390,
+      376
+     ],
+     [
+      2,
+      0,
+      500,
+      31,
+      45,
+      2,
+      3
+     ],
+     [
+      1318,
+      36,
+      1262,
+      959,
+      20,
+      21288,
+      50
+     ],
+     [
+      45,
+      8,
+      900,
+      257,
+      17,
+      13,
+      2933
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.94414,
+      "recall": 0.785703,
+      "f1": 0.857665,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.178378,
+      "recall": 0.75,
+      "f1": 0.28821,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.332198,
+      "recall": 0.691612,
+      "f1": 0.448818,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.657214,
+      "recall": 0.638315,
+      "f1": 0.647627,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.170455,
+      "recall": 0.077187,
+      "f1": 0.106257,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.786464,
+      "recall": 0.853808,
+      "f1": 0.818753,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.677054,
+      "recall": 0.702852,
+      "f1": 0.689712,
+      "support": 4173
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.756862,
+    "macro_precision": 0.524572,
+    "macro_recall": 0.64242,
+    "macro_f1": 0.541108,
+    "weighted_precision": 0.797878,
+    "weighted_recall": 0.756862,
+    "weighted_f1": 0.767184,
+    "labels": [
+     "BENIGN",
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      27575,
+      46,
+      78,
+      1547,
+      8,
+      6126,
+      1620
+     ],
+     [
+      2,
+      34,
+      0,
+      7,
+      0,
+      1,
+      0
+     ],
+     [
+      84,
+      7,
+      2854,
+      923,
+      37,
+      117,
+      67
+     ],
+     [
+      269,
+      54,
+      2968,
+      7385,
+      86,
+      348,
+      400
+     ],
+     [
+      8,
+      0,
+      499,
+      28,
+      41,
+      4,
+      3
+     ],
+     [
+      1137,
+      34,
+      1267,
+      937,
+      25,
+      21471,
+      62
+     ],
+     [
+      20,
+      9,
+      894,
+      260,
+      11,
+      25,
+      2954
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.947757,
+      "recall": 0.74527,
+      "f1": 0.834405,
+      "support": 37000
+     },
+     "Botnet": {
+      "precision": 0.184783,
+      "recall": 0.772727,
+      "f1": 0.298246,
+      "support": 44
+     },
+     "DoS": {
+      "precision": 0.333411,
+      "recall": 0.69797,
+      "f1": 0.451261,
+      "support": 4089
+     },
+     "Exploitation": {
+      "precision": 0.666095,
+      "recall": 0.641616,
+      "f1": 0.653627,
+      "support": 11510
+     },
+     "Infiltration": {
+      "precision": 0.197115,
+      "recall": 0.070326,
+      "f1": 0.103666,
+      "support": 583
+     },
+     "Other": {
+      "precision": 0.76431,
+      "recall": 0.861148,
+      "f1": 0.809844,
+      "support": 24933
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.578535,
+      "recall": 0.707884,
+      "f1": 0.636707,
+      "support": 4173
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.792663,
+    "macro_precision": 0.556631,
+    "macro_recall": 0.631702,
+    "macro_f1": 0.557371,
+    "weighted_precision": 0.840509,
+    "weighted_recall": 0.792663,
+    "weighted_f1": 0.808123,
+    "labels": [
+     "Botnet",
+     "DoS",
+     "Exploitation",
+     "Infiltration",
+     "Other",
+     "Probe/Reconnaissance"
+    ],
+    "confusion_matrix": [
+     [
+      33,
+      0,
+      8,
+      0,
+      3,
+      0
+     ],
+     [
+      9,
+      2844,
+      949,
+      63,
+      140,
+      84
+     ],
+     [
+      48,
+      2969,
+      7505,
+      106,
+      453,
+      429
+     ],
+     [
+      0,
+      500,
+      32,
+      46,
+      2,
+      3
+     ],
+     [
+      36,
+      1268,
+      1004,
+      27,
+      22544,
+      54
+     ],
+     [
+      8,
+      904,
+      264,
+      17,
+      19,
+      2961
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 82332,
+   "dropped_columns": [
+    "service_http",
+    "service_ftp",
+    "service_smtp",
+    "service_ssh",
+    "service_dns",
+    "service_telnet",
+    "service_dhcp",
+    "service_ntp",
+    "service_snmp",
+    "service_other"
+   ],
+   "n_features": 7
+  }
+ }
+}
