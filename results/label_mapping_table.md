@@ -134,7 +134,7 @@
 |---|---|---|---|---|
 | True | ATTACK | High | 0 | 0 |
 | False | BENIGN | High | 0 | 0 |
-| none | BENIGN | (not in CSV; rule-based benign) | 766,487 | 191,622 |
+| none | BENIGN | High | 766,487 | 191,622 |
 | normal | BENIGN | High | 0 | 0 |
 | Command and Control | Botnet | Medium | 0 | 0 |
 | Credential Access | Credential/Access Attack | High | 696,951 | 174,237 |

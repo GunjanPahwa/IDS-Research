@@ -64,7 +64,7 @@ def main():
     err = ae["model"].reconstruction_error(Xs).numpy()
     scores["Autoencoder"] = err
 
-    ae_fpr = float((err[y == 0] >= ae["threshold_f1"]).mean())
+    ae_fpr = float((err[y == 0] >= ae.get("threshold", ae["threshold_f1"])).mean())  # validation-benign p95 rule
     fprs = sorted({round(ae_fpr, 4), 0.01, 0.05, 0.10})
     out = {"autoencoder_operating_point_fpr": ae_fpr, "fprs": fprs, "models": {}}
     for name, s in scores.items():

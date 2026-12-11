@@ -11,9 +11,10 @@ Architecture:
 Anomaly detection logic:
   - Train ONLY on benign (label=0) samples
   - At inference: compute per-sample MSE reconstruction error on all test samples
-  - Threshold: chosen on a validation split of the TRAIN set (never on test); the best-F1 threshold
-    is picked on validation benign + attack flows, and the 95th/99th percentile of benign
-    validation errors are reported as alternatives
+  - Threshold: the 95th percentile of benign errors on a validation split of the TRAIN set (never on test).
+    The earlier best-F1 threshold (picked on validation benign + attack flows) is still computed and recorded
+    as "superseded_best_f1": it gave a 56% test FPR, and the switch to the 95th-percentile rule was made AFTER
+    seeing that test FPR, so it is a post-hoc decision, not a pre-registered one.
   - Attack samples should have higher reconstruction error (they're OOD)
 
 Outputs:
@@ -242,25 +243,29 @@ def main():
         if f1_t > best_f1:
             best_f1, best_t = f1_t, t
 
-    y_pred = (errors >= best_t).astype(int)
-    print(f"  Validation-selected threshold (best F1): {best_t:.6f} (val F1 {best_f1:.4f})")
+    def operating_point(thr: float) -> dict:
+        pred = (errors >= thr).astype(int)
+        cm_ = confusion_matrix(y_te, pred)
+        return {"threshold": float(thr), "accuracy": accuracy_score(y_te, pred),
+                "precision": precision_score(y_te, pred, zero_division=0), "recall": recall_score(y_te, pred, zero_division=0),
+                "f1": f1_score(y_te, pred, zero_division=0), "fpr": float(cm_[0, 1] / cm_[0].sum()),
+                "confusion_matrix": cm_.tolist()}
 
-    acc  = accuracy_score(y_te, y_pred)
-    prec = precision_score(y_te, y_pred, zero_division=0)
-    rec  = recall_score(y_te, y_pred, zero_division=0)
-    f1   = f1_score(y_te, y_pred, zero_division=0)
-    auc  = roc_auc_score(y_te, errors)  # higher error = more anomalous
-    cm   = confusion_matrix(y_te, y_pred)
+    # Operating point: 95th percentile of VALIDATION benign errors (fixed without looking at test).
+    main_op = operating_point(threshold_95)
+    old_op = operating_point(best_t)  # best-F1 threshold, superseded (see module docstring)
+    auc = roc_auc_score(y_te, errors)  # higher error = more anomalous
+    acc, prec, rec, f1 = (main_op[k] for k in ("accuracy", "precision", "recall", "f1"))
+    cm = np.array(main_op["confusion_matrix"])
 
     print("\n" + "=" * 72)
-    print("AUTOENCODER RESULTS — UNSW-NB15 Native")
+    print("AUTOENCODER RESULTS — UNSW-NB15 Native  (threshold = 95th pct of validation benign errors)")
     print("=" * 72)
-    print(f"  Accuracy : {acc:.6f}")
-    print(f"  Precision: {prec:.6f}")
-    print(f"  Recall   : {rec:.6f}")
-    print(f"  F1-Score : {f1:.6f}")
+    for k in ("accuracy", "precision", "recall", "f1", "fpr"):
+        print(f"  {k:<10}: {main_op[k]:.6f}")
     print(f"  ROC-AUC  : {auc:.6f}  (reconstruction error as score)")
     print(f"  Confusion Matrix (TN FP / FN TP): {cm[0].tolist()} / {cm[1].tolist()}")
+    print(f"  [superseded best-F1 threshold {best_t:.6f}] FPR {old_op['fpr']:.4f} recall {old_op['recall']:.4f} F1 {old_op['f1']:.4f}")
     print(f"  Training time: {elapsed}s")
 
     XGBOOST_BASELINE = load_xgboost_baseline()
@@ -278,7 +283,9 @@ def main():
     pkl_path = MODELS_DIR / "autoencoder_unsw-nb15_native.pkl"
     with open(pkl_path, "wb") as f:
         pickle.dump({"model": model, "scaler": scaler,
-                     "threshold_f1": float(best_t),
+                     "threshold": float(threshold_95),
+                     "threshold_f1": float(best_t),  # superseded best-F1 threshold
+
                      "threshold_95pct_benign": float(threshold_95),
                      "threshold_99pct_benign": float(threshold_99)}, f)
     print(f"  [Saved] {pkl_path}")
@@ -290,8 +297,14 @@ def main():
         "training_time_sec": elapsed,
         "accuracy": acc, "precision": prec, "recall": rec, "f1": f1, "roc_auc": auc,
         "confusion_matrix": cm.tolist(),
+        "fpr": main_op["fpr"],
+        "threshold": float(threshold_95),
+        "threshold_rule": "95th percentile of benign reconstruction errors on the validation split of train (20%, stratified)",
+        "threshold_history_note": ("The first version used the best-F1 threshold on validation (superseded_best_f1 below). Its test FPR "
+                                   "was 56%. The switch to the 95th-percentile rule was made AFTER seeing that test FPR; it is a post-hoc "
+                                   "change, not a pre-registered choice. The old result is kept below."),
+        "superseded_best_f1": old_op,
         "threshold_best_f1": float(best_t),
-        "threshold_selected_on": "validation split of train (20%, stratified)",
         "threshold_95pct_benign": float(threshold_95),
         "threshold_99pct_benign": float(threshold_99),
         "reconstruction_error_distributions": {

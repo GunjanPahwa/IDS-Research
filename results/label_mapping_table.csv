@@ -1,0 +1,121 @@
+dataset,original_label,mapped_category,confidence,train_count,test_count,reason
+KDD99,back.,DoS,High,1762,441,Apache Denial of Service
+KDD99,buffer_overflow.,Exploitation,High,24,6,Buffer overflow exploit
+KDD99,ftp_write.,Credential/Access Attack,Medium,6,2,Unauthorized writing via anonymous FTP
+KDD99,guess_passwd.,Brute Force,High,42,11,SSH/Telnet password guessing
+KDD99,imap.,Credential/Access Attack,High,10,2,IMAP vulnerability exploitation
+KDD99,ipsweep.,Probe/Reconnaissance,High,9985,2496,IP sweep ping scan
+KDD99,land.,DoS,High,17,4,Spoofed SYN packet with source=dest
+KDD99,loadmodule.,Privilege Escalation,High,7,2,Exploit in loadmodule inside SunOS
+KDD99,multihop.,Credential/Access Attack,Medium,6,1,Multi-hop access attempt
+KDD99,neptune.,DoS,High,857614,214403,SYN flood attack
+KDD99,nmap.,Probe/Reconnaissance,High,1853,463,Nmap network port scanner
+KDD99,normal.,BENIGN,High,778225,194556,Represents standard benign traffic
+KDD99,perl.,Privilege Escalation,High,2,1,Exploit using Perl script on SunOS
+KDD99,phf.,Web Attack,High,3,1,Exploit in CGI phf script
+KDD99,pod.,DoS,High,211,53,Ping of Death
+KDD99,portsweep.,Probe/Reconnaissance,High,8330,2083,Port scan
+KDD99,rootkit.,Privilege Escalation,High,8,2,Rootkit installation
+KDD99,satan.,Probe/Reconnaissance,High,12714,3178,Network scanning/probing tool
+KDD99,smurf.,DoS,High,2246308,561578,ICMP echo request flood
+KDD99,spy.,Probe/Reconnaissance,Low,2,0,User spying/snooping
+KDD99,teardrop.,DoS,High,783,196,IP fragment reassembly DoS
+KDD99,warezclient.,Other,Medium,816,204,Downloading unauthorized warez
+KDD99,warezmaster.,Other,Medium,16,4,Uploading unauthorized warez
+NSL-KDD,apache2,DoS,High,0,737,Apache server connection exhaustion DoS
+NSL-KDD,back,DoS,High,956,359,Web server request flood
+NSL-KDD,buffer_overflow,Exploitation,High,30,20,Buffer overflow exploit
+NSL-KDD,ftp_write,Credential/Access Attack,Medium,8,3,Unauthorized writing via anonymous FTP
+NSL-KDD,guess_passwd,Brute Force,High,53,1231,Password brute forcing
+NSL-KDD,httptunnel,Other,Low,0,133,HTTP tunnelling backdoor channel
+NSL-KDD,imap,Credential/Access Attack,High,11,1,IMAP vulnerability exploitation
+NSL-KDD,ipsweep,Probe/Reconnaissance,High,3599,141,IP scanning
+NSL-KDD,land,DoS,High,18,7,Spoofed SYN packet with source=dest
+NSL-KDD,loadmodule,Privilege Escalation,High,9,2,Exploit in loadmodule inside SunOS
+NSL-KDD,mailbomb,DoS,High,0,293,Email system flooding
+NSL-KDD,mscan,Probe/Reconnaissance,High,0,996,Multiservice port scanner
+NSL-KDD,multihop,Credential/Access Attack,Medium,7,18,Multi-hop access attempt
+NSL-KDD,named,Exploitation,High,0,17,DNS named daemon exploit
+NSL-KDD,neptune,DoS,High,41214,4657,SYN flood attack
+NSL-KDD,nmap,Probe/Reconnaissance,High,1493,73,Nmap port scanning
+NSL-KDD,normal,BENIGN,High,67343,9711,Normal benign traffic
+NSL-KDD,perl,Privilege Escalation,High,3,2,Exploit using Perl script on SunOS
+NSL-KDD,phf,Web Attack,High,4,2,Exploit in CGI phf script
+NSL-KDD,pod,DoS,High,201,41,Malformed ping flood
+NSL-KDD,portsweep,Probe/Reconnaissance,High,2931,157,Port scanning
+NSL-KDD,processtable,DoS,High,0,685,Process table exhaustion attack
+NSL-KDD,ps,Privilege Escalation,High,0,15,Local utility buffer overflow
+NSL-KDD,rootkit,Privilege Escalation,High,10,13,Rootkit installation
+NSL-KDD,saint,Probe/Reconnaissance,High,0,319,SAINT security scanner
+NSL-KDD,satan,Probe/Reconnaissance,High,3633,735,Port/host scanning
+NSL-KDD,sendmail,Exploitation,High,0,14,Sendmail buffer overflow
+NSL-KDD,smurf,DoS,High,2646,665,ICMP echo request flood
+NSL-KDD,snmpgetattack,Credential/Access Attack,Medium,0,178,SNMP information disclosure
+NSL-KDD,snmpguess,Brute Force,High,0,331,SNMP community string guessing
+NSL-KDD,spy,Probe/Reconnaissance,Low,2,0,User spying/snooping
+NSL-KDD,sqlattack,Exploitation,High,0,2,SQL injection attempt
+NSL-KDD,teardrop,DoS,High,892,12,Malformed fragment DoS
+NSL-KDD,udpstorm,DoS,High,0,2,UDP loop packet flood
+NSL-KDD,warezclient,Other,Medium,890,0,Unauthorized software transfer
+NSL-KDD,warezmaster,Other,Medium,20,944,Uploading unauthorized warez
+NSL-KDD,worm,Other,Low,0,2,Self-propagating worm
+NSL-KDD,xlock,Credential/Access Attack,Medium,0,9,Fake screen-lock credential capture
+NSL-KDD,xsnoop,Credential/Access Attack,High,0,4,X11 keystroke logging
+NSL-KDD,xterm,Privilege Escalation,High,0,13,Xterm buffer overflow
+UNSW-NB15,Analysis,Probe/Reconnaissance,High,2000,677,Network scanning/web scanning
+UNSW-NB15,Backdoor,Infiltration,Medium,1746,583,Unauthorized remote access backdoors
+UNSW-NB15,DoS,DoS,High,12264,4089,Denial of Service attacks
+UNSW-NB15,Exploits,Exploitation,High,33393,11132,Exploiting software vulnerabilities
+UNSW-NB15,Fuzzers,Other,Medium,18184,6062,Fuzzing network services
+UNSW-NB15,Generic,Other,Medium,40000,18871,Generic catch-all matching signatures
+UNSW-NB15,Normal,BENIGN,High,56000,37000,Represents benign normal traffic
+UNSW-NB15,Reconnaissance,Probe/Reconnaissance,High,10491,3496,Network reconnaissance/probing
+UNSW-NB15,Shellcode,Exploitation,High,1133,378,Injecting shellcode payloads
+UNSW-NB15,Worms,Botnet,Medium,130,44,Self-replicating malware propagation
+CIC-IDS2017,BENIGN,BENIGN,High,1818474,454623,Benign normal traffic
+CIC-IDS2017,Bot,Botnet,High,1573,393,Botnet command & control activity
+CIC-IDS2017,DDoS,DDoS,High,102422,25605,Distributed Denial of Service
+CIC-IDS2017,DoS GoldenEye,DoS,High,8234,2059,GoldenEye HTTP DoS flood
+CIC-IDS2017,DoS Hulk,DoS,High,184858,46215,Hulk HTTP Denial of Service flood
+CIC-IDS2017,DoS Slowhttptest,DoS,High,4399,1100,Slow HTTP Test connection DoS
+CIC-IDS2017,DoS slowloris,DoS,High,4637,1159,Slowloris slow connection DoS
+CIC-IDS2017,FTP-Patator,Brute Force,High,6350,1588,FTP password brute force
+CIC-IDS2017,Heartbleed,Exploitation,High,9,2,Heartbleed OpenSSL memory leak exploit
+CIC-IDS2017,Infiltration,Infiltration,High,29,7,Exploiting software to infiltrate host
+CIC-IDS2017,PortScan,Probe/Reconnaissance,High,127144,31786,Port scanning flow
+CIC-IDS2017,SSH-Patator,Brute Force,High,4718,1179,SSH password brute force
+CIC-IDS2017,Web Attack ï¿½ Brute Force,Brute Force,High,1205,302,Web form password guessing
+CIC-IDS2017,Web Attack ï¿½ Sql Injection,Web Attack,High,17,4,SQL Injection database query exploit
+CIC-IDS2017,Web Attack ï¿½ XSS,Web Attack,High,522,130,Cross-site scripting attempt
+CSE-CIC-IDS2018,Benign,BENIGN,High,4263202,1065806,Benign normal traffic
+CSE-CIC-IDS2018,Bot,Botnet,High,115628,28907,Botnet command & control activity
+CSE-CIC-IDS2018,Brute Force -Web,Web Attack,High,455,113,Web login brute force
+CSE-CIC-IDS2018,Brute Force -XSS,Web Attack,High,183,46,Cross-site scripting attempt
+CSE-CIC-IDS2018,DDOS attack-HOIC,DDoS,High,159089,39772,HOIC tool HTTP flood
+CSE-CIC-IDS2018,DDOS attack-LOIC-UDP,DDoS,High,1384,346,LOIC tool UDP flood
+CSE-CIC-IDS2018,DDoS attacks-LOIC-HTTP,DDoS,High,460291,115073,LOIC tool HTTP flood
+CSE-CIC-IDS2018,DoS attacks-GoldenEye,DoS,High,33125,8281,GoldenEye HTTP DoS flood
+CSE-CIC-IDS2018,DoS attacks-Hulk,DoS,High,116159,29040,Hulk HTTP Denial of Service flood
+CSE-CIC-IDS2018,DoS attacks-SlowHTTPTest,DoS,High,44,11,Slow HTTP Test connection DoS
+CSE-CIC-IDS2018,DoS attacks-Slowloris,DoS,High,7926,1982,Slowloris slow connection DoS
+CSE-CIC-IDS2018,FTP-BruteForce,Brute Force,High,43,10,FTP password brute force
+CSE-CIC-IDS2018,Infilteration,Infiltration,High,94786,23697,Misspelled label alias in raw CIC2018 files
+CSE-CIC-IDS2018,SQL Injection,Web Attack,High,68,17,SQL injection databases query exploit
+CSE-CIC-IDS2018,SSH-Bruteforce,Brute Force,High,75238,18810,SSH password brute force
+UWF ZeekData,Credential Access,Credential/Access Attack,High,696951,174237,MITRE ATT&CK Credential Access
+UWF ZeekData,Defense Evasion,Other,Low,4821,1227,MITRE ATT&CK Defense Evasion
+UWF ZeekData,Exfiltration,Other,Medium,456,103,Observed UWF label_tactic value
+UWF ZeekData,Initial Access,Infiltration,Medium,8495,2167,MITRE ATT&CK Initial Access
+UWF ZeekData,Persistence,Other,Low,4859,1189,MITRE ATT&CK Persistence tactic
+UWF ZeekData,Privilege Escalation,Privilege Escalation,High,4822,1226,MITRE ATT&CK Privilege Escalation
+UWF ZeekData,Reconnaissance,Probe/Reconnaissance,High,46514,11581,Observed UWF label_tactic value
+UWF ZeekData,none,BENIGN,High,766487,191622,UWF label_tactic value for benign flows
+UWF ZeekData,normal,BENIGN,High,0,0,Normal benign traffic in Zeek logs [absent from this split]
+UWF ZeekData,False,BENIGN,High,0,0,UWF label_binary benign string [absent from this split]
+UWF ZeekData,True,ATTACK,High,0,0,UWF label_binary attack string [absent from this split]
+UWF ZeekData,Impact,DoS,Medium,0,0,MITRE ATT&CK Impact tactic [absent from this split]
+UWF ZeekData,Discovery,Probe/Reconnaissance,High,0,0,MITRE ATT&CK Discovery tactic [absent from this split]
+UWF ZeekData,Collection,Other,Low,0,0,MITRE ATT&CK Collection tactic [absent from this split]
+UWF ZeekData,Lateral Movement,Other,Medium,0,0,MITRE ATT&CK Lateral Movement [absent from this split]
+UWF ZeekData,Command and Control,Botnet,Medium,0,0,MITRE ATT&CK Command & Control [absent from this split]
+UWF ZeekData,Execution,Exploitation,Medium,0,0,MITRE ATT&CK Execution tactic [absent from this split]

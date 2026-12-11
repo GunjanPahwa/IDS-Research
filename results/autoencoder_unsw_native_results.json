@@ -5,23 +5,7 @@
   "bottleneck_dim": 8,
   "n_epochs": 50,
   "training_time_sec": 13.4,
-  "accuracy": 0.7095297089831414,
-  "precision": 0.6694248872715766,
-  "recall": 0.9333583340686491,
-  "f1": 0.7796603923086136,
   "roc_auc": 0.8598723364677658,
-  "confusion_matrix": [
-    [
-      16106,
-      20894
-    ],
-    [
-      3021,
-      42311
-    ]
-  ],
-  "threshold_best_f1": 0.0434344744682312,
-  "threshold_selected_on": "validation split of train (20%, stratified)",
   "threshold_95pct_benign": 0.24102140963077545,
   "threshold_99pct_benign": 0.7345651984214783,
   "reconstruction_error_distributions": {
@@ -54,5 +38,42 @@
     "recall": 0.97547,
     "f1": 0.911133,
     "roc_auc": 0.984797
-  }
+  },
+  "accuracy": 0.7786158480299276,
+  "precision": 0.9013533923653271,
+  "recall": 0.6714021000617665,
+  "f1": 0.76956725116626,
+  "fpr": 0.09002702702702703,
+  "confusion_matrix": [
+    [
+      33669,
+      3331
+    ],
+    [
+      14896,
+      30436
+    ]
+  ],
+  "threshold": 0.24102140963077545,
+  "threshold_rule": "95th percentile of benign reconstruction errors on the validation split of train (20%, stratified)",
+  "threshold_history_note": "The first version used the best-F1 threshold on validation; its test FPR was 56.5%. The switch to the 95th-percentile rule was made AFTER seeing that test FPR: it is a post-hoc change, not a pre-registered choice. The old result is kept in superseded_best_f1 and in autoencoder_unsw_native_results_best_f1_superseded.json.",
+  "superseded_best_f1": {
+    "accuracy": 0.7095297089831414,
+    "precision": 0.6694248872715766,
+    "recall": 0.9333583340686491,
+    "f1": 0.7796603923086136,
+    "confusion_matrix": [
+      [
+        16106,
+        20894
+      ],
+      [
+        3021,
+        42311
+      ]
+    ],
+    "threshold": 0.0434344744682312,
+    "fpr": 0.5647027027027027
+  },
+  "model_artifact_note": "saved model from the original run (not retrained); a fresh retrain is not bit-reproducible"
 }
