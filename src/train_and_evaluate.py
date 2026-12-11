@@ -1,36 +1,43 @@
-"""Comprehensive model training, evaluation, and cross-dataset generalization orchestrator.
+"""Model training, evaluation, and cross-dataset generalization orchestrator.
+
+Reads the processed Parquet files written by ``src/preprocessing/chunked.py`` and trains ONE model per
+(dataset, feature space) on all training rows by streaming them into XGBoost (src/models/chunked.py).
 
 Executes:
-1. Stage 1 Binary Classifiers (All 6 datasets × Native, Common-5, Common-7).
-2. Stage 2 Multi-Class Classifiers (Trained attack-only; evaluated Isolated vs Cascaded End-to-End).
+1. Stage 1 Binary Classifiers (datasets x Native, Common-5, Common-7).
+2. Stage 2 Multi-Class Classifiers (trained attack-only; evaluated Isolated vs Cascaded End-to-End).
 3. Unified Single-Stage Multi-Class Baseline.
-4. Cross-Dataset Generalization Matrices (Common-5 6x6 & Common-7 4x4).
+4. Cross-Dataset Generalization Matrices (Common-5 6x6 & Common-7 4x4) from the saved Stage 1 models.
 5. Persistence of models to models/ and results to results/.
+
+Usage:
+  python src/train_and_evaluate.py --datasets kdd99          # one dataset (merged into the results JSON)
+  python src/train_and_evaluate.py --cross-dataset           # matrices only, from saved Stage 1 models
 """
 
 from __future__ import annotations
 
+import argparse
 import gc
 import json
 import pickle
+import resource
+import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-import sys
 sys.path.insert(0, str(ROOT))
 
-from src.data.registry import get_loader
+from src.data.splits import load_train_test, required_columns
 from src.evaluation.cross_dataset import run_cross_dataset_matrix
 from src.evaluation.metrics import compute_binary_metrics, compute_multiclass_metrics
-from src.models.binary import Stage1BinaryClassifier
-from src.models.multiclass import Stage2MultiClassClassifier, UnifiedSingleStageClassifier
+from src.models import chunked
 from src.models.pipeline import TwoStageIDSPipeline
-from src.preprocessing.pipeline import NIDSPreprocessor
+from src.preprocessing.artifacts import load_preprocessor
 
 
 PROCESSED_DIR = ROOT / "data" / "processed"
@@ -41,63 +48,44 @@ RESULTS_DIR = ROOT / "results"
 MODELS_DIR.mkdir(exist_ok=True, parents=True)
 RESULTS_DIR.mkdir(exist_ok=True, parents=True)
 
-LABEL_MAPPING_CSV = str(ROOT / "data" / "label_mapping.csv")
-
 DATASETS = ["cic-ids2017", "cse-cic-ids2018", "kdd99", "nsl-kdd", "unsw-nb15", "uwf_zeekdata"]
+# Processed-file keys -> names in src/data/registry.py
+REGISTRY_NAMES = {
+    "cic-ids2017": "CIC-IDS2017",
+    "cse-cic-ids2018": "CSE-CIC-IDS2018",
+    "kdd99": "KDD99",
+    "nsl-kdd": "NSL-KDD",
+    "unsw-nb15": "UNSW-NB15",
+    "uwf_zeekdata": "UWF ZeekData",
+}
 COMMON7_DATASETS = ["cic-ids2017", "cse-cic-ids2018", "unsw-nb15", "uwf_zeekdata"]
 
 
-# Invisible Unicode characters that can appear in CSV headers (e.g. UTF-8 BOM
-# written by Excel/pandas when encoding="utf-8-sig" is not used). These cause
-# silent column-name mismatches that bypass leakage-column drop rules.
-_BOM_STRIP_CHARS = "\ufeff\u00a0\u200b\u200c\u200d\u2060\ufffe"
+def peak_rss_mb() -> float:
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(rss / 1024**2 if sys.platform == "darwin" else rss / 1024, 1)
 
 
-def _sanitize_csv_columns(df: pd.DataFrame) -> pd.DataFrame:
-    """Strip BOM and other invisible Unicode characters from all column names."""
-    df.columns = [str(c).strip(_BOM_STRIP_CHARS).strip() for c in df.columns]
-    return df
-
-
-def load_processed_csv(key: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Load binary preprocessed train/test matrices.
-
-    Applies BOM/invisible-char sanitization on column names before any
-    column selection, so encoding artifacts in CSV headers cannot cause
-    leakage columns to survive into the feature matrix.
-    """
-    train_path = PROCESSED_DIR / f"{key}_train.csv"
-    test_path = PROCESSED_DIR / f"{key}_test.csv"
-
-    train_df = _sanitize_csv_columns(pd.read_csv(train_path))
-    test_df  = _sanitize_csv_columns(pd.read_csv(test_path))
-
-    X_train = train_df.drop(columns=["label"]).values.astype(np.float32)
-    y_train = train_df["label"].values.astype(np.int32)
-
-    X_test = test_df.drop(columns=["label"]).values.astype(np.float32)
-    y_test = test_df["label"].values.astype(np.int32)
-
-    return X_train, y_train, X_test, y_test
+def split_path(key: str, split: str) -> Path:
+    path = PROCESSED_DIR / f"{key}_{split}.parquet"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found. Run: python -m src.preprocessing.chunked --dataset <name>")
+    return path
 
 
 def load_multiclass_data(dataset_name: str, feature_space: str = "Common-5") -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Extract multiclass aligned matrices using NIDSPreprocessor on raw loaders."""
+    """Extract aligned matrices straight from the raw data for the same train/test split Stage 1 uses.
+
+    Loads the whole split into memory, so it is only meant for the smaller datasets / diagnostics
+    (scripts/weighting_study.py). The training pipeline streams the processed Parquet instead.
+    """
     print(f"  [Loader] Extracting multiclass targets for {dataset_name} ({feature_space})...")
-    loader = get_loader(dataset_name)
-    df_train_raw, df_test_raw = loader.load()
+    registry_name = REGISTRY_NAMES[dataset_name]
+    fs_key = feature_space.lower().replace("-", "")
+    pre = load_preprocessor(PREPROCESSORS_DIR / f"{dataset_name}_{fs_key}_preprocessor.pkl")
 
-    mode = "within-dataset" if feature_space == "native" else "cross-dataset"
-    pre = NIDSPreprocessor(
-        dataset_name=dataset_name,
-        preprocessing_mode=mode,
-        feature_space=feature_space,
-        label_mapping_csv=LABEL_MAPPING_CSV,
-    )
-
-    # Subsample train for fitting if > 200k rows
-    sub_df = df_train_raw.sample(n=min(200000, len(df_train_raw)), random_state=42)
-    pre.fit(sub_df)
+    columns = None if feature_space == "native" else required_columns(registry_name)
+    df_train_raw, df_test_raw = load_train_test(registry_name, ROOT, columns=columns)
 
     def _transform_chunked(df):
         X_parts, y_bin_parts, y_mul_parts = [], [], []
@@ -126,14 +114,29 @@ def save_model_artifact(model_obj: Any, name: str):
     print(f"    [Model Saved] {path}")
 
 
-def run_stage1_binary_benchmarks() -> tuple[dict[str, Any], dict[str, Stage1BinaryClassifier]]:
+def load_model_artifact(name: str) -> Any:
+    with open(MODELS_DIR / f"{name}.pkl", "rb") as f:
+        return pickle.load(f)
+
+
+def evaluate_stage1(clf, test_path: Path) -> dict[str, Any]:
+    """Stream the test split through a Stage 1 model and compute binary metrics."""
+    feats = chunked.feature_names(test_path)
+    y_true, y_pred, y_prob = [], [], []
+    for df in chunked.iter_batches(test_path, feats + ["label"]):
+        X = df[feats].to_numpy(dtype=np.float32)
+        y_true.append(df["label"].to_numpy().astype(int))
+        y_pred.append(clf.predict(X))
+        y_prob.append(clf.predict_proba(X)[:, 1])
+    return compute_binary_metrics(np.concatenate(y_true), np.concatenate(y_pred), np.concatenate(y_prob))
+
+
+def run_stage1_binary_benchmarks() -> dict[str, Any]:
     print("\n" + "=" * 80)
-    print("STAGE 1: BINARY CLASSIFIER BENCHMARKS (ALL DATASETS x ALL FEATURE SPACES)")
+    print("STAGE 1: BINARY CLASSIFIER BENCHMARKS (DATASETS x FEATURE SPACES)")
     print("=" * 80)
 
-    stage1_results: dict[str, dict] = {}
-    fitted_common5_models: dict[str, Stage1BinaryClassifier] = {}
-
+    results: dict[str, dict] = {}
     runs = []
     for ds in DATASETS:
         runs.append((ds, "native", f"{ds}_native"))
@@ -146,33 +149,22 @@ def run_stage1_binary_benchmarks() -> tuple[dict[str, Any], dict[str, Stage1Bina
 
     for ds_name, fs, key in runs:
         t0 = time.time()
-        X_tr, y_tr, X_te, y_te = load_processed_csv(key)
+        clf = chunked.fit_stage1(split_path(key, "train"))
+        metrics = evaluate_stage1(clf, split_path(key, "test"))
+        metrics["training_time_sec"] = round(time.time() - t0, 1)
 
-        clf = Stage1BinaryClassifier(model_type="xgboost")
-        clf.fit(X_tr, y_tr)
-
-        y_pred = clf.predict(X_te)
-        y_prob = clf.predict_proba(X_te)[:, 1] if hasattr(clf, "predict_proba") else None
-
-        metrics = compute_binary_metrics(y_te, y_pred, y_prob)
-        elapsed = round(time.time() - t0, 1)
-        metrics["training_time_sec"] = elapsed
-
-        stage1_results[key] = metrics
+        results[key] = metrics
         save_model_artifact(clf, f"stage1_binary_{key}")
 
-        if fs == "Common-5":
-            fitted_common5_models[ds_name] = clf
+        auc_str = f"{metrics['roc_auc']:.4f}" if metrics["roc_auc"] is not None else "N/A"
+        print(f"{key:<30} | {metrics['accuracy']:>8.4f} | {metrics['precision']:>8.4f} | {metrics['recall']:>8.4f} | {metrics['f1']:>8.4f} | {auc_str:>8} | {metrics['training_time_sec']:>7.1f}")
 
-        auc_str = f"{metrics['roc_auc']:.4f}" if metrics['roc_auc'] is not None else "N/A"
-        print(f"{key:<30} | {metrics['accuracy']:>8.4f} | {metrics['precision']:>8.4f} | {metrics['recall']:>8.4f} | {metrics['f1']:>8.4f} | {auc_str:>8} | {elapsed:>7.1f}")
-
-    return stage1_results, fitted_common5_models
+    return results
 
 
-def run_stage2_and_unified_benchmarks(fitted_stage1_common5: dict[str, Stage1BinaryClassifier]) -> dict[str, Any]:
+def run_stage2_and_unified_benchmarks(suffix: str = "common5") -> dict[str, Any]:
     print("\n" + "=" * 80)
-    print("STAGE 2 & UNIFIED BENCHMARKS (COMMON-5 FEATURE SPACE)")
+    print(f"STAGE 2 & UNIFIED BENCHMARKS ({suffix.upper()} FEATURE SPACE)")
     print("=" * 80)
 
     results: dict[str, dict] = {}
@@ -180,39 +172,36 @@ def run_stage2_and_unified_benchmarks(fitted_stage1_common5: dict[str, Stage1Bin
     print(f"{'Dataset':<16} | {'Two-Stage (Cascaded) Macro F1':>30} | {'Unified Single-Stage Macro F1':>30} | {'Stage 2 Isolated Macro F1':>26}")
     print("-" * 110)
 
-    for ds in DATASETS:
+    for ds in (DATASETS if suffix == "common5" else COMMON7_DATASETS):
         t0 = time.time()
-        X_tr, y_bin_tr, y_mul_tr, X_te, y_bin_te, y_mul_te = load_multiclass_data(ds, "Common-5")
+        key = f"{ds}_{suffix}"
+        train_path, test_path = split_path(key, "train"), split_path(key, "test")
 
-        # 1. Stage 2 Attack-Only Classifier (Trained exclusively on ground-truth attacks)
-        attack_mask_tr = (y_mul_tr != "BENIGN")
-        X_tr_atk = X_tr[attack_mask_tr]
-        y_tr_atk = y_mul_tr[attack_mask_tr]
+        # Stage 2 attack-only classifier (trained exclusively on ground-truth attacks) and unified baseline.
+        stage2_clf = chunked.fit_stage2(train_path)
+        save_model_artifact(stage2_clf, f"stage2_multiclass_{ds}_{suffix}")
+        unified_clf = chunked.fit_unified(train_path)
+        save_model_artifact(unified_clf, f"unified_singlestage_{ds}_{suffix}")
 
-        stage2_clf = Stage2MultiClassClassifier(model_type="xgboost")
-        stage2_clf.fit(X_tr_atk, y_tr_atk)
-        save_model_artifact(stage2_clf, f"stage2_multiclass_{ds}_common5")
-
-        # Approach (a) Isolated evaluation (on ground-truth test attacks)
-        attack_mask_te = (y_mul_te != "BENIGN")
-        X_te_atk = X_te[attack_mask_te]
-        y_te_atk = y_mul_te[attack_mask_te]
-        y_pred_isolated = stage2_clf.predict(X_te_atk)
-        isolated_metrics = compute_multiclass_metrics(y_te_atk, y_pred_isolated)
-
-        # Approach (b) Cascaded End-to-End Evaluation using TwoStageIDSPipeline
-        stage1_clf = fitted_stage1_common5[ds]
+        stage1_clf = load_model_artifact(f"stage1_binary_{key}")
         pipeline = TwoStageIDSPipeline(stage1_clf, stage2_clf)
-        y_pred_cascaded = pipeline.predict(X_te)
-        cascaded_metrics = compute_multiclass_metrics(y_mul_te, y_pred_cascaded)
 
-        # 2. Unified Single-Stage Baseline Classifier (Trained on benign + all attack categories directly)
-        unified_clf = UnifiedSingleStageClassifier(model_type="xgboost")
-        unified_clf.fit(X_tr, y_mul_tr)
-        save_model_artifact(unified_clf, f"unified_singlestage_{ds}_common5")
+        feats = chunked.feature_names(test_path)
+        y_true, p_cascaded, p_unified, iso_true, iso_pred = [], [], [], [], []
+        for df in chunked.iter_batches(test_path, feats + ["label_multiclass"]):
+            X = df[feats].to_numpy(dtype=np.float32)
+            y = df["label_multiclass"].to_numpy().astype(str)
+            y_true.append(y)
+            p_cascaded.append(pipeline.predict(X))        # (b) cascaded end-to-end
+            p_unified.append(unified_clf.predict(X))
+            atk = y != "BENIGN"                           # (a) isolated: ground-truth attacks only
+            if atk.any():
+                iso_true.append(y[atk])
+                iso_pred.append(stage2_clf.predict(X[atk]))
 
-        y_pred_unified = unified_clf.predict(X_te)
-        unified_metrics = compute_multiclass_metrics(y_mul_te, y_pred_unified)
+        cascaded_metrics = compute_multiclass_metrics(np.concatenate(y_true), np.concatenate(p_cascaded))
+        unified_metrics = compute_multiclass_metrics(np.concatenate(y_true), np.concatenate(p_unified))
+        isolated_metrics = compute_multiclass_metrics(np.concatenate(iso_true), np.concatenate(iso_pred))
 
         results[ds] = {
             "two_stage_cascaded": cascaded_metrics,
@@ -232,98 +221,94 @@ def run_stage2_and_unified_benchmarks(fitted_stage1_common5: dict[str, Stage1Bin
 
 
 def run_cross_dataset_generalization_benchmarks() -> dict[str, Any]:
+    """Cross-dataset matrices from the saved Stage 1 models (nothing is retrained)."""
     print("\n" + "=" * 80)
     print("CROSS-DATASET GENERALIZATION BENCHMARKS")
     print("=" * 80)
 
-    # 1. Common-5 Feature Space (6x6 matrix)
-    print("\n--- Common-5 Feature Space (6x6 Generalization Matrix) ---")
-    data_common5: dict[str, tuple[np.ndarray, np.ndarray]] = {}
-    models_common5: dict[str, Stage1BinaryClassifier] = {}
+    out = {}
+    for label, suffix, names in [("common5_matrix", "common5", DATASETS), ("common7_matrix", "common7", COMMON7_DATASETS)]:
+        print(f"\n--- {suffix} feature space ({len(names)}x{len(names)} matrix) ---")
+        models = {ds: load_model_artifact(f"stage1_binary_{ds}_{suffix}") for ds in names}
+        data = {ds: chunked.load_xy(split_path(f"{ds}_{suffix}", "test")) for ds in names}
+        res = run_cross_dataset_matrix(models, data)
 
-    for ds in DATASETS:
-        X_tr, y_tr, X_te, y_te = load_processed_csv(f"{ds}_common5")
-        clf = Stage1BinaryClassifier(model_type="xgboost")
-        clf.fit(X_tr, y_tr)
-        models_common5[ds] = clf
-        data_common5[ds] = (X_te, y_te)
-
-    res_common5 = run_cross_dataset_matrix(models_common5, data_common5)
-
-    print("\nCommon-5 Binary F1-Score Matrix (Rows = Train Source, Cols = Test Target):")
-    header = f"{'Source':<18}" + "".join(f"{d:>14}" for d in DATASETS)
-    print(header)
-    print("-" * len(header))
-    for i, src in enumerate(DATASETS):
-        row_str = f"{src:<18}"
-        for j, tgt in enumerate(DATASETS):
-            f1_val = res_common5["f1_matrix"][i][j]
-            row_str += f"{f1_val:>14.4f}"
-        print(row_str)
-
-    # 2. Common-7 Feature Space (4x4 matrix)
-    print("\n--- Common-7 Feature Space (4x4 Generalization Matrix) ---")
-    data_common7: dict[str, tuple[np.ndarray, np.ndarray]] = {}
-    models_common7: dict[str, Stage1BinaryClassifier] = {}
-
-    for ds in COMMON7_DATASETS:
-        X_tr, y_tr, X_te, y_te = load_processed_csv(f"{ds}_common7")
-        clf = Stage1BinaryClassifier(model_type="xgboost")
-        clf.fit(X_tr, y_tr)
-        models_common7[ds] = clf
-        data_common7[ds] = (X_te, y_te)
-
-    res_common7 = run_cross_dataset_matrix(models_common7, data_common7)
-
-    print("\nCommon-7 Binary F1-Score Matrix (Rows = Train Source, Cols = Test Target):")
-    header7 = f"{'Source':<18}" + "".join(f"{d:>14}" for d in COMMON7_DATASETS)
-    print(header7)
-    print("-" * len(header7))
-    for i, src in enumerate(COMMON7_DATASETS):
-        row_str = f"{src:<18}"
-        for j, tgt in enumerate(COMMON7_DATASETS):
-            f1_val = res_common7["f1_matrix"][i][j]
-            row_str += f"{f1_val:>14.4f}"
-        print(row_str)
-
-    return {
-        "common5_matrix": res_common5,
-        "common7_matrix": res_common7,
-    }
+        print(f"\n{suffix} Binary F1-Score Matrix (Rows = Train Source, Cols = Test Target):")
+        header = f"{'Source':<18}" + "".join(f"{d:>16}" for d in res["datasets"])
+        print(header)
+        print("-" * len(header))
+        for i, src in enumerate(res["datasets"]):
+            print(f"{src:<18}" + "".join(f"{res['f1_matrix'][i][j]:>16.4f}" for j in range(len(res["datasets"]))))
+        out[label] = res
+    return out
 
 
 def main():
+    global DATASETS, COMMON7_DATASETS
+
+    parser = argparse.ArgumentParser(description="Train and evaluate the NIDS model suite.")
+    parser.add_argument(
+        "--datasets", nargs="+", choices=DATASETS, default=None,
+        help="Run only these datasets (default: all). Partial runs update their entries in "
+             "results/model_benchmarks.json and skip the cross-dataset matrices.",
+    )
+    parser.add_argument(
+        "--cross-dataset", action="store_true",
+        help="Only (re)compute the cross-dataset matrices from the saved Stage 1 models.",
+    )
+    args = parser.parse_args()
+    results_json = RESULTS_DIR / "model_benchmarks.json"
+
+    if args.cross_dataset:
+        full_output = json.loads(results_json.read_text())
+        full_output["cross_dataset_generalization"] = run_cross_dataset_generalization_benchmarks()
+        results_json.write_text(json.dumps(full_output, indent=2))
+        print(f"[✓] Cross-dataset results saved to {results_json}")
+        return
+
+    partial = args.datasets is not None and set(args.datasets) != set(DATASETS)
+    if args.datasets:
+        DATASETS = [d for d in DATASETS if d in args.datasets]
+        COMMON7_DATASETS = [d for d in COMMON7_DATASETS if d in args.datasets]
+
     print("================================================================================")
-    print("STARTING FULL NIDS MODEL TRAINING & EVALUATION SUITE")
+    print("STARTING NIDS MODEL TRAINING & EVALUATION SUITE")
     print("================================================================================")
     start_total_time = time.time()
 
-    # Step 1: Stage 1 Binary Classifiers
-    stage1_results, common5_models = run_stage1_binary_benchmarks()
+    stage1_results = run_stage1_binary_benchmarks()
+    multiclass_results = run_stage2_and_unified_benchmarks()
+    multiclass_results_c7 = run_stage2_and_unified_benchmarks("common7") if COMMON7_DATASETS else {}
+    cross_dataset_results = None if partial else run_cross_dataset_generalization_benchmarks()
 
-    # Step 2 & 3: Stage 2 Multi-Class & Unified Single-Stage Classifiers
-    multiclass_results = run_stage2_and_unified_benchmarks(common5_models)
-
-    # Step 4: Cross-Dataset Generalization
-    cross_dataset_results = run_cross_dataset_generalization_benchmarks()
-
-    # Save full consolidated results to JSON
     total_elapsed = round(time.time() - start_total_time, 1)
-    full_output = {
-        "meta": {
-            "date": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "total_execution_time_sec": total_elapsed,
-        },
-        "stage1_binary": stage1_results,
-        "stage2_multiclass_and_unified": multiclass_results,
-        "cross_dataset_generalization": cross_dataset_results,
+    run_info = {
+        "date": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "datasets": DATASETS,
+        "seconds": total_elapsed,
+        "peak_rss_mb": peak_rss_mb(),
     }
+    if results_json.exists():
+        full_output = json.loads(results_json.read_text())
+        full_output.setdefault("meta", {}).setdefault("runs", []).append(run_info)
+        full_output["stage1_binary"].update(stage1_results)
+        full_output["stage2_multiclass_and_unified"].update(multiclass_results)
+        full_output.setdefault("stage2_multiclass_and_unified_common7", {}).update(multiclass_results_c7)
+        if cross_dataset_results is not None:
+            full_output["cross_dataset_generalization"] = cross_dataset_results
+    else:
+        full_output = {
+            "meta": {"runs": [run_info]},
+            "stage1_binary": stage1_results,
+            "stage2_multiclass_and_unified": multiclass_results,
+            "stage2_multiclass_and_unified_common7": multiclass_results_c7,
+            "cross_dataset_generalization": cross_dataset_results,
+        }
 
-    results_json = RESULTS_DIR / "model_benchmarks.json"
     results_json.write_text(json.dumps(full_output, indent=2))
     print("\n" + "=" * 80)
-    print(f"[✓] ALL EXPERIMENTS COMPLETE. Results saved to {results_json}")
-    print(f"Total time elapsed: {total_elapsed}s")
+    print(f"[✓] EXPERIMENTS COMPLETE. Results saved to {results_json}")
+    print(f"Total time elapsed: {total_elapsed}s | peak RAM: {run_info['peak_rss_mb']} MB")
     print("=" * 80)
 
 

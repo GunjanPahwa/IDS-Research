@@ -1,0 +1,1636 @@
+{
+  "unsw-nb15": {
+    "classes": {
+      "BENIGN": {
+        "train_count": 56000,
+        "balanced_weight": 0.4472984693877551,
+        "sqrt_balanced_weight": 0.6688037599982188
+      },
+      "Botnet": {
+        "train_count": 130,
+        "balanced_weight": 192.68241758241757,
+        "sqrt_balanced_weight": 13.881009242213535
+      },
+      "DoS": {
+        "train_count": 12264,
+        "balanced_weight": 2.042458764327649,
+        "sqrt_balanced_weight": 1.429146166187227
+      },
+      "Exploitation": {
+        "train_count": 34526,
+        "balanced_weight": 0.7255029336069712,
+        "sqrt_balanced_weight": 0.8517645998789637
+      },
+      "Infiltration": {
+        "train_count": 1746,
+        "balanced_weight": 14.346342660775651,
+        "sqrt_balanced_weight": 3.78765661864637
+      },
+      "Other": {
+        "train_count": 58184,
+        "balanced_weight": 0.4305086327119876,
+        "sqrt_balanced_weight": 0.6561315666175402
+      },
+      "Probe/Reconnaissance": {
+        "train_count": 12491,
+        "balanced_weight": 2.0053409883687685,
+        "sqrt_balanced_weight": 1.4161006279105903
+      }
+    },
+    "conflicts": {
+      "rows": 140272,
+      "unique_vectors": 66813,
+      "rows_in_conflicting_vectors": 30270,
+      "accuracy_ceiling_majority_label_per_vector": 0.8959949241473708
+    },
+    "schemes": {
+      "none": {
+        "accuracy": 0.8137386295588697,
+        "macro_f1_present_classes": 0.566354562605976,
+        "weighted_f1": 0.7900367732438175,
+        "per_class": {
+          "BENIGN": {
+            "support": 11200,
+            "precision": 0.9073001158748552,
+            "recall": 0.9088392857142857,
+            "f1": 0.9080690485748695
+          },
+          "Botnet": {
+            "support": 26,
+            "precision": 0.6,
+            "recall": 0.34615384615384615,
+            "f1": 0.43902439024390244
+          },
+          "DoS": {
+            "support": 2453,
+            "precision": 0.7013888888888888,
+            "recall": 0.0411740725642071,
+            "f1": 0.0777820562187139
+          },
+          "Exploitation": {
+            "support": 6906,
+            "precision": 0.6063488981652266,
+            "recall": 0.9044309296264118,
+            "f1": 0.725983611320974
+          },
+          "Infiltration": {
+            "support": 349,
+            "precision": 0.9210526315789473,
+            "recall": 0.10028653295128939,
+            "f1": 0.18087855297157623
+          },
+          "Other": {
+            "support": 11637,
+            "precision": 0.8950988822012038,
+            "recall": 0.8945604537251869,
+            "f1": 0.8948295869686681
+          },
+          "Probe/Reconnaissance": {
+            "support": 2498,
+            "precision": 0.9041811846689896,
+            "recall": 0.6232986389111289,
+            "f1": 0.737914691943128
+          }
+        },
+        "confusion_matrix": [
+          [
+            10179,
+            2,
+            2,
+            128,
+            1,
+            874,
+            14
+          ],
+          [
+            0,
+            9,
+            0,
+            15,
+            0,
+            2,
+            0
+          ],
+          [
+            49,
+            2,
+            101,
+            2229,
+            0,
+            50,
+            22
+          ],
+          [
+            233,
+            2,
+            28,
+            6246,
+            0,
+            286,
+            111
+          ],
+          [
+            3,
+            0,
+            0,
+            305,
+            35,
+            3,
+            3
+          ],
+          [
+            695,
+            0,
+            6,
+            509,
+            2,
+            10410,
+            15
+          ],
+          [
+            60,
+            0,
+            7,
+            869,
+            0,
+            5,
+            1557
+          ]
+        ],
+        "fit_seconds": 4.5
+      },
+      "balanced": {
+        "accuracy": 0.7619835182069634,
+        "macro_f1_present_classes": 0.5986527322033083,
+        "weighted_f1": 0.787729698111564,
+        "per_class": {
+          "BENIGN": {
+            "support": 11200,
+            "precision": 0.9182505997416498,
+            "recall": 0.8885714285714286,
+            "f1": 0.9031672565568564
+          },
+          "Botnet": {
+            "support": 26,
+            "precision": 0.38235294117647056,
+            "recall": 1.0,
+            "f1": 0.5531914893617021
+          },
+          "DoS": {
+            "support": 2453,
+            "precision": 0.34295415959252973,
+            "recall": 0.49408887077048513,
+            "f1": 0.4048772340070152
+          },
+          "Exploitation": {
+            "support": 6906,
+            "precision": 0.8379846875771796,
+            "recall": 0.49131190269331015,
+            "f1": 0.619443176631675
+          },
+          "Infiltration": {
+            "support": 349,
+            "precision": 0.05318786225707467,
+            "recall": 0.4469914040114613,
+            "f1": 0.09506398537477148
+          },
+          "Other": {
+            "support": 11637,
+            "precision": 0.9072430321320788,
+            "recall": 0.8783191544212426,
+            "f1": 0.8925468279264726
+          },
+          "Probe/Reconnaissance": {
+            "support": 2498,
+            "precision": 0.7400251994960101,
+            "recall": 0.7053642914331465,
+            "f1": 0.7222791555646649
+          }
+        },
+        "confusion_matrix": [
+          [
+            9952,
+            0,
+            37,
+            163,
+            49,
+            817,
+            182
+          ],
+          [
+            0,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            4,
+            1212,
+            214,
+            917,
+            31,
+            56
+          ],
+          [
+            131,
+            27,
+            1519,
+            3393,
+            1290,
+            195,
+            351
+          ],
+          [
+            1,
+            1,
+            174,
+            11,
+            156,
+            0,
+            6
+          ],
+          [
+            734,
+            5,
+            211,
+            246,
+            196,
+            10221,
+            24
+          ],
+          [
+            1,
+            5,
+            381,
+            22,
+            325,
+            2,
+            1762
+          ]
+        ],
+        "fit_seconds": 4.3
+      },
+      "sqrt_balanced": {
+        "accuracy": 0.7948330434286692,
+        "macro_f1_present_classes": 0.6122673543184113,
+        "weighted_f1": 0.80246903707134,
+        "per_class": {
+          "BENIGN": {
+            "support": 11200,
+            "precision": 0.9144599144599145,
+            "recall": 0.8972321428571428,
+            "f1": 0.9057641173554464
+          },
+          "Botnet": {
+            "support": 26,
+            "precision": 0.30303030303030304,
+            "recall": 0.7692307692307693,
+            "f1": 0.43478260869565216
+          },
+          "DoS": {
+            "support": 2453,
+            "precision": 0.3483744892520874,
+            "recall": 0.7994292702812882,
+            "f1": 0.4852759218015343
+          },
+          "Exploitation": {
+            "support": 6906,
+            "precision": 0.7963621158268869,
+            "recall": 0.5515493773530263,
+            "f1": 0.6517238429292497
+          },
+          "Infiltration": {
+            "support": 349,
+            "precision": 0.59375,
+            "recall": 0.10888252148997135,
+            "f1": 0.18401937046004843
+          },
+          "Other": {
+            "support": 11637,
+            "precision": 0.9017209749279287,
+            "recall": 0.8869983672767896,
+            "f1": 0.8942990816149714
+          },
+          "Probe/Reconnaissance": {
+            "support": 2498,
+            "precision": 0.8010521281683405,
+            "recall": 0.6705364291433147,
+            "f1": 0.7300065373719765
+          }
+        },
+        "confusion_matrix": [
+          [
+            10049,
+            5,
+            8,
+            161,
+            4,
+            852,
+            121
+          ],
+          [
+            1,
+            20,
+            0,
+            4,
+            0,
+            1,
+            0
+          ],
+          [
+            31,
+            5,
+            1961,
+            378,
+            3,
+            43,
+            32
+          ],
+          [
+            177,
+            29,
+            2416,
+            3809,
+            13,
+            226,
+            236
+          ],
+          [
+            3,
+            0,
+            268,
+            33,
+            38,
+            1,
+            6
+          ],
+          [
+            715,
+            5,
+            323,
+            246,
+            5,
+            10322,
+            21
+          ],
+          [
+            13,
+            2,
+            653,
+            152,
+            1,
+            2,
+            1675
+          ]
+        ],
+        "fit_seconds": 4.4
+      }
+    },
+    "scaler_check": {
+      "none": {
+        "accuracy": 0.8135675382816733,
+        "macro_f1_present_classes": 0.5763595424603409,
+        "weighted_f1": 0.7899348727906649
+      },
+      "balanced": {
+        "accuracy": 0.7662893153497391,
+        "macro_f1_present_classes": 0.5971534566732198,
+        "weighted_f1": 0.7900733363795803
+      }
+    },
+    "stage1": {
+      "none": {
+        "accuracy": 0.9426273917134791,
+        "precision": 0.9402570196994723,
+        "recall": 0.9778373622690519,
+        "f1": 0.9586790437854268,
+        "false_positive_rate": 0.1324107142857143,
+        "tn": 9717,
+        "fp": 1483,
+        "fn": 529,
+        "tp": 23340,
+        "fit_seconds": 0.6
+      },
+      "balanced": {
+        "accuracy": 0.936781773075936,
+        "precision": 0.9729576234163391,
+        "recall": 0.9330512380074574,
+        "f1": 0.9525866678072671,
+        "false_positive_rate": 0.05526785714285714,
+        "tn": 10581,
+        "fp": 619,
+        "fn": 1598,
+        "tp": 22271,
+        "fit_seconds": 0.6
+      },
+      "sqrt_balanced": {
+        "accuracy": 0.9421426330947561,
+        "precision": 0.9629865174255915,
+        "recall": 0.9515689806862457,
+        "f1": 0.9572437045622169,
+        "false_positive_rate": 0.07794642857142857,
+        "tn": 10327,
+        "fp": 873,
+        "fn": 1156,
+        "tp": 22713,
+        "fit_seconds": 0.6
+      }
+    }
+  },
+  "nsl-kdd": {
+    "classes": {
+      "BENIGN": {
+        "train_count": 67343,
+        "balanced_weight": 0.2078463982893545,
+        "sqrt_balanced_weight": 0.45590174192401867
+      },
+      "Brute Force": {
+        "train_count": 53,
+        "balanced_weight": 264.0943396226415,
+        "sqrt_balanced_weight": 16.250979651166926
+      },
+      "Credential/Access Attack": {
+        "train_count": 26,
+        "balanced_weight": 538.3461538461538,
+        "sqrt_balanced_weight": 23.20228768561742
+      },
+      "DoS": {
+        "train_count": 45927,
+        "balanced_weight": 0.3047662594987698,
+        "sqrt_balanced_weight": 0.552056391593078
+      },
+      "Exploitation": {
+        "train_count": 30,
+        "balanced_weight": 466.56666666666666,
+        "sqrt_balanced_weight": 21.600154320436385
+      },
+      "Other": {
+        "train_count": 910,
+        "balanced_weight": 15.381318681318682,
+        "sqrt_balanced_weight": 3.921902431386926
+      },
+      "Privilege Escalation": {
+        "train_count": 22,
+        "balanced_weight": 636.2272727272727,
+        "sqrt_balanced_weight": 25.223545998278528
+      },
+      "Probe/Reconnaissance": {
+        "train_count": 11658,
+        "balanced_weight": 1.2006347572482416,
+        "sqrt_balanced_weight": 1.0957348024263178
+      },
+      "Web Attack": {
+        "train_count": 4,
+        "balanced_weight": 3499.25,
+        "sqrt_balanced_weight": 59.154458834478405
+      }
+    },
+    "conflicts": {
+      "rows": 100778,
+      "unique_vectors": 34833,
+      "rows_in_conflicting_vectors": 41366,
+      "accuracy_ceiling_majority_label_per_vector": 0.9537002123479331
+    },
+    "schemes": {
+      "none": {
+        "accuracy": 0.9523715022821988,
+        "macro_f1_present_classes": 0.7672740882840122,
+        "weighted_f1": 0.9490989439489127,
+        "per_class": {
+          "BENIGN": {
+            "support": 13469,
+            "precision": 0.9788398394746443,
+            "recall": 0.9959907936743634,
+            "f1": 0.9873408405093104
+          },
+          "Brute Force": {
+            "support": 11,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523
+          },
+          "Credential/Access Attack": {
+            "support": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DoS": {
+            "support": 9185,
+            "precision": 0.9081290060026452,
+            "recall": 0.971801850843767,
+            "f1": 0.9388871357946776
+          },
+          "Exploitation": {
+            "support": 6,
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6
+          },
+          "Other": {
+            "support": 182,
+            "precision": 1.0,
+            "recall": 0.9835164835164835,
+            "f1": 0.9916897506925207
+          },
+          "Privilege Escalation": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "Probe/Reconnaissance": {
+            "support": 2332,
+            "precision": 0.9959044368600682,
+            "recall": 0.6256432246998285,
+            "f1": 0.7685014485119831
+          },
+          "Web Attack": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            13415,
+            0,
+            0,
+            47,
+            1,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            1,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            259,
+            0,
+            0,
+            8926,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            179,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            19,
+            0,
+            0,
+            854,
+            0,
+            0,
+            0,
+            1459,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "fit_seconds": 4.2
+      },
+      "balanced": {
+        "accuracy": 0.9514586227426076,
+        "macro_f1_present_classes": 0.7237518354689284,
+        "weighted_f1": 0.9485541823758347,
+        "per_class": {
+          "BENIGN": {
+            "support": 13469,
+            "precision": 0.9797232999048386,
+            "recall": 0.9936892122652016,
+            "f1": 0.9866568374493181
+          },
+          "Brute Force": {
+            "support": 11,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523
+          },
+          "Credential/Access Attack": {
+            "support": 5,
+            "precision": 0.25,
+            "recall": 0.2,
+            "f1": 0.2222222222222222
+          },
+          "DoS": {
+            "support": 9185,
+            "precision": 0.9075843838958927,
+            "recall": 0.9719107240065324,
+            "f1": 0.9386467588454865
+          },
+          "Exploitation": {
+            "support": 6,
+            "precision": 0.6,
+            "recall": 0.5,
+            "f1": 0.5454545454545454
+          },
+          "Other": {
+            "support": 182,
+            "precision": 0.9944444444444445,
+            "recall": 0.9835164835164835,
+            "f1": 0.988950276243094
+          },
+          "Privilege Escalation": {
+            "support": 4,
+            "precision": 0.07142857142857142,
+            "recall": 0.25,
+            "f1": 0.1111111111111111
+          },
+          "Probe/Reconnaissance": {
+            "support": 2332,
+            "precision": 0.9878706199460916,
+            "recall": 0.6286449399656947,
+            "f1": 0.7683438155136268
+          },
+          "Web Attack": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            13384,
+            0,
+            3,
+            53,
+            1,
+            1,
+            9,
+            18,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            258,
+            0,
+            0,
+            8927,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            179,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0,
+            854,
+            0,
+            0,
+            0,
+            1466,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "fit_seconds": 3.9
+      },
+      "sqrt_balanced": {
+        "accuracy": 0.9522127406231395,
+        "macro_f1_present_classes": 0.7363017672845272,
+        "weighted_f1": 0.9491394832891856,
+        "per_class": {
+          "BENIGN": {
+            "support": 13469,
+            "precision": 0.9794695696646453,
+            "recall": 0.9953225926200906,
+            "f1": 0.9873324495507438
+          },
+          "Brute Force": {
+            "support": 11,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523
+          },
+          "Credential/Access Attack": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333333333333333
+          },
+          "DoS": {
+            "support": 9185,
+            "precision": 0.9081383519837233,
+            "recall": 0.9719107240065324,
+            "f1": 0.9389429397843807
+          },
+          "Exploitation": {
+            "support": 6,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "Other": {
+            "support": 182,
+            "precision": 1.0,
+            "recall": 0.9835164835164835,
+            "f1": 0.9916897506925207
+          },
+          "Privilege Escalation": {
+            "support": 4,
+            "precision": 0.1111111111111111,
+            "recall": 0.25,
+            "f1": 0.15384615384615385
+          },
+          "Probe/Reconnaissance": {
+            "support": 2332,
+            "precision": 0.9938858695652174,
+            "recall": 0.6273584905660378,
+            "f1": 0.7691903259726603
+          },
+          "Web Attack": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            13406,
+            0,
+            0,
+            47,
+            2,
+            0,
+            5,
+            9,
+            0
+          ],
+          [
+            1,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            258,
+            0,
+            0,
+            8927,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            179,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            15,
+            0,
+            0,
+            854,
+            0,
+            0,
+            0,
+            1463,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "fit_seconds": 3.9
+      }
+    },
+    "scaler_check": {
+      "none": {
+        "accuracy": 0.9523715022821988,
+        "macro_f1_present_classes": 0.7672740882840122,
+        "weighted_f1": 0.9490989439489127
+      },
+      "balanced": {
+        "accuracy": 0.9514586227426076,
+        "macro_f1_present_classes": 0.7237518354689284,
+        "weighted_f1": 0.9485541823758347
+      }
+    },
+    "stage1": {
+      "none": {
+        "accuracy": 0.98563206985513,
+        "precision": 0.9952928870292888,
+        "recall": 0.9737335834896811,
+        "f1": 0.9843952064833176,
+        "false_positive_rate": 0.004009206325636647,
+        "tn": 13415,
+        "fp": 54,
+        "fn": 308,
+        "tp": 11418,
+        "fit_seconds": 0.5
+      },
+      "balanced": {
+        "accuracy": 0.98563206985513,
+        "precision": 0.9952928870292888,
+        "recall": 0.9737335834896811,
+        "f1": 0.9843952064833176,
+        "false_positive_rate": 0.004009206325636647,
+        "tn": 13415,
+        "fp": 54,
+        "fn": 308,
+        "tp": 11418,
+        "fit_seconds": 0.5
+      },
+      "sqrt_balanced": {
+        "accuracy": 0.9853542369517762,
+        "precision": 0.9951172726480076,
+        "recall": 0.9733071806242538,
+        "f1": 0.984091399008407,
+        "false_positive_rate": 0.0041576954488083745,
+        "tn": 13413,
+        "fp": 56,
+        "fn": 313,
+        "tp": 11413,
+        "fit_seconds": 0.6
+      }
+    }
+  },
+  "kdd99": {
+    "classes": {
+      "BENIGN": {
+        "train_count": 778225,
+        "balanced_weight": 0.5594988595843104,
+        "sqrt_balanced_weight": 0.7479965638853634
+      },
+      "Brute Force": {
+        "train_count": 42,
+        "balanced_weight": 10367.047619047618,
+        "sqrt_balanced_weight": 101.818699751311
+      },
+      "Credential/Access Attack": {
+        "train_count": 22,
+        "balanced_weight": 19791.636363636364,
+        "sqrt_balanced_weight": 140.68275076794725
+      },
+      "DoS": {
+        "train_count": 3106695,
+        "balanced_weight": 0.14015408657753659,
+        "sqrt_balanced_weight": 0.37437158890270583
+      },
+      "Exploitation": {
+        "train_count": 24,
+        "balanced_weight": 18142.333333333332,
+        "sqrt_balanced_weight": 134.6934791789615
+      },
+      "Other": {
+        "train_count": 832,
+        "balanced_weight": 523.3365384615385,
+        "sqrt_balanced_weight": 22.876549968505707
+      },
+      "Privilege Escalation": {
+        "train_count": 17,
+        "balanced_weight": 25612.70588235294,
+        "sqrt_balanced_weight": 160.03970095683428
+      },
+      "Probe/Reconnaissance": {
+        "train_count": 32884,
+        "balanced_weight": 13.240968252037465,
+        "sqrt_balanced_weight": 3.6388141271625107
+      },
+      "Web Attack": {
+        "train_count": 3,
+        "balanced_weight": 145138.66666666666,
+        "sqrt_balanced_weight": 380.97069003621084
+      }
+    },
+    "conflicts": {
+      "rows": 3134995,
+      "unique_vectors": 236631,
+      "rows_in_conflicting_vectors": 740595,
+      "accuracy_ceiling_majority_label_per_vector": 0.9944963229606427
+    },
+    "schemes": {
+      "none": {
+        "accuracy": 0.9944472018465096,
+        "macro_f1_present_classes": 0.5878562926472483,
+        "weighted_f1": 0.9933542636168614,
+        "per_class": {
+          "BENIGN": {
+            "support": 155645,
+            "precision": 0.9979471124854052,
+            "recall": 0.9994410356901924,
+            "f1": 0.9986935154065671
+          },
+          "Brute Force": {
+            "support": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Credential/Access Attack": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DoS": {
+            "support": 621339,
+            "precision": 0.9935672645596432,
+            "recall": 0.9995557980426144,
+            "f1": 0.9965525347333931
+          },
+          "Exploitation": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75
+          },
+          "Other": {
+            "support": 167,
+            "precision": 0.9878048780487805,
+            "recall": 0.9700598802395209,
+            "f1": 0.9788519637462235
+          },
+          "Privilege Escalation": {
+            "support": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Probe/Reconnaissance": {
+            "support": 6577,
+            "precision": 0.9969360398314822,
+            "recall": 0.3957731488520602,
+            "f1": 0.566608619939051
+          },
+          "Web Attack": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            155558,
+            0,
+            0,
+            79,
+            0,
+            0,
+            1,
+            7,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            276,
+            0,
+            0,
+            621063,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            162,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            30,
+            0,
+            0,
+            3942,
+            0,
+            2,
+            0,
+            2603,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fit_seconds": 94.5
+      },
+      "balanced": {
+        "accuracy": 0.781512958868209,
+        "macro_f1_present_classes": 0.5933534255286439,
+        "weighted_f1": 0.8653721852294785,
+        "per_class": {
+          "BENIGN": {
+            "support": 155645,
+            "precision": 0.9980798006589046,
+            "recall": 0.998515853384304,
+            "f1": 0.9982977794050578
+          },
+          "Brute Force": {
+            "support": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Credential/Access Attack": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "DoS": {
+            "support": 621339,
+            "precision": 0.9999666947171161,
+            "recall": 0.7248281533913049,
+            "f1": 0.8404524324495809
+          },
+          "Exploitation": {
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Other": {
+            "support": 167,
+            "precision": 0.9939759036144579,
+            "recall": 0.9880239520958084,
+            "f1": 0.990990990990991
+          },
+          "Privilege Escalation": {
+            "support": 3,
+            "precision": 0.020202020202020204,
+            "recall": 0.6666666666666666,
+            "f1": 0.0392156862745098
+          },
+          "Probe/Reconnaissance": {
+            "support": 6577,
+            "precision": 0.036932426794754704,
+            "recall": 0.9960468298616391,
+            "f1": 0.07122394063765596
+          },
+          "Web Attack": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            155414,
+            0,
+            0,
+            6,
+            0,
+            1,
+            97,
+            127,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            275,
+            0,
+            0,
+            450364,
+            0,
+            0,
+            0,
+            170700,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0,
+            6551,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fit_seconds": 201.1
+      },
+      "sqrt_balanced": {
+        "accuracy": 0.994456133277363,
+        "macro_f1_present_classes": 0.6670053909502077,
+        "weighted_f1": 0.9933676587785443,
+        "per_class": {
+          "BENIGN": {
+            "support": 155645,
+            "precision": 0.9979982934168233,
+            "recall": 0.9994217610588197,
+            "f1": 0.9987095200184904
+          },
+          "Brute Force": {
+            "support": 8,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888
+          },
+          "Credential/Access Attack": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DoS": {
+            "support": 621339,
+            "precision": 0.9935720536312778,
+            "recall": 0.999559016897378,
+            "f1": 0.9965565434499712
+          },
+          "Exploitation": {
+            "support": 5,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091
+          },
+          "Other": {
+            "support": 167,
+            "precision": 0.9818181818181818,
+            "recall": 0.9700598802395209,
+            "f1": 0.9759036144578314
+          },
+          "Privilege Escalation": {
+            "support": 3,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "Probe/Reconnaissance": {
+            "support": 6577,
+            "precision": 0.9969407265774378,
+            "recall": 0.3963813288733465,
+            "f1": 0.5672323759791122
+          },
+          "Web Attack": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            155555,
+            2,
+            0,
+            76,
+            0,
+            3,
+            1,
+            8,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            274,
+            0,
+            0,
+            621065,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            162,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            28,
+            0,
+            0,
+            3942,
+            0,
+            0,
+            0,
+            2607,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fit_seconds": 558.6
+      }
+    },
+    "scaler_check": {
+      "none": {
+        "accuracy": 0.9944472018465096,
+        "macro_f1_present_classes": 0.5878562926472483,
+        "weighted_f1": 0.9933542636168614
+      },
+      "balanced": {
+        "accuracy": 0.781512958868209,
+        "macro_f1_present_classes": 0.5933534255286439,
+        "weighted_f1": 0.8653721852294785
+      }
+    },
+    "stage1": {
+      "none": {
+        "accuracy": 0.999485804766577,
+        "precision": 0.9998566607366682,
+        "recall": 0.9995016748818667,
+        "f1": 0.9996791362954175,
+        "false_positive_rate": 0.00057823894118025,
+        "tn": 155555,
+        "fp": 90,
+        "fn": 313,
+        "tp": 627791,
+        "fit_seconds": 10.0
+      },
+      "balanced": {
+        "accuracy": 0.9994909084413505,
+        "precision": 0.9998646227354171,
+        "recall": 0.9995000827888375,
+        "f1": 0.9996823195292278,
+        "false_positive_rate": 0.000546114555559125,
+        "tn": 155560,
+        "fp": 85,
+        "fn": 314,
+        "tp": 627790,
+        "fit_seconds": 11.9
+      },
+      "sqrt_balanced": {
+        "accuracy": 0.999481977010497,
+        "precision": 0.999858252266371,
+        "recall": 0.9994953065097499,
+        "f1": 0.999676746445007,
+        "false_positive_rate": 0.0005718140640560249,
+        "tn": 155556,
+        "fp": 89,
+        "fn": 317,
+        "tp": 627787,
+        "fit_seconds": 12.3
+      }
+    }
+  }
+}

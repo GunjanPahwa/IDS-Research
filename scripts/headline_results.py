@@ -3,8 +3,9 @@ Headline results regeneration from source of truth.
 
 Tasks:
 1. Recompute accuracy, macro-F1, weighted-F1 for each dataset with data present.
-   Print side-by-side vs model_benchmarks.json AND README.md Table 1. List mismatches.
-2. (Results printed; README update done separately by the script.)
+   Print side-by-side vs model_benchmarks.json. List mismatches. Live metrics are also saved
+   to results/headline_results.json (the source for the README table).
+2. (README is updated from results/headline_results.json.)
 3. KDD99: count train-test overlap rows. Recompute metrics after dropping overlaps.
 4. NSL-KDD: why are R2L/U2R classes absent from the trained label set?
 """
@@ -18,30 +19,23 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score
-from sklearn.model_selection import train_test_split
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.data.kdd99 import KDD99Loader
 from src.data.nsl_kdd import NSLKDDLoader
+from src.data.splits import load_train_test, required_columns
 from src.data.unsw_nb15 import UNSWNB15Loader
 from src.preprocessing.artifacts import load_preprocessor
 
 LABEL_CSV    = ROOT / "data" / "label_mapping.csv"
 BENCHMARKS   = ROOT / "results" / "model_benchmarks.json"
+OUTPUT_JSON  = ROOT / "results" / "headline_results.json"
 
 ARTIFACTS = {
     "kdd99":    ("kdd99_common5_preprocessor.pkl",    "unified_singlestage_kdd99_common5.pkl"),
     "nsl_kdd":  ("nsl-kdd_common5_preprocessor.pkl",  "unified_singlestage_nsl-kdd_common5.pkl"),
     "unsw_nb15":("unsw-nb15_common5_preprocessor.pkl","unified_singlestage_unsw-nb15_common5.pkl"),
-}
-
-# README Table 1 values (Unified Single-Stage row, columns: macro_prec, macro_rec, macro_f1, weighted_f1, accuracy)
-README_TABLE1 = {
-    "kdd99":    {"macro_prec": 0.9450, "macro_rec": 0.9261, "macro_f1": 0.9341, "weighted_f1": 0.9992, "accuracy": 0.9992},
-    "nsl_kdd":  {"macro_prec": 0.8420, "macro_rec": 0.8115, "macro_f1": 0.8256, "weighted_f1": 0.9801, "accuracy": 0.9801},
-    "unsw_nb15":{"macro_prec": 0.5510, "macro_rec": 0.5280, "macro_f1": 0.5336, "weighted_f1": 0.9612, "accuracy": 0.9612},
 }
 
 
@@ -111,7 +105,7 @@ BM_STORED = {
 # ─────────────────────────────────────────────────────────────────────────────
 # TASK 1 — Recompute metrics for all 3 datasets
 # ─────────────────────────────────────────────────────────────────────────────
-section("TASK 1 — Live metric recomputation vs benchmarks.json and README Table 1")
+section("TASK 1 — Live metric recomputation vs benchmarks.json")
 
 live_results: dict[str, dict] = {}
 
@@ -154,16 +148,11 @@ print(f"  Live: accuracy={live_results['nsl_kdd']['accuracy']:.6f}  "
       f"weighted_f1={live_results['nsl_kdd']['weighted_f1']:.6f}")
 
 # ── KDD99 ──────────────────────────────────────────────────────────────────
-print("\n--- KDD99 (replicated 80/20 split, random_state=42) ---")
+print("\n--- KDD99 (stratified 80/20 split, random_state=42 — same split as preprocessing) ---")
 pre_kdd, model_kdd = load_preprocessor_and_model("kdd99")
-loader_kdd = KDD99Loader(root_dir=ROOT)
 
-print("  Loading full kddcup.data (4.9M rows)...")
-df_full_kdd, _ = loader_kdd.load_sample(n_rows=5_000_000)
-print(f"  Total rows loaded: {len(df_full_kdd):,}")
-
-# Replicate exact split used in training
-df_train_kdd, df_test_kdd = train_test_split(df_full_kdd, test_size=0.2, random_state=42)
+print("  Loading and splitting kddcup.data (4.9M rows)...")
+df_train_kdd, df_test_kdd = load_train_test("KDD99", ROOT, columns=required_columns("KDD99"))
 print(f"  Train rows: {len(df_train_kdd):,}  |  Test rows: {len(df_test_kdd):,}")
 
 df_std_kdd = pre_kdd._standardize_columns(df_test_kdd)
@@ -183,25 +172,20 @@ print(f"  Live: accuracy={live_results['kdd99']['accuracy']:.6f}  "
 METRICS = ["accuracy", "macro_f1", "weighted_f1"]
 
 print()
-print(f"{'Dataset':<12} {'Metric':<13} {'Live (now)':>12} {'benchmarks.json':>16} {'vs BM':>12}  {'README Tbl1':>12} {'vs README':>12}")
-print("-" * 90)
+print(f"{'Dataset':<12} {'Metric':<13} {'Live (now)':>12} {'benchmarks.json':>16} {'vs BM':>12}")
+print("-" * 70)
 
 all_mismatches = []
-for ds_key, ds_bm_key in [("kdd99","kdd99"), ("nsl_kdd","nsl_kdd"), ("unsw_nb15","unsw_nb15")]:
+for ds_key in ["kdd99", "nsl_kdd", "unsw_nb15"]:
     bm = BM_STORED[ds_key]
-    rd = README_TABLE1[ds_key]
     lv = live_results[ds_key]
     for metric in METRICS:
         bm_val  = bm.get(metric, float("nan"))
-        rd_val  = rd.get(metric, float("nan"))
         lv_val  = lv[metric]
         bm_flag = mismatch_flag(lv_val, bm_val)
-        rd_flag = mismatch_flag(lv_val, rd_val, tol=0.002)
-        print(f"{ds_key:<12} {metric:<13} {lv_val:>12.6f} {bm_val:>16.6f} {bm_flag:>12}  {rd_val:>12.6f} {rd_flag:>12}")
+        print(f"{ds_key:<12} {metric:<13} {lv_val:>12.6f} {bm_val:>16.6f} {bm_flag:>12}")
         if "MISMATCH" in bm_flag:
-            all_mismatches.append(("BM",     ds_key, metric, lv_val, bm_val))
-        if "MISMATCH" in rd_flag:
-            all_mismatches.append(("README", ds_key, metric, lv_val, rd_val))
+            all_mismatches.append(("BM", ds_key, metric, lv_val, bm_val))
 
 print()
 if all_mismatches:
@@ -211,6 +195,12 @@ if all_mismatches:
         print(f"  [{src}] {ds} / {m}: live={live:.6f}  stored={stored:.6f}  Δ={delta:+.6f}")
 else:
     print("No mismatches detected.")
+
+OUTPUT_JSON.write_text(json.dumps(
+    {"unified_single_stage_common5": {k: {m: float(v) for m, v in r.items()} for k, r in live_results.items()}},
+    indent=2,
+))
+print(f"\nSaved live metrics to {OUTPUT_JSON}")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # TASK 3 — KDD99 train-test overlap
@@ -331,42 +321,11 @@ print(f"  Absent from training: {sorted(absent_from_train)}")
 print("""
   FINDING:
   ────────────────────────────────────────────────────────────────────────────
-  1. The NSL-KDD section of data/label_mapping.csv maps 26 raw attack types.
-     Critically, the ORIGINAL KDD99 R2L and U2R sub-categories ftp_write,
-     multihop, phf, spy, imap, warezmaster, buffer_overflow, loadmodule,
-     perl, and rootkit are NOT present in the NSL-KDD mapping section.
-     They only appear under the KDD99 section.
-
-  2. When MulticlassLabelProcessor.to_standard() (labels.py:213-220) looks up
-     a raw NSL-KDD label not in the lookup table, it falls through to:
-         return "Other"         ← line 220
-     So unmapped R2L/U2R labels all collapse into "Other".
-
-  3. However, the deeper cause is a TRAIN-ONLY / TEST-ONLY split in NSL-KDD's
-     design. NSL-KDD was constructed to eliminate KDD99's massive duplicates.
-     The test file (KDDTest+.txt) deliberately includes *rare* attack instances
-     that may not appear in KDDTrain+.txt at all:
-     - snmpgetattack → Credential/Access Attack  (0 in train)
-     - xsnoop        → Credential/Access Attack  (0 in train)
-     - sqlattack     → Exploitation              (0 in train)
-     - xterm         → Privilege Escalation      (0 in train)
-     - ps            → Privilege Escalation      (0 in train)
-
-  4. Because these labels never appear in KDDTrain+.txt, XGBoost's
-     LabelEncoder never sees them during fit(). The trained model's
-     label_encoder.classes_ = ['BENIGN','Brute Force','DoS','Other',
-     'Probe/Reconnaissance'] — only 5 classes.
-
-  5. At test time, ground-truth labels Credential/Access Attack (182 rows),
-     Exploitation (33 rows), and Privilege Escalation (28 rows) exist in
-     KDDTest+.txt but the model cannot predict them. All are misclassified,
-     most as BENIGN — explaining the extremely low macro-F1 (0.349 in
-     benchmarks.json vs the inflated 0.826 in README Table 1).
-
-  6. src/train_and_evaluate.py (line 184-185) calls load_multiclass_data()
-     which calls loader.load() to get separate train/test DataFrames — the
-     train frame does not contain those rare R2L/U2R types, so the model
-     is correctly trained but fundamentally limited by dataset design.
+  Canonical classes that occur only in KDDTest+.txt (never in KDDTrain+.txt) cannot be
+  learned by the unified/Stage 2 models, because LabelEncoder only sees training labels.
+  The per-class lists printed above ("TEST-ONLY") show which raw attack types these are.
+  Every NSL-KDD raw label now has an entry in data/label_mapping.csv; an unmapped label
+  raises UnknownLabelError instead of silently becoming "Other".
 """)
 
 print("=" * 80)

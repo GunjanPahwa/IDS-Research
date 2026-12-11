@@ -1,6 +1,17 @@
 import numpy as np
 import pandas as pd
 
+# Invisible Unicode characters that can appear in CSV headers (UTF-8 BOM, NBSP, zero-width chars).
+_INVISIBLE_CHARS = "\ufeff\u00a0\u200b\u200c\u200d\u2060\ufffe"
+# A UTF-8 BOM read with encoding="latin-1" appears as these three characters.
+_LATIN1_BOM = "\u00ef\u00bb\u00bf"
+
+
+def clean_column_name(name) -> str:
+    """Strip UTF-8 BOM (also its latin-1 form), invisible characters and whitespace from a header."""
+    text = str(name).replace(_LATIN1_BOM, "")
+    return text.strip(_INVISIBLE_CHARS).strip()
+
 def clean_numeric_extremes(df, numeric_cols):
     """Replaces infinite and invalid values in numeric columns with NaN so they can be imputed."""
     df_clean = df.copy()

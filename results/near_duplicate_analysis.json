@@ -1,0 +1,1105 @@
+{
+ "kdd99_common5": {
+  "n_test": 979687,
+  "all_rows": {
+   "n": 979687,
+   "n_benign": 194556,
+   "n_attack": 785131,
+   "attack_recall": 0.999515,
+   "n_attack_classes": 8,
+   "min_attack_class_rows": 1,
+   "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+   "attack_fraction": 0.8014100421869433,
+   "stage1_f1": 0.99969,
+   "stage1_fpr": 0.0005448302802278008,
+   "stage1_recall": 0.999515,
+   "cascaded_macro_f1": 0.662298,
+   "unified_macro_f1": 0.772072,
+   "cascaded_accuracy": 0.9945135538187196,
+   "unified_accuracy": 0.9944941598694277
+  },
+  "exact": {
+   "fraction_duplicate": 0.9539914278744129,
+   "fraction_duplicate_benign": 0.7698143465120583,
+   "fraction_duplicate_attack": 0.9996306348876811,
+   "non_duplicate_rows": {
+    "n": 45074,
+    "n_benign": 44784,
+    "n_attack": 290,
+    "attack_recall": 0.941379,
+    "n_attack_classes": 7,
+    "min_attack_class_rows": 1,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.0064338643120202335,
+    "stage1_f1": 0.966372,
+    "stage1_fpr": 4.465880671668453e-05,
+    "stage1_recall": 0.941379,
+    "cascaded_macro_f1": 0.706328,
+    "unified_macro_f1": 0.67935,
+    "cascaded_accuracy": 0.9995340994808537,
+    "unified_accuracy": 0.9995340994808537
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Brute Force",
+    "Credential/Access Attack",
+    "DoS",
+    "Exploitation",
+    "Other",
+    "Privilege Escalation",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.9976584358065382,
+   "fraction_duplicate_benign": 0.9884917453072637,
+   "fraction_duplicate_attack": 0.9999299479959395,
+   "non_duplicate_rows": {
+    "n": 2294,
+    "n_benign": 2239,
+    "n_attack": 55,
+    "attack_recall": 0.727273,
+    "n_attack_classes": 7,
+    "min_attack_class_rows": 1,
+    "flag": "TOO SMALL (<1000 rows or <100 of a class)",
+    "attack_fraction": 0.023975588491717523,
+    "stage1_f1": 0.824742,
+    "stage1_fpr": 0.0008932559178204555,
+    "stage1_recall": 0.727273,
+    "cascaded_macro_f1": 0.6632,
+    "unified_macro_f1": 0.653447,
+    "cascaded_accuracy": 0.9917175239755885,
+    "unified_accuracy": 0.9925893635571055
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Brute Force",
+    "Credential/Access Attack",
+    "DoS",
+    "Exploitation",
+    "Other",
+    "Privilege Escalation",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.999203827344856,
+   "fraction_duplicate_benign": 0.9961964678550135,
+   "fraction_duplicate_attack": 0.999949053087956,
+   "non_duplicate_rows": {
+    "n": 780,
+    "n_benign": 740,
+    "n_attack": 40,
+    "attack_recall": 0.65,
+    "n_attack_classes": 7,
+    "min_attack_class_rows": 1,
+    "flag": "TOO SMALL (<1000 rows or <100 of a class)",
+    "attack_fraction": 0.05128205128205128,
+    "stage1_f1": 0.764706,
+    "stage1_fpr": 0.002702702702702703,
+    "stage1_recall": 0.65,
+    "cascaded_macro_f1": 0.640458,
+    "unified_macro_f1": 0.640379,
+    "cascaded_accuracy": 0.9769230769230769,
+    "unified_accuracy": 0.9794871794871794
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Brute Force",
+    "Credential/Access Attack",
+    "DoS",
+    "Exploitation",
+    "Other",
+    "Privilege Escalation",
+    "Probe/Reconnaissance"
+   ]
+  }
+ },
+ "nsl-kdd_common5": {
+  "n_test": 22544,
+  "all_rows": {
+   "n": 22544,
+   "n_benign": 9711,
+   "n_attack": 12833,
+   "attack_recall": 0.705992,
+   "n_attack_classes": 8,
+   "min_attack_class_rows": 2,
+   "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+   "attack_fraction": 0.5692423704755145,
+   "stage1_f1": 0.813906,
+   "stage1_fpr": 0.038101122438471836,
+   "stage1_recall": 0.705992,
+   "cascaded_macro_f1": 0.315903,
+   "unified_macro_f1": 0.340402,
+   "cascaded_accuracy": 0.7176188786373314,
+   "unified_accuracy": 0.7401082327892122
+  },
+  "exact": {
+   "fraction_duplicate": 0.49955642299503195,
+   "fraction_duplicate_benign": 0.3047060035011842,
+   "fraction_duplicate_attack": 0.6470038182809943,
+   "non_duplicate_rows": {
+    "n": 11282,
+    "n_benign": 6752,
+    "n_attack": 4530,
+    "attack_recall": 0.361589,
+    "n_attack_classes": 8,
+    "min_attack_class_rows": 1,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.401524552384329,
+    "stage1_f1": 0.525674,
+    "stage1_fpr": 0.009478672985781991,
+    "stage1_recall": 0.361589,
+    "cascaded_macro_f1": 0.264739,
+    "unified_macro_f1": 0.335635,
+    "cascaded_accuracy": 0.6721326006027301,
+    "unified_accuracy": 0.7115759617089169
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Brute Force",
+    "Credential/Access Attack",
+    "DoS",
+    "Exploitation",
+    "Other",
+    "Privilege Escalation",
+    "Probe/Reconnaissance",
+    "Web Attack"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.7777235628105039,
+   "fraction_duplicate_benign": 0.9221501390176089,
+   "fraction_duplicate_attack": 0.6684329463102938,
+   "non_duplicate_rows": {
+    "n": 5011,
+    "n_benign": 756,
+    "n_attack": 4255,
+    "attack_recall": 0.332785,
+    "n_attack_classes": 8,
+    "min_attack_class_rows": 1,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.8491319097984434,
+    "stage1_f1": 0.4945,
+    "stage1_fpr": 0.07407407407407407,
+    "stage1_recall": 0.332785,
+    "cascaded_macro_f1": 0.193963,
+    "unified_macro_f1": 0.269269,
+    "cascaded_accuracy": 0.27399720614647777,
+    "unified_accuracy": 0.36300139692676114
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Brute Force",
+    "Credential/Access Attack",
+    "DoS",
+    "Exploitation",
+    "Other",
+    "Privilege Escalation",
+    "Probe/Reconnaissance",
+    "Web Attack"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.8153832505322924,
+   "fraction_duplicate_benign": 0.9623107815878901,
+   "fraction_duplicate_attack": 0.7042001090937426,
+   "non_duplicate_rows": {
+    "n": 4162,
+    "n_benign": 366,
+    "n_attack": 3796,
+    "attack_recall": 0.349579,
+    "n_attack_classes": 8,
+    "min_attack_class_rows": 1,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.9120615088899567,
+    "stage1_f1": 0.513843,
+    "stage1_fpr": 0.11475409836065574,
+    "stage1_recall": 0.349579,
+    "cascaded_macro_f1": 0.17994,
+    "unified_macro_f1": 0.256185,
+    "cascaded_accuracy": 0.2181643440653532,
+    "unified_accuracy": 0.32436328688130706
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Brute Force",
+    "Credential/Access Attack",
+    "DoS",
+    "Exploitation",
+    "Other",
+    "Privilege Escalation",
+    "Probe/Reconnaissance",
+    "Web Attack"
+   ]
+  }
+ },
+ "unsw-nb15_common5": {
+  "n_test": 82332,
+  "all_rows": {
+   "n": 82332,
+   "n_benign": 37000,
+   "n_attack": 45332,
+   "attack_recall": 0.95758,
+   "n_attack_classes": 6,
+   "min_attack_class_rows": 44,
+   "flag": "",
+   "attack_fraction": 0.5506000097167566,
+   "stage1_f1": 0.904524,
+   "stage1_fpr": 0.1957027027027027,
+   "stage1_recall": 0.95758,
+   "cascaded_macro_f1": 0.575223,
+   "unified_macro_f1": 0.559838,
+   "cascaded_accuracy": 0.779696837195744,
+   "unified_accuracy": 0.764975951027547
+  },
+  "exact": {
+   "fraction_duplicate": 0.43980469319341203,
+   "fraction_duplicate_benign": 0.23108108108108108,
+   "fraction_duplicate_attack": 0.6101650048530839,
+   "non_duplicate_rows": {
+    "n": 46122,
+    "n_benign": 28450,
+    "n_attack": 17672,
+    "attack_recall": 0.904255,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 41,
+    "flag": "",
+    "attack_fraction": 0.3831577121547201,
+    "stage1_f1": 0.809503,
+    "stage1_fpr": 0.20488576449912127,
+    "stage1_recall": 0.904255,
+    "cascaded_macro_f1": 0.537176,
+    "unified_macro_f1": 0.518672,
+    "cascaded_accuracy": 0.7530029053380166,
+    "unified_accuracy": 0.7312128702137809
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.8181751931205363,
+   "fraction_duplicate_benign": 0.8072972972972973,
+   "fraction_duplicate_attack": 0.8270537368746139,
+   "non_duplicate_rows": {
+    "n": 14970,
+    "n_benign": 7130,
+    "n_attack": 7840,
+    "attack_recall": 0.96352,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 13,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.5237140948563794,
+    "stage1_f1": 0.886256,
+    "stage1_fpr": 0.23183730715287518,
+    "stage1_recall": 0.96352,
+    "cascaded_macro_f1": 0.467256,
+    "unified_macro_f1": 0.481736,
+    "cascaded_accuracy": 0.749565798263193,
+    "unified_accuracy": 0.7533066132264529
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.9332823203614633,
+   "fraction_duplicate_benign": 0.9198378378378378,
+   "fraction_duplicate_attack": 0.9442557134033354,
+   "non_duplicate_rows": {
+    "n": 5493,
+    "n_benign": 2966,
+    "n_attack": 2527,
+    "attack_recall": 0.956074,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 2,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.4600400509739669,
+    "stage1_f1": 0.900317,
+    "stage1_fpr": 0.14295347269049224,
+    "stage1_recall": 0.956074,
+    "cascaded_macro_f1": 0.40598,
+    "unified_macro_f1": 0.402259,
+    "cascaded_accuracy": 0.7636992535954852,
+    "unified_accuracy": 0.7709812488621882
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  }
+ },
+ "unsw-nb15_common7": {
+  "n_test": 82332,
+  "all_rows": {
+   "n": 82332,
+   "n_benign": 37000,
+   "n_attack": 45332,
+   "attack_recall": 0.957138,
+   "n_attack_classes": 6,
+   "min_attack_class_rows": 44,
+   "flag": "",
+   "attack_fraction": 0.5506000097167566,
+   "stage1_f1": 0.908005,
+   "stage1_fpr": 0.1851081081081081,
+   "stage1_recall": 0.957138,
+   "cascaded_macro_f1": 0.582325,
+   "unified_macro_f1": 0.564027,
+   "cascaded_accuracy": 0.7859034154399261,
+   "unified_accuracy": 0.7665306320750134
+  },
+  "exact": {
+   "fraction_duplicate": 0.43980469319341203,
+   "fraction_duplicate_benign": 0.23108108108108108,
+   "fraction_duplicate_attack": 0.6101650048530839,
+   "non_duplicate_rows": {
+    "n": 46122,
+    "n_benign": 28450,
+    "n_attack": 17672,
+    "attack_recall": 0.903124,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 41,
+    "flag": "",
+    "attack_fraction": 0.3831577121547201,
+    "stage1_f1": 0.817037,
+    "stage1_fpr": 0.19107205623901583,
+    "stage1_recall": 0.903124,
+    "cascaded_macro_f1": 0.550347,
+    "unified_macro_f1": 0.526367,
+    "cascaded_accuracy": 0.7642339881184684,
+    "unified_accuracy": 0.735570877238628
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.8063936258077053,
+   "fraction_duplicate_benign": 0.7924324324324324,
+   "fraction_duplicate_attack": 0.8177887584928969,
+   "non_duplicate_rows": {
+    "n": 15940,
+    "n_benign": 7680,
+    "n_attack": 8260,
+    "attack_recall": 0.959322,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 13,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.5181932245922208,
+    "stage1_f1": 0.893651,
+    "stage1_fpr": 0.20182291666666666,
+    "stage1_recall": 0.959322,
+    "cascaded_macro_f1": 0.496658,
+    "unified_macro_f1": 0.497321,
+    "cascaded_accuracy": 0.771267252195734,
+    "unified_accuracy": 0.760288582183187
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.9096098722246514,
+   "fraction_duplicate_benign": 0.8874594594594595,
+   "fraction_duplicate_attack": 0.9276890496779318,
+   "non_duplicate_rows": {
+    "n": 7442,
+    "n_benign": 4164,
+    "n_attack": 3278,
+    "attack_recall": 0.956071,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 2,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.4404729911314163,
+    "stage1_f1": 0.91517,
+    "stage1_fpr": 0.10494716618635927,
+    "stage1_recall": 0.956071,
+    "cascaded_macro_f1": 0.442838,
+    "unified_macro_f1": 0.436258,
+    "cascaded_accuracy": 0.8024724536414942,
+    "unified_accuracy": 0.7940069873689868
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  }
+ },
+ "uwf_zeekdata_common5": {
+  "n_test": 379723,
+  "all_rows": {
+   "n": 379723,
+   "n_benign": 191622,
+   "n_attack": 188101,
+   "attack_recall": 0.995603,
+   "n_attack_classes": 4,
+   "min_attack_class_rows": 953,
+   "flag": "",
+   "attack_fraction": 0.49536372566318077,
+   "stage1_f1": 0.996064,
+   "stage1_fpr": 0.003407750675809667,
+   "stage1_recall": 0.995603,
+   "cascaded_macro_f1": 0.855165,
+   "unified_macro_f1": 0.852454,
+   "cascaded_accuracy": 0.9921363730930178,
+   "unified_accuracy": 0.9914937994274774
+  },
+  "exact": {
+   "fraction_duplicate": 0.7259396981483871,
+   "fraction_duplicate_benign": 0.9387544227698281,
+   "fraction_duplicate_attack": 0.5091413655429796,
+   "non_duplicate_rows": {
+    "n": 104067,
+    "n_benign": 11736,
+    "n_attack": 92331,
+    "attack_recall": 0.999935,
+    "n_attack_classes": 4,
+    "min_attack_class_rows": 175,
+    "flag": "",
+    "attack_fraction": 0.8872264983135865,
+    "stage1_f1": 0.999935,
+    "stage1_fpr": 0.0005112474437627812,
+    "stage1_recall": 0.999935,
+    "cascaded_macro_f1": 0.936713,
+    "unified_macro_f1": 0.939597,
+    "cascaded_accuracy": 0.9986258852470044,
+    "unified_accuracy": 0.9986643220233119
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Credential/Access Attack",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.9993784943234937,
+   "fraction_duplicate_benign": 0.9992119902725157,
+   "fraction_duplicate_attack": 0.9995481151083726,
+   "non_duplicate_rows": {
+    "n": 236,
+    "n_benign": 151,
+    "n_attack": 85,
+    "attack_recall": 1.0,
+    "n_attack_classes": 4,
+    "min_attack_class_rows": 3,
+    "flag": "TOO SMALL (<1000 rows or <100 of a class)",
+    "attack_fraction": 0.3601694915254237,
+    "stage1_f1": 1.0,
+    "stage1_fpr": 0.0,
+    "stage1_recall": 1.0,
+    "cascaded_macro_f1": 0.943388,
+    "unified_macro_f1": 0.944632,
+    "cascaded_accuracy": 0.9872881355932204,
+    "unified_accuracy": 0.9872881355932204
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Credential/Access Attack",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.9998841260603124,
+   "fraction_duplicate_benign": 0.9998904092431975,
+   "fraction_duplicate_attack": 0.9998777252646185,
+   "non_duplicate_rows": {
+    "n": 44,
+    "n_benign": 21,
+    "n_attack": 23,
+    "attack_recall": 1.0,
+    "n_attack_classes": 4,
+    "min_attack_class_rows": 2,
+    "flag": "TOO SMALL (<1000 rows or <100 of a class)",
+    "attack_fraction": 0.5227272727272727,
+    "stage1_f1": 1.0,
+    "stage1_fpr": 0.0,
+    "stage1_recall": 1.0,
+    "cascaded_macro_f1": 0.873333,
+    "unified_macro_f1": 0.878156,
+    "cascaded_accuracy": 0.9318181818181818,
+    "unified_accuracy": 0.9318181818181818
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Credential/Access Attack",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  }
+ },
+ "uwf_zeekdata_common7": {
+  "n_test": 379723,
+  "all_rows": {
+   "n": 379723,
+   "n_benign": 191622,
+   "n_attack": 188101,
+   "attack_recall": 0.999995,
+   "n_attack_classes": 4,
+   "min_attack_class_rows": 953,
+   "flag": "",
+   "attack_fraction": 0.49536372566318077,
+   "stage1_f1": 0.99875,
+   "stage1_fpr": 0.0024527455093882747,
+   "stage1_recall": 0.999995,
+   "cascaded_macro_f1": 0.895834,
+   "unified_macro_f1": 0.89546,
+   "cascaded_accuracy": 0.9942221040073949,
+   "unified_accuracy": 0.9943090094621606
+  },
+  "exact": {
+   "fraction_duplicate": 0.698222125075384,
+   "fraction_duplicate_benign": 0.938514366826356,
+   "fraction_duplicate_attack": 0.4534319328445888,
+   "non_duplicate_rows": {
+    "n": 114592,
+    "n_benign": 11782,
+    "n_attack": 102810,
+    "attack_recall": 0.99999,
+    "n_attack_classes": 4,
+    "min_attack_class_rows": 266,
+    "flag": "",
+    "attack_fraction": 0.8971830494275342,
+    "stage1_f1": 0.999908,
+    "stage1_fpr": 0.0015277542013240537,
+    "stage1_recall": 0.99999,
+    "cascaded_macro_f1": 0.968296,
+    "unified_macro_f1": 0.967456,
+    "cascaded_accuracy": 0.999240784697012,
+    "unified_accuracy": 0.999232058084334
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Credential/Access Attack",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.9981196819787055,
+   "fraction_duplicate_benign": 0.9991702414127814,
+   "fraction_duplicate_attack": 0.9970494574723154,
+   "non_duplicate_rows": {
+    "n": 714,
+    "n_benign": 159,
+    "n_attack": 555,
+    "attack_recall": 0.998198,
+    "n_attack_classes": 4,
+    "min_attack_class_rows": 7,
+    "flag": "TOO SMALL (<1000 rows or <100 of a class)",
+    "attack_fraction": 0.7773109243697479,
+    "stage1_f1": 0.999098,
+    "stage1_fpr": 0.0,
+    "stage1_recall": 0.998198,
+    "cascaded_macro_f1": 0.947166,
+    "unified_macro_f1": 0.962608,
+    "cascaded_accuracy": 0.9929971988795518,
+    "unified_accuracy": 0.9943977591036415
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Credential/Access Attack",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.9997656186219955,
+   "fraction_duplicate_benign": 0.9998851906357308,
+   "fraction_duplicate_attack": 0.9996438083795408,
+   "non_duplicate_rows": {
+    "n": 89,
+    "n_benign": 22,
+    "n_attack": 67,
+    "attack_recall": 0.985075,
+    "n_attack_classes": 4,
+    "min_attack_class_rows": 5,
+    "flag": "TOO SMALL (<1000 rows or <100 of a class)",
+    "attack_fraction": 0.7528089887640449,
+    "stage1_f1": 0.992481,
+    "stage1_fpr": 0.0,
+    "stage1_recall": 0.985075,
+    "cascaded_macro_f1": 0.879167,
+    "unified_macro_f1": 0.909006,
+    "cascaded_accuracy": 0.9438202247191011,
+    "unified_accuracy": 0.9550561797752809
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Credential/Access Attack",
+    "Infiltration",
+    "Other",
+    "Probe/Reconnaissance"
+   ]
+  }
+ },
+ "cic-ids2017_common5": {
+  "n_test": 566152,
+  "all_rows": {
+   "n": 566152,
+   "n_benign": 454623,
+   "n_attack": 111529,
+   "attack_recall": 0.983861,
+   "n_attack_classes": 8,
+   "min_attack_class_rows": 2,
+   "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+   "attack_fraction": 0.19699479998304342,
+   "stage1_f1": 0.972469,
+   "stage1_fpr": 0.009706943995354392,
+   "stage1_recall": 0.983861,
+   "cascaded_macro_f1": 0.712429,
+   "unified_macro_f1": 0.766096,
+   "cascaded_accuracy": 0.9889181703853382,
+   "unified_accuracy": 0.9809874380025152
+  },
+  "exact": {
+   "fraction_duplicate": 0.39893173564696405,
+   "fraction_duplicate_benign": 0.3908821155110938,
+   "fraction_duplicate_attack": 0.43174421002609187,
+   "non_duplicate_rows": {
+    "n": 340296,
+    "n_benign": 276919,
+    "n_attack": 63377,
+    "attack_recall": 0.984316,
+    "n_attack_classes": 8,
+    "min_attack_class_rows": 2,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.18624080212520863,
+    "stage1_f1": 0.98347,
+    "stage1_fpr": 0.003983114195847883,
+    "stage1_recall": 0.984316,
+    "cascaded_macro_f1": 0.729609,
+    "unified_macro_f1": 0.802883,
+    "cascaded_accuracy": 0.9937172344076921,
+    "unified_accuracy": 0.9825769330230153
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Probe/Reconnaissance",
+    "Web Attack"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.9326170357077251,
+   "fraction_duplicate_benign": 0.9168959775462306,
+   "fraction_duplicate_attack": 0.9967004097588968,
+   "non_duplicate_rows": {
+    "n": 38149,
+    "n_benign": 37781,
+    "n_attack": 368,
+    "attack_recall": 0.845109,
+    "n_attack_classes": 7,
+    "min_attack_class_rows": 4,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.00964638653699966,
+    "stage1_f1": 0.832664,
+    "stage1_fpr": 0.0017998464836822743,
+    "stage1_recall": 0.845109,
+    "cascaded_macro_f1": 0.64196,
+    "unified_macro_f1": 0.752474,
+    "cascaded_accuracy": 0.9966447351175654,
+    "unified_accuracy": 0.9965660960968833
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Probe/Reconnaissance",
+    "Web Attack"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.9934628862920205,
+   "fraction_duplicate_benign": 0.9919647708100998,
+   "fraction_duplicate_attack": 0.9995696186642039,
+   "non_duplicate_rows": {
+    "n": 3701,
+    "n_benign": 3653,
+    "n_attack": 48,
+    "attack_recall": 0.625,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 1,
+    "flag": "TOO SMALL (<1000 rows or <100 of a class)",
+    "attack_fraction": 0.012969467711429343,
+    "stage1_f1": 0.652174,
+    "stage1_fpr": 0.0038324664659184233,
+    "stage1_recall": 0.625,
+    "cascaded_macro_f1": 0.658508,
+    "unified_macro_f1": 0.694807,
+    "cascaded_accuracy": 0.9913536881923805,
+    "unified_accuracy": 0.9894623074844636
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Probe/Reconnaissance"
+   ]
+  }
+ },
+ "cic-ids2017_common7": {
+  "n_test": 566152,
+  "all_rows": {
+   "n": 566152,
+   "n_benign": 454623,
+   "n_attack": 111529,
+   "attack_recall": 0.989196,
+   "n_attack_classes": 8,
+   "min_attack_class_rows": 2,
+   "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+   "attack_fraction": 0.19699479998304342,
+   "stage1_f1": 0.982229,
+   "stage1_fpr": 0.006130354161580034,
+   "stage1_recall": 0.989196,
+   "cascaded_macro_f1": 0.807058,
+   "unified_macro_f1": 0.793446,
+   "cascaded_accuracy": 0.9929188627789004,
+   "unified_accuracy": 0.9866890870296317
+  },
+  "exact": {
+   "fraction_duplicate": 0.39244584493210305,
+   "fraction_duplicate_benign": 0.38500911744456395,
+   "fraction_duplicate_attack": 0.42275999964134886,
+   "non_duplicate_rows": {
+    "n": 343968,
+    "n_benign": 279589,
+    "n_attack": 64379,
+    "attack_recall": 0.990836,
+    "n_attack_classes": 8,
+    "min_attack_class_rows": 2,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.18716566657363476,
+    "stage1_f1": 0.990728,
+    "stage1_fpr": 0.0021603138893161035,
+    "stage1_recall": 0.990836,
+    "cascaded_macro_f1": 0.81476,
+    "unified_macro_f1": 0.821853,
+    "cascaded_accuracy": 0.9964822309052005,
+    "unified_accuracy": 0.9879203879430645
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Probe/Reconnaissance",
+    "Web Attack"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.8860694654439091,
+   "fraction_duplicate_benign": 0.8613730497577113,
+   "fraction_duplicate_attack": 0.9867388750907836,
+   "non_duplicate_rows": {
+    "n": 64502,
+    "n_benign": 63023,
+    "n_attack": 1479,
+    "attack_recall": 0.974983,
+    "n_attack_classes": 8,
+    "min_attack_class_rows": 2,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.022929521565222783,
+    "stage1_f1": 0.969738,
+    "stage1_fpr": 0.0008409628230963299,
+    "stage1_recall": 0.974983,
+    "cascaded_macro_f1": 0.804796,
+    "unified_macro_f1": 0.872317,
+    "cascaded_accuracy": 0.9985891910328362,
+    "unified_accuracy": 0.998666708009054
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Exploitation",
+    "Infiltration",
+    "Probe/Reconnaissance",
+    "Web Attack"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.96918495386398,
+   "fraction_duplicate_benign": 0.9622764356400798,
+   "fraction_duplicate_attack": 0.9973459817625909,
+   "non_duplicate_rows": {
+    "n": 17446,
+    "n_benign": 17150,
+    "n_attack": 296,
+    "attack_recall": 0.932432,
+    "n_attack_classes": 7,
+    "min_attack_class_rows": 2,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.01696663991745959,
+    "stage1_f1": 0.918469,
+    "stage1_fpr": 0.0016909620991253644,
+    "stage1_recall": 0.932432,
+    "cascaded_macro_f1": 0.700867,
+    "unified_macro_f1": 0.743286,
+    "cascaded_accuracy": 0.9971340135274561,
+    "unified_accuracy": 0.9974206121747106
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Probe/Reconnaissance",
+    "Web Attack"
+   ]
+  }
+ },
+ "cse-cic-ids2018_common5": {
+  "n_test": 1331911,
+  "all_rows": {
+   "n": 1331911,
+   "n_benign": 1065806,
+   "n_attack": 266105,
+   "attack_recall": 0.897811,
+   "n_attack_classes": 6,
+   "min_attack_class_rows": 176,
+   "flag": "",
+   "attack_fraction": 0.1997918779858414,
+   "stage1_f1": 0.909801,
+   "stage1_fpr": 0.01893308913629685,
+   "stage1_recall": 0.897811,
+   "cascaded_macro_f1": 0.745308,
+   "unified_macro_f1": 0.692598,
+   "cascaded_accuracy": 0.9557778259958811,
+   "unified_accuracy": 0.9515981172916208
+  },
+  "exact": {
+   "fraction_duplicate": 0.3423667196982381,
+   "fraction_duplicate_benign": 0.343998814043081,
+   "fraction_duplicate_attack": 0.3358298416038782,
+   "non_duplicate_rows": {
+    "n": 875909,
+    "n_benign": 699170,
+    "n_attack": 176739,
+    "attack_recall": 0.936437,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 86,
+    "flag": "",
+    "attack_fraction": 0.20177781025197822,
+    "stage1_f1": 0.942686,
+    "stage1_fpr": 0.012716506715105054,
+    "stage1_recall": 0.936437,
+    "cascaded_macro_f1": 0.805987,
+    "unified_macro_f1": 0.750413,
+    "cascaded_accuracy": 0.9714958974048674,
+    "unified_accuracy": 0.968448777213158
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Web Attack"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.9846693960782665,
+   "fraction_duplicate_benign": 0.9817874922828357,
+   "fraction_duplicate_attack": 0.9962120215704328,
+   "non_duplicate_rows": {
+    "n": 20419,
+    "n_benign": 19411,
+    "n_attack": 1008,
+    "attack_recall": 0.552579,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 2,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.049365786767226603,
+    "stage1_f1": 0.672705,
+    "stage1_fpr": 0.0046880634691669676,
+    "stage1_recall": 0.552579,
+    "cascaded_macro_f1": 0.689034,
+    "unified_macro_f1": 0.722608,
+    "cascaded_accuracy": 0.9734560948136539,
+    "unified_accuracy": 0.9684607473431608
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Web Attack"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.9982934295159361,
+   "fraction_duplicate_benign": 0.9979639821881281,
+   "fraction_duplicate_attack": 0.9996129347438041,
+   "non_duplicate_rows": {
+    "n": 2273,
+    "n_benign": 2170,
+    "n_attack": 103,
+    "attack_recall": 0.495146,
+    "n_attack_classes": 4,
+    "min_attack_class_rows": 8,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.045314562252529694,
+    "stage1_f1": 0.573034,
+    "stage1_fpr": 0.011059907834101382,
+    "stage1_recall": 0.495146,
+    "cascaded_macro_f1": 0.745827,
+    "unified_macro_f1": 0.634645,
+    "cascaded_accuracy": 0.9665640123185217,
+    "unified_accuracy": 0.9564452265728113
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "DDoS",
+    "DoS",
+    "Infiltration"
+   ]
+  }
+ },
+ "cse-cic-ids2018_common7": {
+  "n_test": 1331911,
+  "all_rows": {
+   "n": 1331911,
+   "n_benign": 1065806,
+   "n_attack": 266105,
+   "attack_recall": 0.905387,
+   "n_attack_classes": 6,
+   "min_attack_class_rows": 176,
+   "flag": "",
+   "attack_fraction": 0.1997918779858414,
+   "stage1_f1": 0.933869,
+   "stage1_fpr": 0.008392709367370797,
+   "stage1_recall": 0.905387,
+   "cascaded_macro_f1": 0.764173,
+   "unified_macro_f1": 0.716234,
+   "cascaded_accuracy": 0.9667365161786335,
+   "unified_accuracy": 0.9631401797867876
+  },
+  "exact": {
+   "fraction_duplicate": 0.32906252745115855,
+   "fraction_duplicate_benign": 0.33512196403473055,
+   "fraction_duplicate_attack": 0.3047932207211439,
+   "non_duplicate_rows": {
+    "n": 893629,
+    "n_benign": 708631,
+    "n_attack": 184998,
+    "attack_recall": 0.947248,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 89,
+    "flag": "",
+    "attack_fraction": 0.207018796390896,
+    "stage1_f1": 0.963169,
+    "stage1_fpr": 0.005140898436562894,
+    "stage1_recall": 0.947248,
+    "cascaded_macro_f1": 0.82625,
+    "unified_macro_f1": 0.797186,
+    "cascaded_accuracy": 0.9802445981497915,
+    "unified_accuracy": 0.9784295272422896
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Web Attack"
+   ]
+  },
+  "near16": {
+   "fraction_duplicate": 0.9696766525691282,
+   "fraction_duplicate_benign": 0.9636922666976917,
+   "fraction_duplicate_attack": 0.9936453655511922,
+   "non_duplicate_rows": {
+    "n": 40388,
+    "n_benign": 38697,
+    "n_attack": 1691,
+    "attack_recall": 0.500296,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 9,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.04186887194216104,
+    "stage1_f1": 0.645802,
+    "stage1_fpr": 0.002144869111300618,
+    "stage1_recall": 0.500296,
+    "cascaded_macro_f1": 0.767354,
+    "unified_macro_f1": 0.778589,
+    "cascaded_accuracy": 0.9769981182529465,
+    "unified_accuracy": 0.9769981182529465
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Web Attack"
+   ]
+  },
+  "near4": {
+   "fraction_duplicate": 0.9929740050198549,
+   "fraction_duplicate_benign": 0.9915500569522033,
+   "fraction_duplicate_attack": 0.9986772138817384,
+   "non_duplicate_rows": {
+    "n": 9358,
+    "n_benign": 9006,
+    "n_attack": 352,
+    "attack_recall": 0.383523,
+    "n_attack_classes": 6,
+    "min_attack_class_rows": 1,
+    "flag": "macro-F1 unreliable (an attack class has <30 rows)",
+    "attack_fraction": 0.03761487497328489,
+    "stage1_f1": 0.506567,
+    "stage1_fpr": 0.005107705973795247,
+    "stage1_recall": 0.383523,
+    "cascaded_macro_f1": 0.673987,
+    "unified_macro_f1": 0.682697,
+    "cascaded_accuracy": 0.9718957042103014,
+    "unified_accuracy": 0.9706133789271212
+   },
+   "attack_classes_left_in_non_duplicate": [
+    "Botnet",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Web Attack"
+   ]
+  }
+ }
+}

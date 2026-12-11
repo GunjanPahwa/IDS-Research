@@ -1,0 +1,2903 @@
+{
+ "dataset": "nsl-kdd",
+ "feature_space": "Common-5",
+ "scheme": "sqrt_balanced",
+ "cells": {
+  "(none)": {
+   "stage1": {
+    "accuracy": 0.816226,
+    "precision": 0.960764,
+    "recall": 0.705992,
+    "f1": 0.813906,
+    "confusion_matrix": [
+     [
+      9341,
+      370
+     ],
+     [
+      3773,
+      9060
+     ]
+    ],
+    "roc_auc": 0.960503,
+    "fpr": 0.038101,
+    "fnr": 0.294008
+   },
+   "cascaded": {
+    "accuracy": 0.717619,
+    "macro_precision": 0.460232,
+    "macro_recall": 0.286561,
+    "macro_f1": 0.315903,
+    "weighted_precision": 0.701499,
+    "weighted_recall": 0.717619,
+    "weighted_f1": 0.679366,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9341,
+      1,
+      2,
+      129,
+      0,
+      1,
+      0,
+      237,
+      0
+     ],
+     [
+      1197,
+      365,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      208,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0
+     ],
+     [
+      1071,
+      0,
+      0,
+      5718,
+      0,
+      430,
+      0,
+      239,
+      0
+     ],
+     [
+      29,
+      0,
+      1,
+      4,
+      13,
+      3,
+      3,
+      0,
+      0
+     ],
+     [
+      912,
+      0,
+      58,
+      109,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      34,
+      0,
+      0,
+      0,
+      8,
+      0,
+      3,
+      0,
+      0
+     ],
+     [
+      320,
+      0,
+      0,
+      1363,
+      0,
+      0,
+      0,
+      738,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.712292,
+      "recall": 0.961899,
+      "f1": 0.818488,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.99455,
+      "recall": 0.233675,
+      "f1": 0.378434,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.780721,
+      "recall": 0.766693,
+      "f1": 0.773644,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.619048,
+      "recall": 0.245283,
+      "f1": 0.351351,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.428571,
+      "recall": 0.066667,
+      "f1": 0.115385,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.606908,
+      "recall": 0.304833,
+      "f1": 0.405829,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.740108,
+    "macro_precision": 0.499683,
+    "macro_recall": 0.307979,
+    "macro_f1": 0.340402,
+    "weighted_precision": 0.716608,
+    "weighted_recall": 0.740108,
+    "weighted_f1": 0.699039,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9328,
+      1,
+      3,
+      129,
+      0,
+      8,
+      5,
+      237,
+      0
+     ],
+     [
+      1067,
+      367,
+      0,
+      0,
+      0,
+      128,
+      0,
+      0,
+      0
+     ],
+     [
+      210,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1194,
+      0,
+      0,
+      6047,
+      0,
+      0,
+      0,
+      217,
+      0
+     ],
+     [
+      32,
+      0,
+      1,
+      4,
+      14,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      966,
+      0,
+      3,
+      109,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      32,
+      0,
+      1,
+      0,
+      7,
+      0,
+      5,
+      0,
+      0
+     ],
+     [
+      135,
+      0,
+      0,
+      1363,
+      0,
+      1,
+      0,
+      922,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.71942,
+      "recall": 0.96056,
+      "f1": 0.822684,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.997283,
+      "recall": 0.234955,
+      "f1": 0.380311,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.2,
+      "recall": 0.00939,
+      "f1": 0.017937,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.790148,
+      "recall": 0.810807,
+      "f1": 0.800344,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.666667,
+      "recall": 0.264151,
+      "f1": 0.378378,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.454545,
+      "recall": 0.111111,
+      "f1": 0.178571,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.669086,
+      "recall": 0.380834,
+      "f1": 0.485391,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.604769,
+    "macro_precision": 0.432383,
+    "macro_recall": 0.313167,
+    "macro_f1": 0.338001,
+    "weighted_precision": 0.673658,
+    "weighted_recall": 0.604769,
+    "weighted_f1": 0.607957,
+    "labels": [
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      385,
+      0,
+      0,
+      0,
+      37,
+      0,
+      1140,
+      0
+     ],
+     [
+      1,
+      10,
+      5,
+      5,
+      2,
+      7,
+      183,
+      0
+     ],
+     [
+      0,
+      0,
+      6043,
+      0,
+      432,
+      0,
+      983,
+      0
+     ],
+     [
+      0,
+      2,
+      7,
+      21,
+      5,
+      6,
+      12,
+      0
+     ],
+     [
+      0,
+      507,
+      114,
+      1,
+      231,
+      3,
+      223,
+      0
+     ],
+     [
+      1,
+      4,
+      6,
+      13,
+      1,
+      16,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      1366,
+      0,
+      0,
+      0,
+      1055,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 22544,
+   "dropped_columns": [],
+   "n_features": 17
+  },
+  "duration": {
+   "stage1": {
+    "accuracy": 0.824432,
+    "precision": 0.960847,
+    "recall": 0.720954,
+    "f1": 0.823791,
+    "confusion_matrix": [
+     [
+      9334,
+      377
+     ],
+     [
+      3581,
+      9252
+     ]
+    ],
+    "roc_auc": 0.958442,
+    "fpr": 0.038822,
+    "fnr": 0.279046
+   },
+   "cascaded": {
+    "accuracy": 0.732434,
+    "macro_precision": 0.494532,
+    "macro_recall": 0.273534,
+    "macro_f1": 0.294111,
+    "weighted_precision": 0.695687,
+    "weighted_recall": 0.732434,
+    "weighted_f1": 0.686203,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9334,
+      1,
+      0,
+      141,
+      0,
+      5,
+      0,
+      230,
+      0
+     ],
+     [
+      1222,
+      340,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      209,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      805,
+      0,
+      0,
+      6091,
+      0,
+      0,
+      0,
+      562,
+      0
+     ],
+     [
+      43,
+      0,
+      0,
+      4,
+      5,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      969,
+      0,
+      1,
+      109,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      37,
+      0,
+      3,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0
+     ],
+     [
+      294,
+      0,
+      0,
+      1388,
+      0,
+      0,
+      0,
+      739,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.722726,
+      "recall": 0.961178,
+      "f1": 0.825069,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.994152,
+      "recall": 0.21767,
+      "f1": 0.357143,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.787561,
+      "recall": 0.816707,
+      "f1": 0.801869,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.714286,
+      "recall": 0.09434,
+      "f1": 0.166667,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.75,
+      "recall": 0.066667,
+      "f1": 0.122449,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.482061,
+      "recall": 0.305246,
+      "f1": 0.373799,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.737314,
+    "macro_precision": 0.509205,
+    "macro_recall": 0.291589,
+    "macro_f1": 0.318453,
+    "weighted_precision": 0.710187,
+    "weighted_recall": 0.737314,
+    "weighted_f1": 0.697902,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9324,
+      1,
+      0,
+      139,
+      1,
+      15,
+      5,
+      226,
+      0
+     ],
+     [
+      1019,
+      369,
+      0,
+      0,
+      0,
+      174,
+      0,
+      0,
+      0
+     ],
+     [
+      208,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      747,
+      0,
+      0,
+      6046,
+      0,
+      0,
+      0,
+      665,
+      0
+     ],
+     [
+      41,
+      0,
+      0,
+      4,
+      8,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      968,
+      0,
+      1,
+      109,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      34,
+      0,
+      4,
+      0,
+      3,
+      0,
+      4,
+      0,
+      0
+     ],
+     [
+      167,
+      0,
+      0,
+      1388,
+      0,
+      0,
+      0,
+      866,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.745324,
+      "recall": 0.960148,
+      "f1": 0.839206,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.997297,
+      "recall": 0.236236,
+      "f1": 0.381988,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.444444,
+      "recall": 0.018779,
+      "f1": 0.036036,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.786523,
+      "recall": 0.810673,
+      "f1": 0.798415,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.666667,
+      "recall": 0.150943,
+      "f1": 0.246154,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.005263,
+      "recall": 0.000927,
+      "f1": 0.001576,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.444444,
+      "recall": 0.088889,
+      "f1": 0.148148,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.492886,
+      "recall": 0.357703,
+      "f1": 0.414552,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.636796,
+    "macro_precision": 0.442242,
+    "macro_recall": 0.323663,
+    "macro_f1": 0.308802,
+    "weighted_precision": 0.701575,
+    "weighted_recall": 0.636796,
+    "weighted_f1": 0.631286,
+    "labels": [
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      385,
+      0,
+      0,
+      0,
+      179,
+      0,
+      998,
+      0
+     ],
+     [
+      1,
+      10,
+      4,
+      2,
+      3,
+      8,
+      185,
+      0
+     ],
+     [
+      0,
+      0,
+      6474,
+      0,
+      4,
+      0,
+      980,
+      0
+     ],
+     [
+      0,
+      6,
+      4,
+      18,
+      8,
+      7,
+      10,
+      0
+     ],
+     [
+      0,
+      13,
+      109,
+      3,
+      236,
+      496,
+      222,
+      0
+     ],
+     [
+      1,
+      5,
+      0,
+      9,
+      7,
+      20,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      1391,
+      0,
+      1,
+      0,
+      1029,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 22544,
+   "dropped_columns": [
+    "duration"
+   ],
+   "n_features": 16
+  },
+  "src_bytes": {
+   "stage1": {
+    "accuracy": 0.831618,
+    "precision": 0.921856,
+    "recall": 0.769423,
+    "f1": 0.83877,
+    "confusion_matrix": [
+     [
+      8874,
+      837
+     ],
+     [
+      2959,
+      9874
+     ]
+    ],
+    "roc_auc": 0.943444,
+    "fpr": 0.086191,
+    "fnr": 0.230577
+   },
+   "cascaded": {
+    "accuracy": 0.658046,
+    "macro_precision": 0.417282,
+    "macro_recall": 0.240794,
+    "macro_f1": 0.250864,
+    "weighted_precision": 0.651903,
+    "weighted_recall": 0.658046,
+    "weighted_f1": 0.63112,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      8874,
+      1,
+      0,
+      354,
+      0,
+      0,
+      0,
+      482,
+      0
+     ],
+     [
+      217,
+      341,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1004,
+      0
+     ],
+     [
+      198,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      10,
+      0
+     ],
+     [
+      1618,
+      0,
+      0,
+      4903,
+      0,
+      0,
+      0,
+      937,
+      0
+     ],
+     [
+      36,
+      0,
+      0,
+      9,
+      3,
+      0,
+      1,
+      4,
+      0
+     ],
+     [
+      512,
+      0,
+      2,
+      343,
+      0,
+      0,
+      0,
+      222,
+      0
+     ],
+     [
+      32,
+      0,
+      0,
+      9,
+      2,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      344,
+      0,
+      0,
+      1364,
+      0,
+      1,
+      0,
+      712,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.749937,
+      "recall": 0.913809,
+      "f1": 0.823802,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.997076,
+      "recall": 0.21831,
+      "f1": 0.358193,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.333333,
+      "recall": 0.004695,
+      "f1": 0.009259,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.702134,
+      "recall": 0.657415,
+      "f1": 0.679039,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.428571,
+      "recall": 0.056604,
+      "f1": 0.1,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.333333,
+      "recall": 0.022222,
+      "f1": 0.041667,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.211151,
+      "recall": 0.294093,
+      "f1": 0.245814,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.660087,
+    "macro_precision": 0.428721,
+    "macro_recall": 0.258656,
+    "macro_f1": 0.27666,
+    "weighted_precision": 0.66436,
+    "weighted_recall": 0.660087,
+    "weighted_f1": 0.640212,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      8852,
+      1,
+      2,
+      358,
+      0,
+      1,
+      0,
+      482,
+      15
+     ],
+     [
+      208,
+      368,
+      0,
+      0,
+      0,
+      0,
+      3,
+      983,
+      0
+     ],
+     [
+      194,
+      0,
+      3,
+      1,
+      0,
+      0,
+      4,
+      11,
+      0
+     ],
+     [
+      1185,
+      0,
+      0,
+      4905,
+      0,
+      0,
+      0,
+      1368,
+      0
+     ],
+     [
+      31,
+      0,
+      2,
+      9,
+      6,
+      0,
+      1,
+      4,
+      0
+     ],
+     [
+      510,
+      0,
+      1,
+      343,
+      0,
+      0,
+      1,
+      224,
+      0
+     ],
+     [
+      25,
+      0,
+      0,
+      9,
+      6,
+      0,
+      4,
+      1,
+      0
+     ],
+     [
+      313,
+      0,
+      0,
+      1364,
+      0,
+      1,
+      0,
+      743,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.781979,
+      "recall": 0.911544,
+      "f1": 0.841805,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.99729,
+      "recall": 0.235595,
+      "f1": 0.38115,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.375,
+      "recall": 0.014085,
+      "f1": 0.027149,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.701817,
+      "recall": 0.657683,
+      "f1": 0.679034,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.5,
+      "recall": 0.113208,
+      "f1": 0.184615,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.307692,
+      "recall": 0.088889,
+      "f1": 0.137931,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.194706,
+      "recall": 0.306898,
+      "f1": 0.238256,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.522481,
+    "macro_precision": 0.384005,
+    "macro_recall": 0.256009,
+    "macro_f1": 0.265671,
+    "weighted_precision": 0.598138,
+    "weighted_recall": 0.522481,
+    "weighted_f1": 0.523511,
+    "labels": [
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      368,
+      0,
+      0,
+      0,
+      0,
+      14,
+      1180,
+      0
+     ],
+     [
+      0,
+      12,
+      1,
+      4,
+      1,
+      7,
+      188,
+      0
+     ],
+     [
+      0,
+      0,
+      5271,
+      0,
+      0,
+      0,
+      2187,
+      0
+     ],
+     [
+      4,
+      7,
+      9,
+      12,
+      0,
+      8,
+      13,
+      0
+     ],
+     [
+      0,
+      4,
+      343,
+      0,
+      0,
+      3,
+      729,
+      0
+     ],
+     [
+      1,
+      2,
+      9,
+      10,
+      1,
+      18,
+      4,
+      0
+     ],
+     [
+      21,
+      0,
+      1367,
+      8,
+      1,
+      0,
+      1024,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 22544,
+   "dropped_columns": [
+    "src_bytes"
+   ],
+   "n_features": 16
+  },
+  "dst_bytes": {
+   "stage1": {
+    "accuracy": 0.819597,
+    "precision": 0.960786,
+    "recall": 0.712148,
+    "f1": 0.817991,
+    "confusion_matrix": [
+     [
+      9338,
+      373
+     ],
+     [
+      3694,
+      9139
+     ]
+    ],
+    "roc_auc": 0.962531,
+    "fpr": 0.03841,
+    "fnr": 0.287852
+   },
+   "cascaded": {
+    "accuracy": 0.737048,
+    "macro_precision": 0.516516,
+    "macro_recall": 0.332008,
+    "macro_f1": 0.33151,
+    "weighted_precision": 0.712572,
+    "weighted_recall": 0.737048,
+    "weighted_f1": 0.682597,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9338,
+      0,
+      1,
+      214,
+      0,
+      0,
+      0,
+      158,
+      0
+     ],
+     [
+      1244,
+      182,
+      0,
+      0,
+      0,
+      30,
+      0,
+      106,
+      0
+     ],
+     [
+      209,
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1097,
+      0,
+      0,
+      6335,
+      0,
+      0,
+      0,
+      23,
+      3
+     ],
+     [
+      36,
+      0,
+      0,
+      6,
+      11,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      969,
+      0,
+      1,
+      109,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      30,
+      0,
+      0,
+      3,
+      10,
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      108,
+      0,
+      0,
+      1566,
+      0,
+      0,
+      0,
+      747,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.716544,
+      "recall": 0.96159,
+      "f1": 0.821176,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 1.0,
+      "recall": 0.116517,
+      "f1": 0.208716,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.769184,
+      "recall": 0.849423,
+      "f1": 0.807315,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.52381,
+      "recall": 0.207547,
+      "f1": 0.297297,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.666667,
+      "recall": 0.044444,
+      "f1": 0.083333,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.722437,
+      "recall": 0.30855,
+      "f1": 0.432417,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.333333,
+      "support": 2
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.74104,
+    "macro_precision": 0.526729,
+    "macro_recall": 0.350646,
+    "macro_f1": 0.361463,
+    "weighted_precision": 0.723345,
+    "weighted_recall": 0.74104,
+    "weighted_f1": 0.693093,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9320,
+      0,
+      2,
+      214,
+      0,
+      7,
+      10,
+      158,
+      0
+     ],
+     [
+      1209,
+      323,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0
+     ],
+     [
+      208,
+      0,
+      2,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1167,
+      0,
+      0,
+      6267,
+      0,
+      0,
+      0,
+      21,
+      3
+     ],
+     [
+      35,
+      0,
+      1,
+      6,
+      11,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      968,
+      0,
+      2,
+      109,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      29,
+      0,
+      1,
+      3,
+      7,
+      0,
+      5,
+      0,
+      0
+     ],
+     [
+      78,
+      0,
+      0,
+      1566,
+      0,
+      0,
+      0,
+      777,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.716097,
+      "recall": 0.959736,
+      "f1": 0.820206,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 1.0,
+      "recall": 0.206786,
+      "f1": 0.342706,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.25,
+      "recall": 0.00939,
+      "f1": 0.0181,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.767262,
+      "recall": 0.840306,
+      "f1": 0.802125,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.611111,
+      "recall": 0.207547,
+      "f1": 0.309859,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.333333,
+      "recall": 0.111111,
+      "f1": 0.166667,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.812762,
+      "recall": 0.320942,
+      "f1": 0.460172,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.333333,
+      "support": 2
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.638744,
+    "macro_precision": 0.513593,
+    "macro_recall": 0.345966,
+    "macro_f1": 0.3654,
+    "weighted_precision": 0.70552,
+    "weighted_recall": 0.638744,
+    "weighted_f1": 0.627819,
+    "labels": [
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      385,
+      0,
+      0,
+      0,
+      38,
+      0,
+      1139,
+      0
+     ],
+     [
+      1,
+      5,
+      8,
+      3,
+      6,
+      7,
+      183,
+      0
+     ],
+     [
+      0,
+      0,
+      6689,
+      0,
+      0,
+      0,
+      766,
+      3
+     ],
+     [
+      6,
+      2,
+      10,
+      15,
+      7,
+      3,
+      10,
+      0
+     ],
+     [
+      0,
+      500,
+      115,
+      2,
+      239,
+      1,
+      222,
+      0
+     ],
+     [
+      1,
+      4,
+      9,
+      11,
+      1,
+      11,
+      8,
+      0
+     ],
+     [
+      0,
+      0,
+      1569,
+      0,
+      0,
+      0,
+      852,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 22544,
+   "dropped_columns": [
+    "dst_bytes"
+   ],
+   "n_features": 16
+  },
+  "protocol": {
+   "stage1": {
+    "accuracy": 0.836143,
+    "precision": 0.965089,
+    "recall": 0.738876,
+    "f1": 0.836967,
+    "confusion_matrix": [
+     [
+      9368,
+      343
+     ],
+     [
+      3351,
+      9482
+     ]
+    ],
+    "roc_auc": 0.964472,
+    "fpr": 0.035321,
+    "fnr": 0.261124
+   },
+   "cascaded": {
+    "accuracy": 0.719571,
+    "macro_precision": 0.538821,
+    "macro_recall": 0.312512,
+    "macro_f1": 0.355911,
+    "weighted_precision": 0.730631,
+    "weighted_recall": 0.719571,
+    "weighted_f1": 0.695582,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9368,
+      1,
+      2,
+      101,
+      0,
+      0,
+      0,
+      239,
+      0
+     ],
+     [
+      1191,
+      371,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      210,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1387,
+      0,
+      0,
+      5430,
+      0,
+      424,
+      0,
+      217,
+      0
+     ],
+     [
+      33,
+      0,
+      1,
+      4,
+      11,
+      3,
+      1,
+      0,
+      0
+     ],
+     [
+      254,
+      0,
+      495,
+      109,
+      0,
+      221,
+      0,
+      0,
+      0
+     ],
+     [
+      31,
+      0,
+      1,
+      0,
+      7,
+      0,
+      6,
+      0,
+      0
+     ],
+     [
+      243,
+      0,
+      0,
+      1363,
+      0,
+      0,
+      0,
+      815,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.736536,
+      "recall": 0.964679,
+      "f1": 0.83531,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.994638,
+      "recall": 0.237516,
+      "f1": 0.383463,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.774829,
+      "recall": 0.728077,
+      "f1": 0.750726,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.611111,
+      "recall": 0.207547,
+      "f1": 0.309859,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.341049,
+      "recall": 0.204819,
+      "f1": 0.255935,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.75,
+      "recall": 0.133333,
+      "f1": 0.226415,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.641227,
+      "recall": 0.336638,
+      "f1": 0.441495,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.729241,
+    "macro_precision": 0.507378,
+    "macro_recall": 0.302195,
+    "macro_f1": 0.334061,
+    "weighted_precision": 0.706753,
+    "weighted_recall": 0.729241,
+    "weighted_f1": 0.685302,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9356,
+      1,
+      2,
+      100,
+      0,
+      7,
+      5,
+      240,
+      0
+     ],
+     [
+      1227,
+      335,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      210,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1412,
+      0,
+      0,
+      5829,
+      0,
+      0,
+      0,
+      217,
+      0
+     ],
+     [
+      33,
+      0,
+      1,
+      4,
+      14,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      967,
+      0,
+      3,
+      109,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      32,
+      0,
+      1,
+      0,
+      7,
+      0,
+      5,
+      0,
+      0
+     ],
+     [
+      160,
+      0,
+      0,
+      1363,
+      0,
+      0,
+      0,
+      898,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.698261,
+      "recall": 0.963444,
+      "f1": 0.809693,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.997024,
+      "recall": 0.214469,
+      "f1": 0.353003,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.3,
+      "recall": 0.014085,
+      "f1": 0.026906,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.787171,
+      "recall": 0.781577,
+      "f1": 0.784364,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.666667,
+      "recall": 0.264151,
+      "f1": 0.378378,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.454545,
+      "recall": 0.111111,
+      "f1": 0.178571,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.662731,
+      "recall": 0.370921,
+      "f1": 0.475636,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.604925,
+    "macro_precision": 0.427299,
+    "macro_recall": 0.31646,
+    "macro_f1": 0.337909,
+    "weighted_precision": 0.664705,
+    "weighted_recall": 0.604925,
+    "weighted_f1": 0.604161,
+    "labels": [
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      383,
+      0,
+      186,
+      0,
+      50,
+      0,
+      943,
+      0
+     ],
+     [
+      1,
+      16,
+      4,
+      8,
+      2,
+      8,
+      174,
+      0
+     ],
+     [
+      0,
+      0,
+      6042,
+      0,
+      436,
+      1,
+      979,
+      0
+     ],
+     [
+      1,
+      3,
+      9,
+      21,
+      3,
+      4,
+      12,
+      0
+     ],
+     [
+      0,
+      497,
+      114,
+      0,
+      231,
+      4,
+      233,
+      0
+     ],
+     [
+      1,
+      4,
+      6,
+      13,
+      1,
+      16,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      1366,
+      0,
+      1,
+      0,
+      1054,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 22544,
+   "dropped_columns": [
+    "protocol_tcp",
+    "protocol_udp",
+    "protocol_icmp",
+    "protocol_other"
+   ],
+   "n_features": 13
+  },
+  "service": {
+   "stage1": {
+    "accuracy": 0.862669,
+    "precision": 0.963446,
+    "recall": 0.78867,
+    "f1": 0.867341,
+    "confusion_matrix": [
+     [
+      9327,
+      384
+     ],
+     [
+      2712,
+      10121
+     ]
+    ],
+    "roc_auc": 0.961934,
+    "fpr": 0.039543,
+    "fnr": 0.21133
+   },
+   "cascaded": {
+    "accuracy": 0.722232,
+    "macro_precision": 0.441287,
+    "macro_recall": 0.258268,
+    "macro_f1": 0.260011,
+    "weighted_precision": 0.703666,
+    "weighted_recall": 0.722232,
+    "weighted_f1": 0.676238,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9327,
+      1,
+      1,
+      142,
+      1,
+      0,
+      0,
+      239,
+      0
+     ],
+     [
+      982,
+      27,
+      0,
+      0,
+      0,
+      0,
+      0,
+      553,
+      0
+     ],
+     [
+      210,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      300,
+      0,
+      0,
+      6038,
+      0,
+      433,
+      0,
+      687,
+      0
+     ],
+     [
+      37,
+      0,
+      0,
+      4,
+      8,
+      3,
+      1,
+      0,
+      0
+     ],
+     [
+      969,
+      0,
+      1,
+      109,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      39,
+      0,
+      0,
+      0,
+      5,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      174,
+      0,
+      0,
+      1366,
+      0,
+      0,
+      0,
+      881,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.774732,
+      "recall": 0.960457,
+      "f1": 0.857655,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.964286,
+      "recall": 0.017286,
+      "f1": 0.033962,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.788148,
+      "recall": 0.8096,
+      "f1": 0.79873,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.571429,
+      "recall": 0.150943,
+      "f1": 0.238806,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.5,
+      "recall": 0.022222,
+      "f1": 0.042553,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.372989,
+      "recall": 0.363899,
+      "f1": 0.368388,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "unified": {
+    "accuracy": 0.716466,
+    "macro_precision": 0.34025,
+    "macro_recall": 0.274289,
+    "macro_f1": 0.282189,
+    "weighted_precision": 0.635674,
+    "weighted_recall": 0.716466,
+    "weighted_f1": 0.670401,
+    "labels": [
+     "BENIGN",
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      9315,
+      1,
+      2,
+      142,
+      1,
+      7,
+      6,
+      237,
+      0
+     ],
+     [
+      1048,
+      0,
+      0,
+      0,
+      0,
+      117,
+      0,
+      397,
+      0
+     ],
+     [
+      210,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      441,
+      0,
+      0,
+      5916,
+      0,
+      415,
+      0,
+      686,
+      0
+     ],
+     [
+      31,
+      0,
+      0,
+      4,
+      13,
+      3,
+      1,
+      1,
+      0
+     ],
+     [
+      969,
+      0,
+      1,
+      109,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      34,
+      0,
+      0,
+      0,
+      7,
+      0,
+      4,
+      0,
+      0
+     ],
+     [
+      142,
+      0,
+      11,
+      1366,
+      0,
+      0,
+      0,
+      902,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.764088,
+      "recall": 0.959222,
+      "f1": 0.850607,
+      "support": 9711
+     },
+     "Brute Force": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1562
+     },
+     "Credential/Access Attack": {
+      "precision": 0.125,
+      "recall": 0.00939,
+      "f1": 0.017467,
+      "support": 213
+     },
+     "DoS": {
+      "precision": 0.784719,
+      "recall": 0.793242,
+      "f1": 0.788958,
+      "support": 7458
+     },
+     "Exploitation": {
+      "precision": 0.619048,
+      "recall": 0.245283,
+      "f1": 0.351351,
+      "support": 53
+     },
+     "Other": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1079
+     },
+     "Privilege Escalation": {
+      "precision": 0.363636,
+      "recall": 0.088889,
+      "f1": 0.142857,
+      "support": 45
+     },
+     "Probe/Reconnaissance": {
+      "precision": 0.405758,
+      "recall": 0.372573,
+      "f1": 0.388458,
+      "support": 2421
+     },
+     "Web Attack": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+     }
+    }
+   },
+   "stage2_isolated": {
+    "accuracy": 0.576093,
+    "macro_precision": 0.407278,
+    "macro_recall": 0.276251,
+    "macro_f1": 0.273272,
+    "weighted_precision": 0.648619,
+    "weighted_recall": 0.576093,
+    "weighted_f1": 0.555405,
+    "labels": [
+     "Brute Force",
+     "Credential/Access Attack",
+     "DoS",
+     "Exploitation",
+     "Other",
+     "Privilege Escalation",
+     "Probe/Reconnaissance",
+     "Web Attack"
+    ],
+    "confusion_matrix": [
+     [
+      30,
+      2,
+      0,
+      10,
+      34,
+      2,
+      1484,
+      0
+     ],
+     [
+      1,
+      3,
+      9,
+      4,
+      2,
+      11,
+      183,
+      0
+     ],
+     [
+      0,
+      0,
+      6040,
+      0,
+      438,
+      0,
+      980,
+      0
+     ],
+     [
+      1,
+      4,
+      10,
+      18,
+      6,
+      4,
+      10,
+      0
+     ],
+     [
+      0,
+      3,
+      115,
+      2,
+      231,
+      7,
+      721,
+      0
+     ],
+     [
+      3,
+      0,
+      6,
+      14,
+      1,
+      17,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      1366,
+      0,
+      1,
+      0,
+      1054,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "n_test_rows_evaluated": 22544,
+   "dropped_columns": [
+    "service_http",
+    "service_ftp",
+    "service_smtp",
+    "service_ssh",
+    "service_dns",
+    "service_telnet",
+    "service_dhcp",
+    "service_ntp",
+    "service_snmp",
+    "service_other"
+   ],
+   "n_features": 7
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "n_val": 35069,
+ "n_val_benign": 11200,
+ "n_test": 82332,
+ "n_test_benign": 37000,
+ "test_category_support": {
+  "Botnet": 44,
+  "DoS": 4089,
+  "Exploitation": 11510,
+  "Infiltration": 583,
+  "Other": 24933,
+  "Probe/Reconnaissance": 4173
+ },
+ "xgb_val_auc_note": "XGBoost retrained on the 80% fit split only",
+ "targets": {
+  "0.01": {
+   "budget_val_benign_flows": 112,
+   "xgboost_alone": {
+    "t_x": 0.8524256944656372,
+    "val_fpr": 0.01,
+    "val_recall": 0.8804306841509908,
+    "recall": 0.9052986852554487,
+    "fpr": 0.03391891891891892,
+    "precision": 0.9703267602969688,
+    "recall_by_category": {
+     "Botnet": 0.9545454545454546,
+     "DoS": 0.9706529713866471,
+     "Exploitation": 0.9582102519548219,
+     "Infiltration": 0.9759862778730704,
+     "Other": 0.8567761601090924,
+     "Probe/Reconnaissance": 0.9748382458662832
+    }
+   },
+   "autoencoder_alone": {
+    "t_a": 0.7345430850982666,
+    "val_fpr": 0.01,
+    "val_recall": 0.34098621643135446,
+    "recall": 0.26471366804906027,
+    "fpr": 0.019486486486486487,
+    "precision": 0.9433220658753243,
+    "recall_by_category": {
+     "Botnet": 0.022727272727272728,
+     "DoS": 0.07336757153338225,
+     "Exploitation": 0.052128583840139006,
+     "Infiltration": 0.051457975986277875,
+     "Other": 0.4408214013556331,
+     "Probe/Reconnaissance": 0.018691588785046728
+    }
+   },
+   "xgboost_or_autoencoder": {
+    "ae_share_of_budget": 0,
+    "t_a": 56.83527755737305,
+    "t_x": 0.8524256944656372,
+    "val_fpr": 0.01,
+    "val_recall": 0.880472579496418,
+    "recall": 0.9053428042001236,
+    "fpr": 0.03391891891891892,
+    "precision": 0.9703281634197087,
+    "recall_by_category": {
+     "Botnet": 0.9545454545454546,
+     "DoS": 0.9706529713866471,
+     "Exploitation": 0.9582971329278888,
+     "Infiltration": 0.9759862778730704,
+     "Other": 0.8568162675971603,
+     "Probe/Reconnaissance": 0.9748382458662832
+    },
+    "test_flags_from_ae_only_fraction_of_flagged": 4.728579534707774e-05
+   }
+  },
+  "0.05": {
+   "budget_val_benign_flows": 560,
+   "xgboost_alone": {
+    "t_x": 0.5434386134147644,
+    "val_fpr": 0.05,
+    "val_recall": 0.954375968829863,
+    "recall": 0.971432983323039,
+    "fpr": 0.1770810810810811,
+    "precision": 0.8704856787048568,
+    "recall_by_category": {
+     "Botnet": 1.0,
+     "DoS": 0.9982880899975544,
+     "Exploitation": 0.9920938314509122,
+     "Infiltration": 0.9982847341337907,
+     "Other": 0.9529940239842779,
+     "Probe/Reconnaissance": 0.9942487419122933
+    }
+   },
+   "autoencoder_alone": {
+    "t_a": 0.24098725616931915,
+    "val_fpr": 0.05,
+    "val_recall": 0.668356445598894,
+    "recall": 0.6714021000617665,
+    "fpr": 0.09002702702702703,
+    "precision": 0.9013533923653271,
+    "recall_by_category": {
+     "Botnet": 0.3181818181818182,
+     "DoS": 0.7869894839814136,
+     "Exploitation": 0.46055603822762814,
+     "Infiltration": 0.9073756432246999,
+     "Other": 0.8140616853166486,
+     "Probe/Reconnaissance": 0.2580877066858375
+    }
+   },
+   "xgboost_or_autoencoder": {
+    "ae_share_of_budget": 0,
+    "t_a": 56.83527755737305,
+    "t_x": 0.5434386134147644,
+    "val_fpr": 0.05,
+    "val_recall": 0.954375968829863,
+    "recall": 0.971432983323039,
+    "fpr": 0.1770810810810811,
+    "precision": 0.8704856787048568,
+    "recall_by_category": {
+     "Botnet": 1.0,
+     "DoS": 0.9982880899975544,
+     "Exploitation": 0.9920938314509122,
+     "Infiltration": 0.9982847341337907,
+     "Other": 0.9529940239842779,
+     "Probe/Reconnaissance": 0.9942487419122933
+    },
+    "test_flags_from_ae_only_fraction_of_flagged": 0.0
+   }
+  },
+  "0.1": {
+   "budget_val_benign_flows": 1120,
+   "xgboost_alone": {
+    "t_x": 0.35511305928230286,
+    "val_fpr": 0.1,
+    "val_recall": 0.9841635594285475,
+    "recall": 0.9910438542310068,
+    "fpr": 0.2921351351351351,
+    "precision": 0.8060644119494035,
+    "recall_by_category": {
+     "Botnet": 1.0,
+     "DoS": 0.9995108828564441,
+     "Exploitation": 0.9973066898349261,
+     "Infiltration": 1.0,
+     "Other": 0.9854008743432399,
+     "Probe/Reconnaissance": 0.9978432782171099
+    }
+   },
+   "autoencoder_alone": {
+    "t_a": 0.12487567216157913,
+    "val_fpr": 0.1,
+    "val_recall": 0.7443546022036952,
+    "recall": 0.75564722491838,
+    "fpr": 0.16827027027027028,
+    "precision": 0.8461994515945752,
+    "recall_by_category": {
+     "Botnet": 0.6818181818181818,
+     "DoS": 0.8437270726338958,
+     "Exploitation": 0.6704604691572545,
+     "Infiltration": 0.9210977701543739,
+     "Other": 0.8460674607949304,
+     "Probe/Reconnaissance": 0.3417205847112389
+    }
+   },
+   "xgboost_or_autoencoder": {
+    "ae_share_of_budget": 0,
+    "t_a": 56.83527755737305,
+    "t_x": 0.35511305928230286,
+    "val_fpr": 0.1,
+    "val_recall": 0.9841635594285475,
+    "recall": 0.9910438542310068,
+    "fpr": 0.2921351351351351,
+    "precision": 0.8060644119494035,
+    "recall_by_category": {
+     "Botnet": 1.0,
+     "DoS": 0.9995108828564441,
+     "Exploitation": 0.9973066898349261,
+     "Infiltration": 1.0,
+     "Other": 0.9854008743432399,
+     "Probe/Reconnaissance": 0.9978432782171099
+    },
+    "test_flags_from_ae_only_fraction_of_flagged": 0.0
+   }
+  }
+ }
+}

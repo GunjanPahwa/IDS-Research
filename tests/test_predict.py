@@ -137,13 +137,18 @@ def test_predict_validation_extra_forbidden_fields(client):
 
 
 def test_integration_real_model_attack_prediction(client):
-    """Integration test loading a real model (unsw_nb15) and predicting a known attack row."""
+    """Integration test loading a real model (unsw_nb15) and predicting a known attack row.
+
+    API wiring check only (request -> preprocessor -> model -> response), NOT evidence of model
+    performance. The flow is UNSW-NB15 testing-set row id 258 (label=1, attack_cat=Exploits), fixed
+    here so the test does not depend on where a synthetic input falls on a model's decision boundary.
+    """
     payload = {
         "dataset": "unsw_nb15",
         "features": {
-            "duration": 0.0,
-            "src_bytes": 0,
-            "dst_bytes": 0,
+            "duration": 5.600391,
+            "src_bytes": 886,
+            "dst_bytes": 5236,
             "protocol": "tcp",
             "service": "http",
         },

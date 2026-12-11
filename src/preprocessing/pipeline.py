@@ -22,7 +22,7 @@ from src.preprocessing.mappings import (
     map_port_to_service,
     resolve_column_mapping,
 )
-from src.preprocessing.utils import clean_numeric_extremes
+from src.preprocessing.utils import clean_column_name, clean_numeric_extremes
 
 PROTOCOL_VOCAB = ["tcp", "udp", "icmp", "other"]
 SERVICE_VOCAB = ["http", "ftp", "smtp", "ssh", "dns", "telnet", "dhcp", "ntp", "snmp", "other"]
@@ -79,7 +79,10 @@ class NIDSPreprocessor:
         ) if label_mapping_csv else MulticlassLabelProcessor()
 
         self.imputer = SimpleImputer(strategy="median")
-        self.scaler = RobustScaler()
+        # Scaling is only applied to native features. Common-5/Common-7 stay in raw units
+        # (seconds, bytes, packets) so that cross-dataset tests are not confounded by
+        # per-dataset scalers.
+        self.scaler = RobustScaler() if feature_space == "native" else None
         if feature_space == "native":
             self.encoder = OneHotEncoder(
                 categories="auto",
@@ -98,14 +101,10 @@ class NIDSPreprocessor:
 
     def _standardize_columns(self, df: pd.DataFrame) -> pd.DataFrame:
         df_mapped = df.copy()
-        # Strip BOM (\ufeff), non-breaking spaces (\u00a0), zero-width chars,
-        # and ordinary leading/trailing whitespace from every column name.
-        # This prevents invisible encoding artifacts from surviving leakage
-        # detection (e.g. '\ufeffid' bypassing the 'id' drop rule).
-        _STRIP_CHARS = "\ufeff\u00a0\u200b\u200c\u200d\u2060\ufffe"
-        df_mapped.columns = [
-            str(c).strip(_STRIP_CHARS).strip() for c in df_mapped.columns
-        ]
+        # Strip BOM (UTF-8 and its latin-1 form), non-breaking spaces, zero-width chars and
+        # whitespace from every column name, so invisible encoding artifacts cannot survive
+        # leakage detection (e.g. 'ï»¿id' bypassing the 'id' drop rule).
+        df_mapped.columns = [clean_column_name(c) for c in df_mapped.columns]
         mapping = resolve_column_mapping(self.dataset_name)
         return df_mapped.rename(columns=mapping)
 
@@ -241,7 +240,8 @@ class NIDSPreprocessor:
         df_clean = clean_numeric_extremes(df_clean, num_cols)
         if num_cols:
             self.imputer.fit(df_clean[num_cols].values)
-            self.scaler.fit(self.imputer.transform(df_clean[num_cols].values))
+            if self.scaler is not None:
+                self.scaler.fit(self.imputer.transform(df_clean[num_cols].values))
         if cat_cols:
             self.encoder.fit(df_clean[cat_cols].astype(str).values)
 
@@ -272,7 +272,9 @@ class NIDSPreprocessor:
 
         df_clean = clean_numeric_extremes(df_clean, num_cols)
         if num_cols:
-            X_num = self.scaler.transform(self.imputer.transform(df_clean[num_cols].values))
+            X_num = self.imputer.transform(df_clean[num_cols].values)
+            if self.scaler is not None:
+                X_num = self.scaler.transform(X_num)
         else:
             X_num = np.empty((len(df_clean), 0))
 

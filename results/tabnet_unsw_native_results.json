@@ -3,28 +3,29 @@
   "dataset": "unsw-nb15_native",
   "n_steps": 3,
   "max_epochs": 50,
-  "optimal_threshold": 0.61,
-  "training_time_sec": 492.8,
-  "accuracy": 0.9234441043579653,
-  "precision": 0.9268730176090999,
-  "recall": 0.9347039618812318,
-  "f1": 0.9307720188474085,
-  "roc_auc": 0.9816311426687431,
+  "optimal_threshold": 0.3,
+  "threshold_selected_on": "validation split of train (20%, stratified)",
+  "training_time_sec": 202.7,
+  "accuracy": 0.8281591604722344,
+  "precision": 0.7651610489439135,
+  "recall": 0.992521838877614,
+  "f1": 0.8641365932356387,
+  "roc_auc": 0.9778450205808916,
   "confusion_matrix": [
     [
-      33657,
-      3343
+      23191,
+      13809
     ],
     [
-      2960,
-      42372
+      339,
+      44993
     ]
   ],
   "xgboost_baseline": {
-    "accuracy": 0.909889,
-    "precision": 0.881964,
-    "recall": 0.965565,
-    "f1": 0.921873,
-    "roc_auc": 0.98518
+    "accuracy": 0.895229,
+    "precision": 0.854757,
+    "recall": 0.97547,
+    "f1": 0.911133,
+    "roc_auc": 0.984797
   }
 }

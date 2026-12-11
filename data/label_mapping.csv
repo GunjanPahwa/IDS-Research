@@ -104,3 +104,19 @@ UWF ZeekData,Defense Evasion,Other,Low,MITRE ATT&CK Defense Evasion,Uninstalling
 UWF ZeekData,Privilege Escalation,Privilege Escalation,High,MITRE ATT&CK Privilege Escalation,Gaining administrative access
 UWF ZeekData,Execution,Exploitation,Medium,MITRE ATT&CK Execution tactic,Running malicious payloads
 UWF ZeekData,Initial Access,Infiltration,Medium,MITRE ATT&CK Initial Access,Entry points to network
+UWF ZeekData,Persistence,Other,Low,MITRE ATT&CK Persistence tactic,Maintaining foothold; catch-all category (previously mapped only in UWF_TACTIC_TO_STANDARD in labels.py)
+UWF ZeekData,none,BENIGN,High,UWF label_tactic value for benign flows,No MITRE tactic assigned; benign (previously mapped only in UWF_TACTIC_TO_STANDARD in labels.py)
+NSL-KDD,warezmaster,Other,Medium,Uploading unauthorized warez,Matches KDD99 Other
+NSL-KDD,httptunnel,Other,Low,HTTP tunnelling backdoor channel,No direct KDD99 equivalent; covert channel
+NSL-KDD,buffer_overflow,Exploitation,High,Buffer overflow exploit,Matches KDD99 Exploitation
+NSL-KDD,land,DoS,High,Spoofed SYN packet with source=dest,Matches KDD99 DoS
+NSL-KDD,imap,Credential/Access Attack,High,IMAP vulnerability exploitation,Matches KDD99 Credential/Access Attack
+NSL-KDD,rootkit,Privilege Escalation,High,Rootkit installation,Matches KDD99 Privilege Escalation
+NSL-KDD,loadmodule,Privilege Escalation,High,Exploit in loadmodule inside SunOS,Matches KDD99 Privilege Escalation
+NSL-KDD,ftp_write,Credential/Access Attack,Medium,Unauthorized writing via anonymous FTP,Matches KDD99 Credential/Access Attack
+NSL-KDD,multihop,Credential/Access Attack,Medium,Multi-hop access attempt,Matches KDD99 Credential/Access Attack
+NSL-KDD,phf,Web Attack,High,Exploit in CGI phf script,Matches KDD99 Web Attack
+NSL-KDD,perl,Privilege Escalation,High,Exploit using Perl script on SunOS,Matches KDD99 Privilege Escalation
+NSL-KDD,spy,Probe/Reconnaissance,Low,User spying/snooping,Matches KDD99 Probe/Reconnaissance
+NSL-KDD,xlock,Credential/Access Attack,Medium,Fake screen-lock credential capture,Steals credentials like xsnoop
+NSL-KDD,worm,Other,Low,Self-propagating worm,No direct KDD99 equivalent

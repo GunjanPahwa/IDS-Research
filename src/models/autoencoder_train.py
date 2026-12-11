@@ -11,7 +11,10 @@ Architecture:
 Anomaly detection logic:
   - Train ONLY on benign (label=0) samples
   - At inference: compute per-sample MSE reconstruction error on all test samples
-  - Threshold: 95th percentile of benign validation reconstruction errors
+  - Threshold: the 95th percentile of benign errors on a validation split of the TRAIN set (never on test).
+    The earlier best-F1 threshold (picked on validation benign + attack flows) is still computed and recorded
+    as "superseded_best_f1": it gave a 56% test FPR, and the switch to the 95th-percentile rule was made AFTER
+    seeing that test FPR, so it is a post-hoc decision, not a pre-registered one.
   - Attack samples should have higher reconstruction error (they're OOD)
 
 Outputs:
@@ -38,23 +41,32 @@ from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
     roc_auc_score, confusion_matrix,
 )
+from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 warnings.filterwarnings("ignore")
 torch.manual_seed(42)
 np.random.seed(42)
 
-ROOT = Path(r"c:\Users\HP\OneDrive\Desktop\Minor Project")
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from src.preprocessing.utils import clean_column_name
+
 PROCESSED   = ROOT / "data" / "processed"
 MODELS_DIR  = ROOT / "models"
 RESULTS_DIR = ROOT / "results"
 MODELS_DIR.mkdir(exist_ok=True)
 
-_BOM_STRIP = "\ufeff\u00a0\u200b\u200c\u200d\u2060\ufffe"
+def load_xgboost_baseline(key: str = "unsw-nb15_native") -> dict:
+    """XGBoost Stage 1 metrics for the same dataset/feature space, read from the results file."""
+    import json
+    path = RESULTS_DIR / "model_benchmarks.json"
+    row = json.loads(path.read_text())["stage1_binary"][key]
+    return {m: float(row[m]) for m in ("accuracy", "precision", "recall", "f1", "roc_auc")}
+
 
 def _sanitize(df):
-    df.columns = [str(c).strip(_BOM_STRIP).strip() for c in df.columns]
+    df.columns = [clean_column_name(c) for c in df.columns]
     return df
 
 
@@ -146,10 +158,10 @@ def main():
 
     # ── Load data ─────────────────────────────────────────────────────────────
     print("\n[1] Loading UNSW-NB15 native data...")
-    tr = _sanitize(pd.read_csv(PROCESSED / "unsw-nb15_native_train.csv"))
-    te = _sanitize(pd.read_csv(PROCESSED / "unsw-nb15_native_test.csv"))
+    tr = _sanitize(pd.read_parquet(PROCESSED / "unsw-nb15_native_train.parquet").drop(columns=["label_multiclass"]))
+    te = _sanitize(pd.read_parquet(PROCESSED / "unsw-nb15_native_test.parquet").drop(columns=["label_multiclass"]))
 
-    id_cols = [c for c in tr.columns if c.strip(_BOM_STRIP).strip().lower() == "id"]
+    id_cols = [c for c in tr.columns if c.lower() == "id"]
     if id_cols:
         print(f"  [Sanitize] Dropping: {id_cols}")
         tr = tr.drop(columns=id_cols, errors="ignore")
@@ -164,20 +176,21 @@ def main():
     print(f"  Train: {X_all_tr.shape} | Attack ratio: {y_tr.mean():.3f}")
     print(f"  Test:  {X_te.shape}  | Attack ratio: {y_te.mean():.3f}")
 
-    # Extract benign-ONLY training samples
-    X_benign_all = X_all_tr[y_tr == 0]
-    print(f"  Benign-only train samples: {len(X_benign_all)}")
+    # Validation split from TRAIN (stratified, 20%): used for early monitoring and threshold selection.
+    X_fit, X_val, y_fit, y_val = train_test_split(
+        X_all_tr, y_tr, test_size=0.2, random_state=42, stratify=y_tr
+    )
+    X_benign_all = X_fit[y_fit == 0]
+    print(f"  Benign-only fit samples: {len(X_benign_all)} | Validation: {X_val.shape} "
+          f"(attack ratio {y_val.mean():.3f})")
 
     # ── Scale ─────────────────────────────────────────────────────────────────
-    print("\n[2] Fitting StandardScaler on benign training samples...")
+    print("\n[2] Fitting StandardScaler on benign fit samples...")
     scaler = StandardScaler()
-    X_benign_sc = scaler.fit_transform(X_benign_all)
+    X_b_train = scaler.fit_transform(X_benign_all)
+    X_val_sc = scaler.transform(X_val)
     X_te_sc = scaler.transform(X_te)
-
-    # Split benign into train/val (90/10) for threshold calibration
-    n_val = max(1000, int(0.10 * len(X_benign_sc)))
-    X_b_train = X_benign_sc[:-n_val]
-    X_b_val   = X_benign_sc[-n_val:]
+    X_b_val = X_val_sc[y_val == 0]
     print(f"  Benign train: {len(X_b_train)}, Benign val: {len(X_b_val)}")
 
     # ── Train ─────────────────────────────────────────────────────────────────
@@ -190,15 +203,16 @@ def main():
     print(f"  Training complete in {elapsed}s")
 
     # ── Reconstruction Errors ─────────────────────────────────────────────────
-    print("\n[4] Computing reconstruction errors on test set...")
+    print("\n[4] Computing reconstruction errors on validation and test sets...")
     model.eval()
+    errors_val = model.reconstruction_error(torch.tensor(X_val_sc, dtype=torch.float32)).numpy()
     X_te_t = torch.tensor(X_te_sc, dtype=torch.float32)
     errors = model.reconstruction_error(X_te_t).numpy()
 
     errors_benign = errors[y_te == 0]
     errors_attack = errors[y_te == 1]
 
-    print("\n  --- Reconstruction Error Distribution ---")
+    print("\n  --- Reconstruction Error Distribution (test) ---")
     print(f"  {'Percentile':<12} | {'Benign':>12} | {'Attack':>12}")
     print("  " + "-" * 42)
     for p in [5, 25, 50, 75, 90, 95, 99, 100]:
@@ -206,55 +220,55 @@ def main():
         a_val = np.percentile(errors_attack, p)
         print(f"  {p:>10}th | {b_val:>12.6f} | {a_val:>12.6f}")
 
-    # Separation metric: what fraction of attacks exceed the 95th-pct benign threshold?
-    threshold_95 = np.percentile(errors_benign, 95)
-    threshold_99 = np.percentile(errors_benign, 99)
+    # Alternative thresholds come from VALIDATION benign errors only.
+    errors_val_benign = errors_val[y_val == 0]
+    threshold_95 = np.percentile(errors_val_benign, 95)
+    threshold_99 = np.percentile(errors_val_benign, 99)
     frac_attacks_above_95 = (errors_attack > threshold_95).mean()
     frac_attacks_above_99 = (errors_attack > threshold_99).mean()
     frac_benign_above_95  = (errors_benign > threshold_95).mean()
 
-    print(f"\n  95th-pct benign threshold: {threshold_95:.6f}")
-    print(f"  Attacks above threshold:   {frac_attacks_above_95:.4f} ({frac_attacks_above_95*100:.1f}%)")
-    print(f"  Benign above threshold:    {frac_benign_above_95:.4f}  (FPR = {frac_benign_above_95*100:.1f}%)")
-    print(f"  99th-pct benign threshold: {threshold_99:.6f}")
-    print(f"  Attacks above 99th-pct:    {frac_attacks_above_99:.4f} ({frac_attacks_above_99*100:.1f}%)")
+    print(f"\n  95th-pct validation-benign threshold: {threshold_95:.6f}")
+    print(f"  Test attacks above threshold:   {frac_attacks_above_95:.4f} ({frac_attacks_above_95*100:.1f}%)")
+    print(f"  Test benign above threshold:    {frac_benign_above_95:.4f}  (FPR = {frac_benign_above_95*100:.1f}%)")
+    print(f"  99th-pct validation-benign threshold: {threshold_99:.6f}")
+    print(f"  Test attacks above 99th-pct:    {frac_attacks_above_99:.4f} ({frac_attacks_above_99*100:.1f}%)")
 
-    # ── Threshold sweep for best F1 ───────────────────────────────────────────
-    print("\n[5] Threshold sweep for classification metrics...")
-    # Sample candidate thresholds from the error distribution
-    candidates = np.percentile(errors, np.arange(1, 100, 1))
+    # ── Threshold sweep for best F1 (on VALIDATION, never on test) ────────────
+    print("\n[5] Threshold sweep on validation split for best-F1 threshold...")
+    candidates = np.percentile(errors_val, np.arange(1, 100, 1))
     best_t, best_f1 = threshold_95, 0.0
     for t in candidates:
-        y_pred_t = (errors >= t).astype(int)
-        f1_t = f1_score(y_te, y_pred_t, zero_division=0)
+        f1_t = f1_score(y_val, (errors_val >= t).astype(int), zero_division=0)
         if f1_t > best_f1:
             best_f1, best_t = f1_t, t
 
-    y_pred = (errors >= best_t).astype(int)
-    print(f"  Optimal threshold (best F1): {best_t:.6f}")
+    def operating_point(thr: float) -> dict:
+        pred = (errors >= thr).astype(int)
+        cm_ = confusion_matrix(y_te, pred)
+        return {"threshold": float(thr), "accuracy": accuracy_score(y_te, pred),
+                "precision": precision_score(y_te, pred, zero_division=0), "recall": recall_score(y_te, pred, zero_division=0),
+                "f1": f1_score(y_te, pred, zero_division=0), "fpr": float(cm_[0, 1] / cm_[0].sum()),
+                "confusion_matrix": cm_.tolist()}
 
-    acc  = accuracy_score(y_te, y_pred)
-    prec = precision_score(y_te, y_pred, zero_division=0)
-    rec  = recall_score(y_te, y_pred, zero_division=0)
-    f1   = f1_score(y_te, y_pred, zero_division=0)
-    auc  = roc_auc_score(y_te, errors)  # higher error = more anomalous
-    cm   = confusion_matrix(y_te, y_pred)
+    # Operating point: 95th percentile of VALIDATION benign errors (fixed without looking at test).
+    main_op = operating_point(threshold_95)
+    old_op = operating_point(best_t)  # best-F1 threshold, superseded (see module docstring)
+    auc = roc_auc_score(y_te, errors)  # higher error = more anomalous
+    acc, prec, rec, f1 = (main_op[k] for k in ("accuracy", "precision", "recall", "f1"))
+    cm = np.array(main_op["confusion_matrix"])
 
     print("\n" + "=" * 72)
-    print("AUTOENCODER RESULTS — UNSW-NB15 Native")
+    print("AUTOENCODER RESULTS — UNSW-NB15 Native  (threshold = 95th pct of validation benign errors)")
     print("=" * 72)
-    print(f"  Accuracy : {acc:.6f}")
-    print(f"  Precision: {prec:.6f}")
-    print(f"  Recall   : {rec:.6f}")
-    print(f"  F1-Score : {f1:.6f}")
+    for k in ("accuracy", "precision", "recall", "f1", "fpr"):
+        print(f"  {k:<10}: {main_op[k]:.6f}")
     print(f"  ROC-AUC  : {auc:.6f}  (reconstruction error as score)")
     print(f"  Confusion Matrix (TN FP / FN TP): {cm[0].tolist()} / {cm[1].tolist()}")
+    print(f"  [superseded best-F1 threshold {best_t:.6f}] FPR {old_op['fpr']:.4f} recall {old_op['recall']:.4f} F1 {old_op['f1']:.4f}")
     print(f"  Training time: {elapsed}s")
 
-    XGBOOST_BASELINE = {
-        "accuracy": 0.909889, "precision": 0.881964,
-        "recall": 0.965565, "f1": 0.921873, "roc_auc": 0.985180,
-    }
+    XGBOOST_BASELINE = load_xgboost_baseline()
     print("\n  --- vs XGBoost Baseline ---")
     print(f"  {'Metric':<12} | {'XGBoost':>10} | {'Autoenc':>10} | {'Delta':>10}")
     print("  " + "-" * 50)
@@ -269,7 +283,9 @@ def main():
     pkl_path = MODELS_DIR / "autoencoder_unsw-nb15_native.pkl"
     with open(pkl_path, "wb") as f:
         pickle.dump({"model": model, "scaler": scaler,
-                     "threshold_f1": float(best_t),
+                     "threshold": float(threshold_95),
+                     "threshold_f1": float(best_t),  # superseded best-F1 threshold
+
                      "threshold_95pct_benign": float(threshold_95),
                      "threshold_99pct_benign": float(threshold_99)}, f)
     print(f"  [Saved] {pkl_path}")
@@ -281,6 +297,13 @@ def main():
         "training_time_sec": elapsed,
         "accuracy": acc, "precision": prec, "recall": rec, "f1": f1, "roc_auc": auc,
         "confusion_matrix": cm.tolist(),
+        "fpr": main_op["fpr"],
+        "threshold": float(threshold_95),
+        "threshold_rule": "95th percentile of benign reconstruction errors on the validation split of train (20%, stratified)",
+        "threshold_history_note": ("The first version used the best-F1 threshold on validation (superseded_best_f1 below). Its test FPR "
+                                   "was 56%. The switch to the 95th-percentile rule was made AFTER seeing that test FPR; it is a post-hoc "
+                                   "change, not a pre-registered choice. The old result is kept below."),
+        "superseded_best_f1": old_op,
         "threshold_best_f1": float(best_t),
         "threshold_95pct_benign": float(threshold_95),
         "threshold_99pct_benign": float(threshold_99),

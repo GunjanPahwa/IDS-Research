@@ -1,0 +1,4132 @@
+{
+ "common5": {
+  "datasets": [
+   "cic-ids2017",
+   "cse-cic-ids2018",
+   "kdd99",
+   "nsl-kdd",
+   "unsw-nb15",
+   "uwf_zeekdata"
+  ],
+  "attack_category_mix_test": {
+   "cic-ids2017": {
+    "DoS": 0.4530929175371428,
+    "Probe/Reconnaissance": 0.28500210707528983,
+    "DDoS": 0.22958154381371662,
+    "Brute Force": 0.027517506657461287,
+    "Botnet": 0.003523747186830331,
+    "Web Attack": 0.001201481229097365,
+    "Infiltration": 6.276394480359369e-05,
+    "Exploitation": 1.7932555658169623e-05
+   },
+   "cse-cic-ids2018": {
+    "DDoS": 0.583194603633904,
+    "DoS": 0.14773867458334117,
+    "Botnet": 0.10863005204712425,
+    "Infiltration": 0.08905131433080926,
+    "Brute Force": 0.07072396234569062,
+    "Web Attack": 0.0006613930591307943
+   },
+   "kdd99": {
+    "DoS": 0.9892298227939031,
+    "Probe/Reconnaissance": 0.01046959042503735,
+    "Other": 0.00026492394262868233,
+    "Brute Force": 1.4010400812093777e-05,
+    "Exploitation": 7.642036806596607e-06,
+    "Privilege Escalation": 6.3683640054971716e-06,
+    "Credential/Access Attack": 6.3683640054971716e-06,
+    "Web Attack": 1.2736728010994344e-06
+   },
+   "nsl-kdd": {
+    "DoS": 0.5811579521546014,
+    "Probe/Reconnaissance": 0.18865425075976,
+    "Brute Force": 0.12171744720642094,
+    "Other": 0.08408010597677862,
+    "Credential/Access Attack": 0.01659783370996649,
+    "Exploitation": 0.004129977402010442,
+    "Privilege Escalation": 0.003506584586612639,
+    "Web Attack": 0.00015584820384945063
+   },
+   "unsw-nb15": {
+    "Other": 0.550008823788935,
+    "Exploitation": 0.25390452660372365,
+    "Probe/Reconnaissance": 0.0920541780640607,
+    "DoS": 0.09020118238771728,
+    "Infiltration": 0.012860672372716845,
+    "Botnet": 0.0009706167828465543
+   },
+   "uwf_zeekdata": {
+    "Credential/Access Attack": 0.9262949160291546,
+    "Probe/Reconnaissance": 0.06156798741101855,
+    "Other": 0.007070669480757678,
+    "Infiltration": 0.0050664270790692235
+   }
+  },
+  "pairs": [
+   {
+    "source": "cic-ids2017",
+    "target": "cic-ids2017",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "xgboost": {
+     "f1": 0.9724687709098644,
+     "attack_recall": 0.9838606999076474,
+     "fpr": 0.009706943995354392,
+     "predicted_attack_rate": 0.20161016829402706,
+     "recall_by_class": {
+      "Botnet": 0.3638676844783715,
+      "Brute Force": 0.9038774845226458,
+      "DDoS": 0.9985940246045695,
+      "DoS": 0.9794985455049176,
+      "Exploitation": 1.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.9986472031712075,
+      "Web Attack": 0.007462686567164179
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.6744504845190262,
+     "attack_recall": 0.7036196863596016,
+     "fpr": 0.09392837581908527,
+     "predicted_attack_rate": 0.21403439359041387,
+     "recall_by_class": {
+      "Botnet": 0.2544529262086514,
+      "Brute Force": 0.7855979146301727,
+      "DDoS": 0.6349931653973834,
+      "DoS": 0.8574594819227039,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.5111369785440131,
+      "Web Attack": 0.9477611940298507
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "cic-ids2017",
+    "target": "cse-cic-ids2018",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "ks": {
+     "duration": 0.31708502769470215,
+     "src_bytes": 0.21404999494552612,
+     "dst_bytes": 0.18736499547958374
+    },
+    "psi": {
+     "duration": 0.9100207883529008,
+     "src_bytes": 0.8578230723763612,
+     "dst_bytes": 0.855927679349747
+    },
+    "ks_mean": 0.23950000603993735,
+    "ks_max": 0.31708502769470215,
+    "psi_mean": 0.8745905133596698,
+    "target_protocol_other_share": 0.014992743509138373,
+    "target_service_other_share": 1.0,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.24161007440195603,
+    "target_unseen_protocol_share": 0.014992743509138373,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.5909143707547162,
+    "xgboost": {
+     "f1": 0.0068833865146933826,
+     "attack_recall": 0.0037128201273933224,
+     "fpr": 0.01874168469683976,
+     "predicted_attack_rate": 0.015739039620515184,
+     "recall_by_class": {
+      "Botnet": 0.001868059639533677,
+      "Brute Force": 0.0,
+      "DDoS": 0.0,
+      "DoS": 0.011395431652846314,
+      "Infiltration": 0.020340127442292272,
+      "Web Attack": 0.022727272727272728
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.48691445624556273,
+     "attack_recall": 0.449736006463614,
+     "fpr": 0.09925915222845433,
+     "predicted_attack_rate": 0.16928158112666689,
+     "recall_by_class": {
+      "Botnet": 0.0051890545542602135,
+      "Brute Force": 0.0,
+      "DDoS": 0.7375169951865765,
+      "DoS": 0.08218446354988045,
+      "Infiltration": 0.07756256066168714,
+      "Web Attack": 0.011363636363636364
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "cic-ids2017",
+    "target": "kdd99",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.8014100421869433,
+    "ks": {
+     "duration": 0.9743750095367432,
+     "src_bytes": 0.4599049687385559,
+     "dst_bytes": 0.5805150270462036
+    },
+    "psi": {
+     "duration": 6.859327955089993,
+     "src_bytes": 2.1864040471122346,
+     "dst_bytes": 2.0248710054518346
+    },
+    "ks_mean": 0.6715983351071676,
+    "ks_max": 0.9743750095367432,
+    "psi_mean": 3.6902010025513547,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.8508064310335852,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.24161007440195603,
+    "target_unseen_protocol_share": 0.5784623047973485,
+    "target_unseen_service_share": 0.020632099844133892,
+    "attack_category_tv_distance": 0.5364145659274,
+    "xgboost": {
+     "f1": 0.0018382550167553012,
+     "attack_recall": 0.0009820017296476638,
+     "fpr": 0.2720913258907461,
+     "predicted_attack_rate": 0.054821590977526494,
+     "recall_by_class": {
+      "Brute Force": 0.0,
+      "Credential/Access Attack": 0.0,
+      "DoS": 0.0009811053529468568,
+      "Exploitation": 0.0,
+      "Other": 0.0,
+      "Privilege Escalation": 0.0,
+      "Probe/Reconnaissance": 0.0009732360097323601,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.00449764867400123,
+     "attack_recall": 0.002305347769989976,
+     "fpr": 0.09212771644153868,
+     "predicted_attack_rate": 0.02014316817514165,
+     "recall_by_class": {
+      "Brute Force": 0.09090909090909091,
+      "Credential/Access Attack": 0.6,
+      "DoS": 0.0017742298902372292,
+      "Exploitation": 0.3333333333333333,
+      "Other": 0.11057692307692307,
+      "Privilege Escalation": 0.8,
+      "Probe/Reconnaissance": 0.048418491484184915,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    }
+   },
+   {
+    "source": "cic-ids2017",
+    "target": "nsl-kdd",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.5692423704755145,
+    "ks": {
+     "duration": 0.8425697088241577,
+     "src_bytes": 0.1994130164384842,
+     "dst_bytes": 0.18185670673847198
+    },
+    "psi": {
+     "duration": 5.965588238915706,
+     "src_bytes": 1.597609437340959,
+     "dst_bytes": 0.46316544844312346
+    },
+    "ks_mean": 0.40794647733370465,
+    "ks_max": 0.8425697088241577,
+    "psi_mean": 2.6754543748999295,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5062544357700497,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.24161007440195603,
+    "target_unseen_protocol_share": 0.04626508161816891,
+    "target_unseen_service_share": 0.11355571327182398,
+    "attack_category_tv_distance": 0.3305615442861283,
+    "xgboost": {
+     "f1": 0.09304939736464123,
+     "attack_recall": 0.05805345593392036,
+     "fpr": 0.2507465760477809,
+     "predicted_attack_rate": 0.14105748757984385,
+     "recall_by_class": {
+      "Brute Force": 0.004481434058898848,
+      "Credential/Access Attack": 0.023474178403755867,
+      "DoS": 0.09372485921158488,
+      "Exploitation": 0.07547169811320754,
+      "Other": 0.0009267840593141798,
+      "Privilege Escalation": 0.08888888888888889,
+      "Probe/Reconnaissance": 0.00950020652622883,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.3190022562045626,
+     "attack_recall": 0.19831683939842593,
+     "fpr": 0.05952013180928844,
+     "predicted_attack_rate": 0.1385290986515259,
+     "recall_by_class": {
+      "Brute Force": 0.08322663252240717,
+      "Credential/Access Attack": 0.07511737089201878,
+      "DoS": 0.16210780370072406,
+      "Exploitation": 0.49056603773584906,
+      "Other": 0.4633920296570899,
+      "Privilege Escalation": 0.7555555555555555,
+      "Probe/Reconnaissance": 0.2593969434118133,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    }
+   },
+   {
+    "source": "cic-ids2017",
+    "target": "unsw-nb15",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "ks": {
+     "duration": 0.33897101879119873,
+     "src_bytes": 0.6615599989891052,
+     "dst_bytes": 0.18755190074443817
+    },
+    "psi": {
+     "duration": 2.9943540129796267,
+     "src_bytes": 4.474750798738103,
+     "dst_bytes": 1.457923971662507
+    },
+    "ks_mean": 0.3960276395082474,
+    "ks_max": 0.6615599989891052,
+    "psi_mean": 2.9756762611267455,
+    "target_protocol_other_share": 0.11887237040275955,
+    "target_service_other_share": 0.5953456736141476,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.24161007440195603,
+    "target_unseen_protocol_share": 0.11887237040275955,
+    "target_unseen_service_share": 0.023150172472428704,
+    "attack_category_tv_distance": 0.8166933262649138,
+    "xgboost": {
+     "f1": 0.0005733059910476065,
+     "attack_recall": 0.00028677314038648194,
+     "fpr": 0.00016216216216216215,
+     "predicted_attack_rate": 0.00023077296798328719,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.0007336757153338225,
+      "Exploitation": 0.0005212858384013901,
+      "Infiltration": 0.0,
+      "Other": 0.0001604299522720892,
+      "Probe/Reconnaissance": 0.0
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.013912512538706442,
+     "attack_recall": 0.0070369716756375185,
+     "fpr": 0.0055945945945945945,
+     "predicted_attack_rate": 0.006388767429432056,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.00293470286133529,
+      "Exploitation": 0.016507384882710686,
+      "Infiltration": 0.0,
+      "Other": 0.0046925761039586095,
+      "Probe/Reconnaissance": 0.0
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "cic-ids2017",
+    "target": "uwf_zeekdata",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "ks": {
+     "duration": 0.3542650043964386,
+     "src_bytes": 0.3285599946975708,
+     "dst_bytes": 0.3366549611091614
+    },
+    "psi": {
+     "duration": 2.983097045227062,
+     "src_bytes": 1.4769095003357688,
+     "dst_bytes": 1.3322682262368688
+    },
+    "ks_mean": 0.33982665340105694,
+    "ks_max": 0.3542650043964386,
+    "psi_mean": 1.9307582572665662,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5273185980306697,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.24161007440195603,
+    "target_unseen_protocol_share": 0.0008032170819255089,
+    "target_unseen_service_share": 0.000434527273828554,
+    "attack_category_tv_distance": 0.9383692486441779,
+    "xgboost": {
+     "f1": 0.0,
+     "attack_recall": 0.0,
+     "fpr": 0.0007514794752168331,
+     "predicted_attack_rate": 0.0003792238026140107,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.0,
+      "Infiltration": 0.0,
+      "Other": 0.0,
+      "Probe/Reconnaissance": 0.0
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.00014392261075615913,
+     "attack_recall": 7.442809979744925e-05,
+     "fpr": 0.033576520441285444,
+     "predicted_attack_rate": 0.016980799161494038,
+     "recall_by_class": {
+      "Credential/Access Attack": 5.1653781917732746e-05,
+      "Infiltration": 0.0,
+      "Other": 0.0015037593984962407,
+      "Probe/Reconnaissance": 0.00025904498747949227
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "cic-ids2017",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "ks": {
+     "duration": 0.3159950077533722,
+     "src_bytes": 0.21614998579025269,
+     "dst_bytes": 0.18755999207496643
+    },
+    "psi": {
+     "duration": 1.0244696169958223,
+     "src_bytes": 0.6092898759914716,
+     "dst_bytes": 0.5629357011282103
+    },
+    "ks_mean": 0.23990166187286377,
+    "ks_max": 0.3159950077533722,
+    "psi_mean": 0.7322317313718347,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.24161532591954105,
+    "source_protocol_other_share": 0.015081215424295384,
+    "source_service_other_share": 1.0,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.758384674080459,
+    "attack_category_tv_distance": 0.5909143707547162,
+    "xgboost": {
+     "f1": 0.047536989720125974,
+     "attack_recall": 0.0286920890530714,
+     "fpr": 0.043779131280203595,
+     "predicted_attack_rate": 0.04080706241433396,
+     "recall_by_class": {
+      "Botnet": 0.2035623409669211,
+      "Brute Force": 0.033235581622678395,
+      "DDoS": 0.0006639328256199961,
+      "DoS": 0.0579423347119704,
+      "Exploitation": 0.0,
+      "Infiltration": 0.2857142857142857,
+      "Probe/Reconnaissance": 0.0010696533064871326,
+      "Web Attack": 0.27611940298507465
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.4775003531700179,
+     "attack_recall": 0.5909853042706381,
+     "fpr": 0.21694898850256147,
+     "predicted_attack_rate": 0.2906321977136882,
+     "recall_by_class": {
+      "Botnet": 0.6310432569974554,
+      "Brute Force": 0.26881720430107525,
+      "DDoS": 0.6353837141183363,
+      "DoS": 0.33059584825757427,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.9984584408230038,
+      "Web Attack": 0.9477611940298507
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "cse-cic-ids2018",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "xgboost": {
+     "f1": 0.9098012932314793,
+     "attack_recall": 0.8978110144491835,
+     "fpr": 0.01893308913629685,
+     "predicted_attack_rate": 0.19452576035485855,
+     "recall_by_class": {
+      "Botnet": 0.9900370152558204,
+      "Brute Force": 0.9971838469713071,
+      "DDoS": 0.9808365175815608,
+      "DoS": 0.9598361906699904,
+      "Infiltration": 0.06342575009494873,
+      "Web Attack": 0.4034090909090909
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.4858119779953898,
+     "attack_recall": 0.486680069897221,
+     "fpr": 0.12905538156099702,
+     "predicted_attack_rate": 0.20050588965779245,
+     "recall_by_class": {
+      "Botnet": 0.04102812467568409,
+      "Brute Force": 0.0028161530286928797,
+      "DDoS": 0.6292117455264803,
+      "DoS": 0.6690746299028336,
+      "Infiltration": 0.17960079334936913,
+      "Web Attack": 0.3465909090909091
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "kdd99",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.8014100421869433,
+    "ks": {
+     "duration": 0.9753699898719788,
+     "src_bytes": 0.3095499873161316,
+     "dst_bytes": 0.5729849934577942
+    },
+    "psi": {
+     "duration": 6.258597446803023,
+     "src_bytes": 1.0455164108305344,
+     "dst_bytes": 1.39251082172526
+    },
+    "ks_mean": 0.6193016568819681,
+    "ks_max": 0.9753699898719788,
+    "psi_mean": 2.8988748931196056,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.8508064310335852,
+    "source_protocol_other_share": 0.015081215424295384,
+    "source_service_other_share": 1.0,
+    "target_unseen_protocol_share": 0.5784623047973485,
+    "target_unseen_service_share": 0.14919356896641478,
+    "attack_category_tv_distance": 0.8522460413430457,
+    "xgboost": {
+     "f1": 0.004905537280838274,
+     "attack_recall": 0.0025091354181658856,
+     "fpr": 0.08261374617076832,
+     "predicted_attack_rate": 0.018417106688156524,
+     "recall_by_class": {
+      "Brute Force": 0.09090909090909091,
+      "Credential/Access Attack": 0.0,
+      "DoS": 1.2875398332635915e-06,
+      "Exploitation": 0.0,
+      "Other": 0.04326923076923077,
+      "Privilege Escalation": 0.0,
+      "Probe/Reconnaissance": 0.23832116788321167,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.3993336826859393,
+     "attack_recall": 0.27953169598449173,
+     "fpr": 0.4861119677624951,
+     "predicted_attack_rate": 0.3205564634418952,
+     "recall_by_class": {
+      "Brute Force": 0.09090909090909091,
+      "Credential/Access Attack": 0.8,
+      "DoS": 0.2760562654907136,
+      "Exploitation": 0.0,
+      "Other": 0.019230769230769232,
+      "Privilege Escalation": 0.4,
+      "Probe/Reconnaissance": 0.6144768856447689,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "nsl-kdd",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.5692423704755145,
+    "ks": {
+     "duration": 0.843589723110199,
+     "src_bytes": 0.2510873079299927,
+     "dst_bytes": 0.24578523635864258
+    },
+    "psi": {
+     "duration": 4.9772824715534325,
+     "src_bytes": 0.794826792911891,
+     "dst_bytes": 0.31448592221079563
+    },
+    "ks_mean": 0.4468207557996114,
+    "ks_max": 0.843589723110199,
+    "psi_mean": 2.028865062225373,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5062544357700497,
+    "source_protocol_other_share": 0.015081215424295384,
+    "source_service_other_share": 1.0,
+    "target_unseen_protocol_share": 0.04626508161816891,
+    "target_unseen_service_share": 0.4937455642299503,
+    "attack_category_tv_distance": 0.7813815148671188,
+    "xgboost": {
+     "f1": 0.02995127543708799,
+     "attack_recall": 0.016286137302267592,
+     "fpr": 0.09412007002368449,
+     "predicted_attack_rate": 0.049813697657913415,
+     "recall_by_class": {
+      "Brute Force": 0.06594110115236876,
+      "Credential/Access Attack": 0.0,
+      "DoS": 0.002011263073209976,
+      "Exploitation": 0.018867924528301886,
+      "Other": 0.006487488415199258,
+      "Privilege Escalation": 0.022222222222222223,
+      "Probe/Reconnaissance": 0.033870301528294094,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.5954186413902054,
+     "attack_recall": 0.5873918803085795,
+     "fpr": 0.5096282566162085,
+     "predicted_attack_rate": 0.5538946061036196,
+     "recall_by_class": {
+      "Brute Force": 0.26888604353393086,
+      "Credential/Access Attack": 0.023474178403755867,
+      "DoS": 0.6877178868329311,
+      "Exploitation": 0.24528301886792453,
+      "Other": 0.10379981464318813,
+      "Privilege Escalation": 0.08888888888888889,
+      "Probe/Reconnaissance": 0.7653862040479141,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "unsw-nb15",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "ks": {
+     "duration": 0.40913593769073486,
+     "src_bytes": 0.4716150164604187,
+     "dst_bytes": 0.1793569028377533
+    },
+    "psi": {
+     "duration": 1.8111197763799993,
+     "src_bytes": 3.060375588426275,
+     "dst_bytes": 0.2889180118835363
+    },
+    "ks_mean": 0.35336928566296893,
+    "ks_max": 0.4716150164604187,
+    "psi_mean": 1.720137792229937,
+    "target_protocol_other_share": 0.11887237040275955,
+    "target_service_other_share": 0.5953456736141476,
+    "source_protocol_other_share": 0.015081215424295384,
+    "source_service_other_share": 1.0,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.4046543263858524,
+    "attack_category_tv_distance": 0.8959675284567193,
+    "xgboost": {
+     "f1": 0.02166941145878478,
+     "attack_recall": 0.011029736168710844,
+     "fpr": 0.00854054054054054,
+     "predicted_attack_rate": 0.009911091677598018,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.030569821472242603,
+      "Exploitation": 0.017115551694178974,
+      "Infiltration": 0.022298456260720412,
+      "Other": 0.0055749408414551,
+      "Probe/Reconnaissance": 0.006230529595015576
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.0695256388842492,
+     "attack_recall": 0.03672902144180711,
+     "fpr": 0.024297297297297297,
+     "predicted_attack_rate": 0.03114220473206044,
+     "recall_by_class": {
+      "Botnet": 0.1590909090909091,
+      "DoS": 0.02127659574468085,
+      "Exploitation": 0.1271068635968723,
+      "Infiltration": 0.0017152658662092624,
+      "Other": 0.004171178759074319,
+      "Probe/Reconnaissance": 0.0007189072609633358
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "uwf_zeekdata",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "ks": {
+     "duration": 0.3514399826526642,
+     "src_bytes": 0.25729498267173767,
+     "dst_bytes": 0.43586504459381104
+    },
+    "psi": {
+     "duration": 1.1511495431718366,
+     "src_bytes": 0.8959615850283045,
+     "dst_bytes": 3.0601657666880238
+    },
+    "ks_mean": 0.348200003306071,
+    "ks_max": 0.43586504459381104,
+    "psi_mean": 1.7024256316293884,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5273185980306697,
+    "source_protocol_other_share": 0.015081215424295384,
+    "source_service_other_share": 1.0,
+    "target_unseen_protocol_share": 0.0008032170819255089,
+    "target_unseen_service_share": 0.4726814019693303,
+    "attack_category_tv_distance": 0.9949335729209309,
+    "xgboost": {
+     "f1": 0.035302433605977984,
+     "attack_recall": 0.018585759777991612,
+     "fpr": 0.03372786005782217,
+     "predicted_attack_rate": 0.026227012848839812,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.007730849360354001,
+      "Infiltration": 0.002098635886673662,
+      "Other": 0.07067669172932331,
+      "Probe/Reconnaissance": 0.17727311976513255
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.7336375365830632,
+     "attack_recall": 0.6196883589135624,
+     "fpr": 0.0683898508521986,
+     "predicted_attack_rate": 0.34148313375802886,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.6112478979780414,
+      "Infiltration": 0.002098635886673662,
+      "Other": 0.8203007518796992,
+      "Probe/Reconnaissance": 0.7744581642345221
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   },
+   {
+    "source": "kdd99",
+    "target": "cic-ids2017",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.8014095842953762,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "ks": {
+     "duration": 0.9747700095176697,
+     "src_bytes": 0.46092498302459717,
+     "dst_bytes": 0.5793299674987793
+    },
+    "psi": {
+     "duration": 2.4107045981917684e-05,
+     "src_bytes": 1.2224854192514656,
+     "dst_bytes": 0.19072587567220597
+    },
+    "ks_mean": 0.6716749866803488,
+    "ks_max": 0.9747700095176697,
+    "psi_mean": 0.4710784673232178,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.24161532591954105,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.8509604097639448,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.3499519563650751,
+    "attack_category_tv_distance": 0.5364145659274,
+    "xgboost": {
+     "f1": 0.009988355221780095,
+     "attack_recall": 0.007190954818926019,
+     "fpr": 0.10614509164736496,
+     "predicted_attack_rate": 0.08665164125535192,
+     "recall_by_class": {
+      "Botnet": 0.17048346055979643,
+      "Brute Force": 0.19028999674160965,
+      "DDoS": 0.0,
+      "DoS": 0.0,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.004656137922355754,
+      "Web Attack": 0.022388059701492536
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.28301240027080066,
+     "attack_recall": 0.2961113253055259,
+     "fpr": 0.19538826676169047,
+     "predicted_attack_rate": 0.21523018553321369,
+     "recall_by_class": {
+      "Botnet": 0.6310432569974554,
+      "Brute Force": 0.436950146627566,
+      "DDoS": 0.0,
+      "DoS": 0.0,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.9889888630214559,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "kdd99",
+    "target": "cse-cic-ids2018",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.8014095842953762,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "ks": {
+     "duration": 0.9752349853515625,
+     "src_bytes": 0.3098900318145752,
+     "dst_bytes": 0.5719950199127197
+    },
+    "psi": {
+     "duration": 2.439758184098984e-07,
+     "src_bytes": 0.49020220482369375,
+     "dst_bytes": 0.4118051747019315
+    },
+    "ks_mean": 0.6190400123596191,
+    "ks_max": 0.9752349853515625,
+    "psi_mean": 0.30066920783381457,
+    "target_protocol_other_share": 0.014992743509138373,
+    "target_service_other_share": 1.0,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.8509604097639448,
+    "target_unseen_protocol_share": 0.014992743509138373,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.8522460413430457,
+    "xgboost": {
+     "f1": 0.35687555270829374,
+     "attack_recall": 0.3632062531707409,
+     "fpr": 0.16784949606213515,
+     "predicted_attack_rate": 0.20688018944208736,
+     "recall_by_class": {
+      "Botnet": 0.009824609956066004,
+      "Brute Force": 0.0028161530286928797,
+      "DDoS": 0.4157844204883015,
+      "DoS": 0.6890420715266826,
+      "Infiltration": 0.19555217960079335,
+      "Web Attack": 0.3693181818181818
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.3315906742010389,
+     "attack_recall": 0.37134965521128876,
+     "fpr": 0.21683214393613848,
+     "predicted_attack_rate": 0.24770348769549919,
+     "recall_by_class": {
+      "Botnet": 0.015117445601411423,
+      "Brute Force": 0.0028161530286928797,
+      "DDoS": 0.41269790129582257,
+      "DoS": 0.7013786437401435,
+      "Infiltration": 0.28028864413216864,
+      "Web Attack": 0.3693181818181818
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "kdd99",
+    "target": "kdd99",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.8014095842953762,
+    "attack_prevalence_target_test": 0.8014100421869433,
+    "xgboost": {
+     "f1": 0.999689806348715,
+     "attack_recall": 0.9995147306627811,
+     "fpr": 0.0005448302802278008,
+     "predicted_attack_rate": 0.8011293402892965,
+     "recall_by_class": {
+      "Brute Force": 0.9090909090909091,
+      "Credential/Access Attack": 0.4,
+      "DoS": 0.9995660990761902,
+      "Exploitation": 1.0,
+      "Other": 0.9711538461538461,
+      "Privilege Escalation": 0.2,
+      "Probe/Reconnaissance": 0.9964720194647202,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.9967673606472912,
+     "attack_recall": 0.9979277343526112,
+     "fpr": 0.017758383190443882,
+     "predicted_attack_rate": 0.8032759442556653,
+     "recall_by_class": {
+      "Brute Force": 0.0,
+      "Credential/Access Attack": 0.4,
+      "DoS": 0.9987536614414009,
+      "Exploitation": 0.0,
+      "Other": 0.004807692307692308,
+      "Privilege Escalation": 0.0,
+      "Probe/Reconnaissance": 0.9481751824817518,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    }
+   },
+   {
+    "source": "kdd99",
+    "target": "nsl-kdd",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.8014095842953762,
+    "attack_prevalence_target_test": 0.5692423704755145,
+    "ks": {
+     "duration": 0.13220524787902832,
+     "src_bytes": 0.4717774987220764,
+     "dst_bytes": 0.4134857654571533
+    },
+    "psi": {
+     "duration": 0.0,
+     "src_bytes": 1.102682243587038,
+     "dst_bytes": 0.25096452359805704
+    },
+    "ks_mean": 0.339156170686086,
+    "ks_max": 0.4717774987220764,
+    "psi_mean": 0.4512155890616984,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5062544357700497,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.8509604097639448,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.4080718706393017,
+    "xgboost": {
+     "f1": 0.8126855600539811,
+     "attack_recall": 0.7038884126860437,
+     "fpr": 0.03748326639892905,
+     "predicted_attack_rate": 0.4168293115684883,
+     "recall_by_class": {
+      "Brute Force": 0.23175416133162613,
+      "Credential/Access Attack": 0.004694835680751174,
+      "DoS": 0.8365513542504693,
+      "Exploitation": 0.3018867924528302,
+      "Other": 0.3577386468952734,
+      "Privilege Escalation": 0.13333333333333333,
+      "Probe/Reconnaissance": 0.835605121850475,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.7855111649806535,
+     "attack_recall": 0.6565105587158108,
+     "fpr": 0.019874369271959635,
+     "predicted_attack_rate": 0.3822746628814762,
+     "recall_by_class": {
+      "Brute Force": 0.06338028169014084,
+      "Credential/Access Attack": 0.014084507042253521,
+      "DoS": 0.8012872083668544,
+      "Exploitation": 0.07547169811320754,
+      "Other": 0.30583873957367935,
+      "Privilege Escalation": 0.044444444444444446,
+      "Probe/Reconnaissance": 0.8306484923585296,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    }
+   },
+   {
+    "source": "kdd99",
+    "target": "unsw-nb15",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.8014095842953762,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "ks": {
+     "duration": 0.9641563892364502,
+     "src_bytes": 0.2806686758995056,
+     "dst_bytes": 0.40211811661720276
+    },
+    "psi": {
+     "duration": 0.0,
+     "src_bytes": 0.2906539235548978,
+     "dst_bytes": 0.3247287636475698
+    },
+    "ks_mean": 0.5489810605843862,
+    "ks_max": 0.9641563892364502,
+    "psi_mean": 0.20512756240082253,
+    "target_protocol_other_share": 0.11887237040275955,
+    "target_service_other_share": 0.5953456736141476,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.8509604097639448,
+    "target_unseen_protocol_share": 0.11887237040275955,
+    "target_unseen_service_share": 0.2601904484283146,
+    "attack_category_tv_distance": 0.8990566612078101,
+    "xgboost": {
+     "f1": 0.08473477327065689,
+     "attack_recall": 0.04612635665754875,
+     "fpr": 0.05218918918918919,
+     "predicted_attack_rate": 0.048850993538356896,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.06578625580826608,
+      "Exploitation": 0.08331885317115552,
+      "Infiltration": 0.03430531732418525,
+      "Other": 0.03172502306180564,
+      "Probe/Reconnaissance": 0.012461059190031152
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.29866685779816515,
+     "attack_recall": 0.18384364246007234,
+     "fpr": 0.057891891891891895,
+     "predicted_attack_rate": 0.12724092697857456,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.6671557838102226,
+      "Exploitation": 0.25473501303214596,
+      "Infiltration": 0.8799313893653516,
+      "Other": 0.05021457506116392,
+      "Probe/Reconnaissance": 0.21782890007189074
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "kdd99",
+    "target": "uwf_zeekdata",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.8014095842953762,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "ks": {
+     "duration": 0.9754800200462341,
+     "src_bytes": 0.3243100047111511,
+     "dst_bytes": 0.6977149844169617
+    },
+    "psi": {
+     "duration": 0.0,
+     "src_bytes": 1.1391910982930278,
+     "dst_bytes": 0.7130696506761623
+    },
+    "ks_mean": 0.6658350030581156,
+    "ks_max": 0.9754800200462341,
+    "psi_mean": 0.6174202496563966,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5273185980306697,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.8509604097639448,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.46755924713541186,
+    "attack_category_tv_distance": 0.9892591172683285,
+    "xgboost": {
+     "f1": 0.103008517476152,
+     "attack_recall": 0.05895768762526515,
+     "fpr": 0.08418135704668567,
+     "predicted_attack_rate": 0.07168646618719435,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.006307500703065365,
+      "Infiltration": 0.002098635886673662,
+      "Other": 0.7721804511278195,
+      "Probe/Reconnaissance": 0.7738537259304032
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.10432688463365647,
+     "attack_recall": 0.05895768762526515,
+     "fpr": 0.06998152612956758,
+     "predicted_attack_rate": 0.0645207164169671,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.006307500703065365,
+      "Infiltration": 0.002098635886673662,
+      "Other": 0.7721804511278195,
+      "Probe/Reconnaissance": 0.7738537259304032
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   },
+   {
+    "source": "nsl-kdd",
+    "target": "cic-ids2017",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4654171925730117,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "ks": {
+     "duration": 0.9193100333213806,
+     "src_bytes": 0.2531997561454773,
+     "dst_bytes": 0.2909795045852661
+    },
+    "psi": {
+     "duration": 1.6722384882536723e-05,
+     "src_bytes": 1.1827542643163882,
+     "dst_bytes": 0.3251205086018903
+    },
+    "ks_mean": 0.4878297646840413,
+    "ks_max": 0.9193100333213806,
+    "psi_mean": 0.502630498434387,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.24161532591954105,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5866653965532297,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.3499519563650751,
+    "attack_category_tv_distance": 0.3305615442861283,
+    "xgboost": {
+     "f1": 0.16741889481243707,
+     "attack_recall": 0.14684073200692196,
+     "fpr": 0.14899158203610463,
+     "predicted_attack_rate": 0.14856787576481228,
+     "recall_by_class": {
+      "Botnet": 0.5470737913486005,
+      "Brute Force": 0.19159335288367546,
+      "DDoS": 3.905487209529389e-05,
+      "DoS": 0.00023746858488512458,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.489460768891965,
+      "Web Attack": 0.022388059701492536
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.2815263356265092,
+     "attack_recall": 0.3047279182992764,
+     "fpr": 0.21100120319473498,
+     "predicted_attack_rate": 0.22946487868982182,
+     "recall_by_class": {
+      "Botnet": 0.6310432569974554,
+      "Brute Force": 0.7008797653958945,
+      "DDoS": 0.0,
+      "DoS": 0.0,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.9937393821179136,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "nsl-kdd",
+    "target": "cse-cic-ids2018",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4654171925730117,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "ks": {
+     "duration": 0.9204750061035156,
+     "src_bytes": 0.25331056118011475,
+     "dst_bytes": 0.2989528477191925
+    },
+    "psi": {
+     "duration": 0.0,
+     "src_bytes": 1.029593534509033,
+     "dst_bytes": 0.3281081449651289
+    },
+    "ks_mean": 0.490912805000941,
+    "ks_max": 0.9204750061035156,
+    "psi_mean": 0.4525672264913873,
+    "target_protocol_other_share": 0.014992743509138373,
+    "target_service_other_share": 1.0,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5866653965532297,
+    "target_unseen_protocol_share": 0.014992743509138373,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.7813815148671188,
+    "xgboost": {
+     "f1": 0.3769563031265218,
+     "attack_recall": 0.3577986133293249,
+     "fpr": 0.13496358624365035,
+     "predicted_attack_rate": 0.1794842147861231,
+     "recall_by_class": {
+      "Botnet": 0.009824609956066004,
+      "Brute Force": 0.0028161530286928797,
+      "DDoS": 0.40261355362102186,
+      "DoS": 0.6846924759627614,
+      "Infiltration": 0.22720175549647634,
+      "Web Attack": 0.5170454545454546
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.330575394241717,
+     "attack_recall": 0.37205990116683263,
+     "fpr": 0.21944518983755018,
+     "predicted_attack_rate": 0.2499363696222946,
+     "recall_by_class": {
+      "Botnet": 0.015117445601411423,
+      "Brute Force": 0.0028161530286928797,
+      "DDoS": 0.41269790129582257,
+      "DoS": 0.7034135422495803,
+      "Infiltration": 0.28488838249567455,
+      "Web Attack": 0.3693181818181818
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "nsl-kdd",
+    "target": "kdd99",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4654171925730117,
+    "attack_prevalence_target_test": 0.8014100421869433,
+    "ks": {
+     "duration": 0.054849982261657715,
+     "src_bytes": 0.47661519050598145,
+     "dst_bytes": 0.2907537817955017
+    },
+    "psi": {
+     "duration": 0.0,
+     "src_bytes": 1.0501803458721126,
+     "dst_bytes": 0.32442924731097245
+    },
+    "ks_mean": 0.2740729848543803,
+    "ks_max": 0.47661519050598145,
+    "psi_mean": 0.458203197727695,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.8508064310335852,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5866653965532297,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.4080718706393017,
+    "xgboost": {
+     "f1": 0.9996904533520845,
+     "attack_recall": 0.9995478461556097,
+     "fpr": 0.0006733279878286971,
+     "predicted_attack_rate": 0.8011813977321328,
+     "recall_by_class": {
+      "Brute Force": 0.9090909090909091,
+      "Credential/Access Attack": 0.6,
+      "DoS": 0.9995725367753565,
+      "Exploitation": 1.0,
+      "Other": 0.9759615384615384,
+      "Privilege Escalation": 1.0,
+      "Probe/Reconnaissance": 0.9981751824817519,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.9954739237950727,
+     "attack_recall": 0.9985378236243379,
+     "fpr": 0.030741791566438456,
+     "predicted_attack_rate": 0.806343250446316,
+     "recall_by_class": {
+      "Brute Force": 0.0,
+      "Credential/Access Attack": 0.6,
+      "DoS": 0.9987536614414009,
+      "Exploitation": 0.0,
+      "Other": 0.5961538461538461,
+      "Privilege Escalation": 0.4,
+      "Probe/Reconnaissance": 0.9911192214111922,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    }
+   },
+   {
+    "source": "nsl-kdd",
+    "target": "nsl-kdd",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.4654171925730117,
+    "attack_prevalence_target_test": 0.5692423704755145,
+    "xgboost": {
+     "f1": 0.8139064816062526,
+     "attack_recall": 0.7059923634380114,
+     "fpr": 0.038101122438471836,
+     "predicted_attack_rate": 0.4182931156848829,
+     "recall_by_class": {
+      "Brute Force": 0.23367477592829705,
+      "Credential/Access Attack": 0.023474178403755867,
+      "DoS": 0.8563958165728077,
+      "Exploitation": 0.4528301886792453,
+      "Other": 0.15477293790546803,
+      "Privilege Escalation": 0.24444444444444444,
+      "Probe/Reconnaissance": 0.8678232135481206,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.7997462273983776,
+     "attack_recall": 0.6876022753837762,
+     "fpr": 0.04222016270209041,
+     "predicted_attack_rate": 0.40959900638750885,
+     "recall_by_class": {
+      "Brute Force": 0.06402048655569782,
+      "Credential/Access Attack": 0.028169014084507043,
+      "DoS": 0.8015553767766157,
+      "Exploitation": 0.22641509433962265,
+      "Other": 0.3206672845227062,
+      "Privilege Escalation": 0.37777777777777777,
+      "Probe/Reconnaissance": 0.9768690623709211,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    }
+   },
+   {
+    "source": "nsl-kdd",
+    "target": "unsw-nb15",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4654171925730117,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "ks": {
+     "duration": 0.9089363813400269,
+     "src_bytes": 0.5312468409538269,
+     "dst_bytes": 0.1752077043056488
+    },
+    "psi": {
+     "duration": 0.0,
+     "src_bytes": 4.880829742024524,
+     "dst_bytes": 0.08270390952346947
+    },
+    "ks_mean": 0.5384636421998342,
+    "ks_max": 0.9089363813400269,
+    "psi_mean": 1.6545112171826644,
+    "target_protocol_other_share": 0.11887237040275955,
+    "target_service_other_share": 0.5953456736141476,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5866653965532297,
+    "target_unseen_protocol_share": 0.11887237040275955,
+    "target_unseen_service_share": 0.2601904484283146,
+    "attack_category_tv_distance": 0.729534556169433,
+    "xgboost": {
+     "f1": 0.07603031246755942,
+     "attack_recall": 0.040390893849819115,
+     "fpr": 0.027081081081081083,
+     "predicted_attack_rate": 0.03440946412087645,
+     "recall_by_class": {
+      "Botnet": 0.045454545454545456,
+      "DoS": 0.05967229151381756,
+      "Exploitation": 0.07602085143353605,
+      "Infiltration": 0.04288164665523156,
+      "Other": 0.025508362411262184,
+      "Probe/Reconnaissance": 0.011742151929067817
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.011554906663885702,
+     "attack_recall": 0.006110473837465808,
+     "fpr": 0.06313513513513513,
+     "predicted_attack_rate": 0.031737356070543656,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.030569821472242603,
+      "Exploitation": 0.008774978279756733,
+      "Infiltration": 0.018867924528301886,
+      "Other": 0.0008823647374964906,
+      "Probe/Reconnaissance": 0.004313443565780014
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "nsl-kdd",
+    "target": "uwf_zeekdata",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4654171925730117,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "ks": {
+     "duration": 0.9204750061035156,
+     "src_bytes": 0.4048384130001068,
+     "dst_bytes": 0.42101001739501953
+    },
+    "psi": {
+     "duration": 0.0,
+     "src_bytes": 1.8547266281963422,
+     "dst_bytes": 1.8557744943863186
+    },
+    "ks_mean": 0.582107812166214,
+    "ks_max": 0.9204750061035156,
+    "psi_mean": 1.2368337075275535,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5273185980306697,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5866653965532297,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.46755924713541186,
+    "attack_category_tv_distance": 0.9147635093982573,
+    "xgboost": {
+     "f1": 0.10330295650230271,
+     "attack_recall": 0.0589683202109505,
+     "fpr": 0.08117022053835155,
+     "predicted_attack_rate": 0.07017220447536757,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.006307500703065365,
+      "Infiltration": 0.002098635886673662,
+      "Other": 0.7736842105263158,
+      "Probe/Reconnaissance": 0.7738537259304032
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.10435412482420285,
+     "attack_recall": 0.05897363650379318,
+     "fpr": 0.06997630752210081,
+     "predicted_attack_rate": 0.06452598341422563,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.006307500703065365,
+      "Infiltration": 0.002098635886673662,
+      "Other": 0.7721804511278195,
+      "Probe/Reconnaissance": 0.7741127709178828
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "cic-ids2017",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "ks": {
+     "duration": 0.37598729133605957,
+     "src_bytes": 0.6711666584014893,
+     "dst_bytes": 0.23276980221271515
+    },
+    "psi": {
+     "duration": 1.1282930374705673,
+     "src_bytes": 2.8637357695807295,
+     "dst_bytes": 0.15022577386388952
+    },
+    "ks_mean": 0.426641250650088,
+    "ks_max": 0.6711666584014893,
+    "psi_mean": 1.3807515269717288,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.24161532591954105,
+    "source_protocol_other_share": 0.18248441608066568,
+    "source_service_other_share": 0.5666729401566091,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.011534005002190225,
+    "attack_category_tv_distance": 0.8166933262649138,
+    "xgboost": {
+     "f1": 0.21991902685670317,
+     "attack_recall": 0.4305427287969945,
+     "fpr": 0.6096062011820783,
+     "predicted_attack_rate": 0.5743316282553095,
+     "recall_by_class": {
+      "Botnet": 0.3486005089058524,
+      "Brute Force": 0.2798957315086347,
+      "DDoS": 0.634954110525288,
+      "DoS": 0.6075435853798508,
+      "Exploitation": 1.0,
+      "Infiltration": 0.8571428571428571,
+      "Probe/Reconnaissance": 0.0015100987856288932,
+      "Web Attack": 0.05223880597014925
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.4198738965952081,
+     "attack_recall": 0.8583059114669728,
+     "fpr": 0.5470906663323237,
+     "predicted_attack_rate": 0.6083984512992977,
+     "recall_by_class": {
+      "Botnet": 0.7709923664122137,
+      "Brute Force": 0.6158357771260997,
+      "DDoS": 0.5446983011130638,
+      "DoS": 0.9444323511368808,
+      "Exploitation": 0.0,
+      "Infiltration": 1.0,
+      "Probe/Reconnaissance": 0.9979236141697603,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "cse-cic-ids2018",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "ks": {
+     "duration": 0.4464258849620819,
+     "src_bytes": 0.48434168100357056,
+     "dst_bytes": 0.2229798138141632
+    },
+    "psi": {
+     "duration": 2.2649636780075113,
+     "src_bytes": 2.620726608674938,
+     "dst_bytes": 0.26375940759918853
+    },
+    "ks_mean": 0.3845824599266052,
+    "ks_max": 0.48434168100357056,
+    "psi_mean": 1.7164832314272125,
+    "target_protocol_other_share": 0.014992743509138373,
+    "target_service_other_share": 1.0,
+    "source_protocol_other_share": 0.18248441608066568,
+    "source_service_other_share": 0.5666729401566091,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.8959675284567193,
+    "xgboost": {
+     "f1": 0.2270449044697895,
+     "attack_recall": 0.4006388455684786,
+     "fpr": 0.5314381791808265,
+     "predicted_attack_rate": 0.505305534679119,
+     "recall_by_class": {
+      "Botnet": 0.9863354896737815,
+      "Brute Force": 0.00010626992561105207,
+      "DDoS": 0.37630403824964076,
+      "DoS": 0.1837004629394109,
+      "Infiltration": 0.5218804068025489,
+      "Web Attack": 0.625
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.2512269427412918,
+     "attack_recall": 0.45600420886492177,
+     "fpr": 0.5428464467267026,
+     "predicted_attack_rate": 0.5254960729358042,
+     "recall_by_class": {
+      "Botnet": 0.31490642404953817,
+      "Brute Force": 0.0028161530286928797,
+      "DDoS": 0.41598417434000684,
+      "DoS": 0.9087348018517576,
+      "Infiltration": 0.4950837658775372,
+      "Web Attack": 0.9886363636363636
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "kdd99",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.8014100421869433,
+    "ks": {
+     "duration": 0.9611616730690002,
+     "src_bytes": 0.2903428077697754,
+     "dst_bytes": 0.3744434714317322
+    },
+    "psi": {
+     "duration": 8.648472035018267,
+     "src_bytes": 2.996431135880804,
+     "dst_bytes": 0.7856235337829149
+    },
+    "ks_mean": 0.5419826507568359,
+    "ks_max": 0.9611616730690002,
+    "psi_mean": 4.143508901560661,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.8508064310335852,
+    "source_protocol_other_share": 0.18248441608066568,
+    "source_service_other_share": 0.5666729401566091,
+    "target_unseen_protocol_share": 0.5784623047973485,
+    "target_unseen_service_share": 0.0009064119458561766,
+    "attack_category_tv_distance": 0.8990566612078101,
+    "xgboost": {
+     "f1": 0.00034192726580992215,
+     "attack_recall": 0.00018086153775611968,
+     "fpr": 0.23290466498077675,
+     "predicted_attack_rate": 0.04639747184559967,
+     "recall_by_class": {
+      "Brute Force": 1.0,
+      "Credential/Access Attack": 0.2,
+      "DoS": 1.4162938165899507e-05,
+      "Exploitation": 0.3333333333333333,
+      "Other": 0.2692307692307692,
+      "Privilege Escalation": 0.0,
+      "Probe/Reconnaissance": 0.0072992700729927005,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.39456684139433396,
+     "attack_recall": 0.28052388709654824,
+     "fpr": 0.5706583194555809,
+     "predicted_attack_rate": 0.33814167177884363,
+     "recall_by_class": {
+      "Brute Force": 0.9090909090909091,
+      "Credential/Access Attack": 0.8,
+      "DoS": 0.2760395274728812,
+      "Exploitation": 1.0,
+      "Other": 0.7740384615384616,
+      "Privilege Escalation": 0.4,
+      "Probe/Reconnaissance": 0.6900243309002433,
+      "Web Attack": 0.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "nsl-kdd",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.5692423704755145,
+    "ks": {
+     "duration": 0.8284413814544678,
+     "src_bytes": 0.4910656213760376,
+     "dst_bytes": 0.11433607339859009
+    },
+    "psi": {
+     "duration": 7.812739689968491,
+     "src_bytes": 2.4492847571764917,
+     "dst_bytes": 0.13787096147250644
+    },
+    "ks_mean": 0.47794769207636517,
+    "ks_max": 0.8284413814544678,
+    "psi_mean": 3.4666318028724965,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5062544357700497,
+    "source_protocol_other_share": 0.18248441608066568,
+    "source_service_other_share": 0.5666729401566091,
+    "target_unseen_protocol_share": 0.04626508161816891,
+    "target_unseen_service_share": 0.07212562100780695,
+    "attack_category_tv_distance": 0.729534556169433,
+    "xgboost": {
+     "f1": 0.28555596601403765,
+     "attack_recall": 0.180705992363438,
+     "fpr": 0.11224384718360622,
+     "predicted_attack_rate": 0.1512154009936125,
+     "recall_by_class": {
+      "Brute Force": 0.2970550576184379,
+      "Credential/Access Attack": 0.9248826291079812,
+      "DoS": 0.10552426924108341,
+      "Exploitation": 0.6415094339622641,
+      "Other": 0.6765523632993512,
+      "Privilege Escalation": 0.7111111111111111,
+      "Probe/Reconnaissance": 0.03056588186699711,
+      "Web Attack": 0.5
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.7713450086331443,
+     "attack_recall": 0.8528792955661186,
+     "fpr": 0.4737926063227268,
+     "predicted_attack_rate": 0.6895848119233499,
+     "recall_by_class": {
+      "Brute Force": 0.9487836107554417,
+      "Credential/Access Attack": 0.1784037558685446,
+      "DoS": 0.856663984982569,
+      "Exploitation": 0.8679245283018868,
+      "Other": 0.9925857275254866,
+      "Privilege Escalation": 0.9333333333333333,
+      "Probe/Reconnaissance": 0.7748864105741429,
+      "Web Attack": 0.5
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "unsw-nb15",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "xgboost": {
+     "f1": 0.9045237648725802,
+     "attack_recall": 0.9575796346951381,
+     "fpr": 0.1957027027027027,
+     "predicted_attack_rate": 0.6151921488607103,
+     "recall_by_class": {
+      "Botnet": 1.0,
+      "DoS": 0.9814135485448765,
+      "Exploitation": 0.970894874022589,
+      "Infiltration": 0.9965694682675815,
+      "Other": 0.940600810171259,
+      "Probe/Reconnaissance": 0.9930505631440211
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.7549144282760428,
+     "attack_recall": 0.8577384628959676,
+     "fpr": 0.508054054054054,
+     "predicted_attack_rate": 0.7005902929602099,
+     "recall_by_class": {
+      "Botnet": 0.8181818181818182,
+      "DoS": 0.8953289312790413,
+      "Exploitation": 0.6679409209383145,
+      "Infiltration": 0.9365351629502573,
+      "Other": 0.9320579152127703,
+      "Probe/Reconnaissance": 0.8897675533189552
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "uwf_zeekdata",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "ks": {
+     "duration": 0.45525991916656494,
+     "src_bytes": 0.362845778465271,
+     "dst_bytes": 0.36141544580459595
+    },
+    "psi": {
+     "duration": 2.8141102679704115,
+     "src_bytes": 3.0819665150072657,
+     "dst_bytes": 2.5908086303150797
+    },
+    "ks_mean": 0.3931737144788106,
+    "ks_max": 0.45525991916656494,
+    "psi_mean": 2.8289618044309193,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5273185980306697,
+    "source_protocol_other_share": 0.18248441608066568,
+    "source_service_other_share": 0.5666729401566091,
+    "target_unseen_protocol_share": 0.0008032170819255089,
+    "target_unseen_service_share": 0.0035104536728088635,
+    "attack_category_tv_distance": 0.9262949160291546,
+    "xgboost": {
+     "f1": 0.416971188800555,
+     "attack_recall": 0.4664887480661985,
+     "fpr": 0.7568546409076202,
+     "predicted_attack_rate": 0.6130179104241776,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.5020001492220366,
+      "Infiltration": 0.04512067156348373,
+      "Other": 0.17067669172932332,
+      "Probe/Reconnaissance": 0.0008634832915983075
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.12893723438530816,
+     "attack_recall": 0.08935625009968048,
+     "fpr": 0.2912348268987903,
+     "predicted_attack_rate": 0.1912315029640027,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.03276571566314847,
+      "Infiltration": 1.0,
+      "Other": 0.8827067669172932,
+      "Probe/Reconnaissance": 0.7747172092220016
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "cic-ids2017",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "ks": {
+     "duration": 0.35257500410079956,
+     "src_bytes": 0.32800501585006714,
+     "dst_bytes": 0.3376699686050415
+    },
+    "psi": {
+     "duration": 1.7289404265938912,
+     "src_bytes": 1.355556405912354,
+     "dst_bytes": 1.5154348719232003
+    },
+    "ks_mean": 0.3394166628519694,
+    "ks_max": 0.35257500410079956,
+    "psi_mean": 1.5333105681431485,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.24161532591954105,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5278005648861998,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.014188769093812262,
+    "attack_category_tv_distance": 0.9383692486441779,
+    "xgboost": {
+     "f1": 0.35570034940262446,
+     "attack_recall": 0.5266791596804419,
+     "fpr": 0.35195975566568344,
+     "predicted_attack_rate": 0.3863785697127273,
+     "recall_by_class": {
+      "Botnet": 0.6234096692111959,
+      "Brute Force": 0.4815900944933203,
+      "DDoS": 0.7263425112282758,
+      "DoS": 0.7568717471751133,
+      "Exploitation": 1.0,
+      "Infiltration": 1.0,
+      "Probe/Reconnaissance": 0.004907821053293903,
+      "Web Attack": 0.05223880597014925
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.5057797700020875,
+     "attack_recall": 0.9884335016004806,
+     "fpr": 0.4710474393068543,
+     "predicted_attack_rate": 0.5729698031624016,
+     "recall_by_class": {
+      "Botnet": 0.9872773536895675,
+      "Brute Force": 0.6301726946888238,
+      "DDoS": 1.0,
+      "DoS": 1.0,
+      "Exploitation": 1.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.9955011640344806,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "cse-cic-ids2018",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "ks": {
+     "duration": 0.3510650098323822,
+     "src_bytes": 0.25644001364707947,
+     "dst_bytes": 0.43625497817993164
+    },
+    "psi": {
+     "duration": 0.93797555967378,
+     "src_bytes": 0.9010209674856409,
+     "dst_bytes": 3.0120476596372407
+    },
+    "ks_mean": 0.3479200005531311,
+    "ks_max": 0.43625497817993164,
+    "psi_mean": 1.6170147289322205,
+    "target_protocol_other_share": 0.014992743509138373,
+    "target_service_other_share": 1.0,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5278005648861998,
+    "target_unseen_protocol_share": 0.014992743509138373,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.9949335729209309,
+    "xgboost": {
+     "f1": 0.3489971893389205,
+     "attack_recall": 0.7423874034685557,
+     "fpr": 0.6271873117621781,
+     "predicted_attack_rate": 0.6502033544283364,
+     "recall_by_class": {
+      "Botnet": 0.9951568824160238,
+      "Brute Force": 0.9973432518597237,
+      "DDoS": 0.6544709422582495,
+      "DoS": 0.9395380780383579,
+      "Infiltration": 0.4819597417394607,
+      "Web Attack": 0.5113636363636364
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.3975386185018094,
+     "attack_recall": 0.7028391048646211,
+     "fpr": 0.45768273025297285,
+     "predicted_attack_rate": 0.5066629827368345,
+     "recall_by_class": {
+      "Botnet": 0.9971287231466427,
+      "Brute Force": 1.0,
+      "DDoS": 0.6310159738644638,
+      "DoS": 0.8574299231825813,
+      "Infiltration": 0.32215048318352535,
+      "Web Attack": 0.6477272727272727
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "kdd99",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.8014100421869433,
+    "ks": {
+     "duration": 0.9756799936294556,
+     "src_bytes": 0.3256300091743469,
+     "dst_bytes": 0.6964800357818604
+    },
+    "psi": {
+     "duration": 6.919664946191798,
+     "src_bytes": 2.7384855227660125,
+     "dst_bytes": 3.476181425425743
+    },
+    "ks_mean": 0.6659300128618876,
+    "ks_max": 0.9756799936294556,
+    "psi_mean": 4.378110631461184,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.8508064310335852,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5278005648861998,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.021909038294883977,
+    "attack_category_tv_distance": 0.9892591172683285,
+    "xgboost": {
+     "f1": 0.0016113184877765206,
+     "attack_recall": 0.0009514335824212774,
+     "fpr": 0.7263358621682189,
+     "predicted_attack_rate": 0.14500549665352302,
+     "recall_by_class": {
+      "Brute Force": 1.0,
+      "Credential/Access Attack": 0.6,
+      "DoS": 0.0005690926063025074,
+      "Exploitation": 1.0,
+      "Other": 0.9759615384615384,
+      "Privilege Escalation": 0.4,
+      "Probe/Reconnaissance": 0.009610705596107057,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.38247057878318946,
+     "attack_recall": 0.27891141733035635,
+     "fpr": 0.7246191327946709,
+     "predicted_attack_rate": 0.36742449374136843,
+     "recall_by_class": {
+      "Brute Force": 1.0,
+      "Credential/Access Attack": 1.0,
+      "DoS": 0.2755296616989088,
+      "Exploitation": 0.0,
+      "Other": 0.28846153846153844,
+      "Privilege Escalation": 0.4,
+      "Probe/Reconnaissance": 0.5968369829683698,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 11,
+      "Credential/Access Attack": 5,
+      "DoS": 776675,
+      "Exploitation": 6,
+      "Other": 208,
+      "Privilege Escalation": 5,
+      "Probe/Reconnaissance": 8220,
+      "Web Attack": 1
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "nsl-kdd",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.5692423704755145,
+    "ks": {
+     "duration": 0.8435947299003601,
+     "src_bytes": 0.35448411107063293,
+     "dst_bytes": 0.4218026399612427
+    },
+    "psi": {
+     "duration": 6.04541678262647,
+     "src_bytes": 2.123105955254561,
+     "dst_bytes": 2.120146447927358
+    },
+    "ks_mean": 0.5399604936440786,
+    "ks_max": 0.8435947299003601,
+    "psi_mean": 3.4295563952694628,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5062544357700497,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5278005648861998,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.1454045422285309,
+    "attack_category_tv_distance": 0.9147635093982573,
+    "xgboost": {
+     "f1": 0.24433844699411283,
+     "attack_recall": 0.2215382217719941,
+     "fpr": 0.7821027700545773,
+     "predicted_attack_rate": 0.4630056777856636,
+     "recall_by_class": {
+      "Brute Force": 0.4225352112676056,
+      "Credential/Access Attack": 0.107981220657277,
+      "DoS": 0.15325824617860015,
+      "Exploitation": 0.8113207547169812,
+      "Other": 0.6941612604263206,
+      "Privilege Escalation": 0.9333333333333333,
+      "Probe/Reconnaissance": 0.0751755472945064,
+      "Web Attack": 0.5
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.6165007015022413,
+     "attack_recall": 0.7019403101379257,
+     "fpr": 0.7601688806508083,
+     "predicted_attack_rate": 0.7270227111426544,
+     "recall_by_class": {
+      "Brute Force": 0.7714468629961587,
+      "Credential/Access Attack": 0.051643192488262914,
+      "DoS": 0.7312952534191473,
+      "Exploitation": 0.4339622641509434,
+      "Other": 0.571825764596849,
+      "Privilege Escalation": 0.37777777777777777,
+      "Probe/Reconnaissance": 0.6935150764147047,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Brute Force": 1562,
+      "Credential/Access Attack": 213,
+      "DoS": 7458,
+      "Exploitation": 53,
+      "Other": 1079,
+      "Privilege Escalation": 45,
+      "Probe/Reconnaissance": 2421,
+      "Web Attack": 2
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "unsw-nb15",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "ks": {
+     "duration": 0.41791006922721863,
+     "src_bytes": 0.35372647643089294,
+     "dst_bytes": 0.3681641221046448
+    },
+    "psi": {
+     "duration": 2.0987543674364644,
+     "src_bytes": 1.6385218937049684,
+     "dst_bytes": 2.962987130408174
+    },
+    "ks_mean": 0.37993355592091876,
+    "ks_max": 0.41791006922721863,
+    "psi_mean": 2.2334211305165357,
+    "target_protocol_other_share": 0.11887237040275955,
+    "target_service_other_share": 0.5953456736141476,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5278005648861998,
+    "target_unseen_protocol_share": 0.11887237040275955,
+    "target_unseen_service_share": 0.04416265850459117,
+    "attack_category_tv_distance": 0.9262949160291546,
+    "xgboost": {
+     "f1": 0.34484942381851696,
+     "attack_recall": 0.33634077472866847,
+     "fpr": 0.7526486486486487,
+     "predicted_attack_rate": 0.5234295292231453,
+     "recall_by_class": {
+      "Botnet": 0.8636363636363636,
+      "DoS": 0.2580092932257276,
+      "Exploitation": 0.6904430929626412,
+      "Infiltration": 0.08747855917667238,
+      "Other": 0.1697749969919384,
+      "Probe/Reconnaissance": 0.4608195542774982
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.33376068376068374,
+     "attack_recall": 0.3101120621194741,
+     "fpr": 0.6716216216216216,
+     "predicted_attack_rate": 0.47257445464703884,
+     "recall_by_class": {
+      "Botnet": 0.8636363636363636,
+      "DoS": 0.23281976033259966,
+      "Exploitation": 0.6254561251086013,
+      "Infiltration": 0.08747855917667238,
+      "Other": 0.15661974090562708,
+      "Probe/Reconnaissance": 0.4584231967409538
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "uwf_zeekdata",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "xgboost": {
+     "f1": 0.996064122884466,
+     "attack_recall": 0.9956034258191078,
+     "fpr": 0.003407750675809667,
+     "predicted_attack_rate": 0.49490549690168884,
+     "recall_by_class": {
+      "Credential/Access Attack": 1.0,
+      "Infiltration": 1.0,
+      "Other": 0.9954887218045113,
+      "Probe/Reconnaissance": 0.9291080217597789
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.9818203654725322,
+     "attack_recall": 0.999590645451114,
+     "fpr": 0.03593533101627162,
+     "predicted_attack_rate": 0.5132952178298391,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.9999081710543685,
+      "Infiltration": 1.0,
+      "Other": 0.955639097744361,
+      "Probe/Reconnaissance": 0.9998273033416804
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   }
+  ],
+  "correlations": {
+   "xgboost:f1~ks_mean": {
+    "rho": -0.2676307007786429,
+    "p": 0.15276820797963372,
+    "n": 30
+   },
+   "xgboost:f1~ks_max": {
+    "rho": -0.19735232072282066,
+    "p": 0.2958670471363838,
+    "n": 30
+   },
+   "xgboost:f1~psi_mean": {
+    "rho": -0.4513904338153503,
+    "p": 0.012287078885567085,
+    "n": 30
+   },
+   "xgboost:f1~target_service_other_share": {
+    "rho": -0.05750244400253004,
+    "p": 0.7627887088719161,
+    "n": 30
+   },
+   "xgboost:f1~target_unseen_service_share": {
+    "rho": -0.3558469767416977,
+    "p": 0.053614047822803275,
+    "n": 30
+   },
+   "xgboost:f1~attack_category_tv_distance": {
+    "rho": -0.04724240581341691,
+    "p": 0.8042113522640392,
+    "n": 30
+   },
+   "xgboost:attack_recall~ks_mean": {
+    "rho": -0.31701890989988873,
+    "p": 0.08783155046091666,
+    "n": 30
+   },
+   "xgboost:attack_recall~ks_max": {
+    "rho": -0.24830348357008775,
+    "p": 0.18581635741551272,
+    "n": 30
+   },
+   "xgboost:attack_recall~psi_mean": {
+    "rho": -0.4460511679644049,
+    "p": 0.013488902000711725,
+    "n": 30
+   },
+   "xgboost:attack_recall~target_service_other_share": {
+    "rho": -0.08005242204273791,
+    "p": 0.6741128418942545,
+    "n": 30
+   },
+   "xgboost:attack_recall~target_unseen_service_share": {
+    "rho": -0.3701793911604948,
+    "p": 0.044054174161629905,
+    "n": 30
+   },
+   "xgboost:attack_recall~attack_category_tv_distance": {
+    "rho": -0.0035654645896918426,
+    "p": 0.9850811799786725,
+    "n": 30
+   },
+   "xgboost:fpr~ks_mean": {
+    "rho": 0.2863181312569522,
+    "p": 0.1250519348313997,
+    "n": 30
+   },
+   "xgboost:fpr~ks_max": {
+    "rho": 0.17065302141420907,
+    "p": 0.36725506413035564,
+    "n": 30
+   },
+   "xgboost:fpr~psi_mean": {
+    "rho": 0.33125695216907675,
+    "p": 0.07375250960493257,
+    "n": 30
+   },
+   "xgboost:fpr~target_service_other_share": {
+    "rho": -0.03044247035428061,
+    "p": 0.8731237306814317,
+    "n": 30
+   },
+   "xgboost:fpr~target_unseen_service_share": {
+    "rho": -0.19886225006081026,
+    "p": 0.29211252584562797,
+    "n": 30
+   },
+   "xgboost:fpr~attack_category_tv_distance": {
+    "rho": 0.27810623799596373,
+    "p": 0.1367348289738566,
+    "n": 30
+   },
+   "logistic_regression:f1~ks_mean": {
+    "rho": -0.36551724137931035,
+    "p": 0.047001520627850735,
+    "n": 30
+   },
+   "logistic_regression:f1~ks_max": {
+    "rho": -0.2620981215462037,
+    "p": 0.1617617536464263,
+    "n": 30
+   },
+   "logistic_regression:f1~psi_mean": {
+    "rho": -0.09276974416017797,
+    "p": 0.6258447366921264,
+    "n": 30
+   },
+   "logistic_regression:f1~target_service_other_share": {
+    "rho": -0.17025233420356936,
+    "p": 0.3683978978835982,
+    "n": 30
+   },
+   "logistic_regression:f1~target_unseen_service_share": {
+    "rho": -0.12182552255977566,
+    "p": 0.5213224047931345,
+    "n": 30
+   },
+   "logistic_regression:f1~attack_category_tv_distance": {
+    "rho": -0.09091934703714197,
+    "p": 0.6327802559462852,
+    "n": 30
+   },
+   "logistic_regression:attack_recall~ks_mean": {
+    "rho": -0.4318131256952169,
+    "p": 0.017181863273063844,
+    "n": 30
+   },
+   "logistic_regression:attack_recall~ks_max": {
+    "rho": -0.35554566912634433,
+    "p": 0.05383128885836149,
+    "n": 30
+   },
+   "logistic_regression:attack_recall~psi_mean": {
+    "rho": -0.24004449388209118,
+    "p": 0.20135901791247668,
+    "n": 30
+   },
+   "logistic_regression:attack_recall~target_service_other_share": {
+    "rho": -0.18603731883171484,
+    "p": 0.3249686557233049,
+    "n": 30
+   },
+   "logistic_regression:attack_recall~target_unseen_service_share": {
+    "rho": -0.25014542040306875,
+    "p": 0.1824676611686175,
+    "n": 30
+   },
+   "logistic_regression:attack_recall~attack_category_tv_distance": {
+    "rho": -0.07754885482579757,
+    "p": 0.683774055958607,
+    "n": 30
+   },
+   "logistic_regression:fpr~ks_mean": {
+    "rho": 0.23337041156840932,
+    "p": 0.2145566875586327,
+    "n": 30
+   },
+   "logistic_regression:fpr~ks_max": {
+    "rho": 0.13816887392206498,
+    "p": 0.4665347726759287,
+    "n": 30
+   },
+   "logistic_regression:fpr~psi_mean": {
+    "rho": 0.4006674082313682,
+    "p": 0.02822474251231023,
+    "n": 30
+   },
+   "logistic_regression:fpr~target_service_other_share": {
+    "rho": 0.019167481334176683,
+    "p": 0.9199214367280047,
+    "n": 30
+   },
+   "logistic_regression:fpr~target_unseen_service_share": {
+    "rho": -0.07950011122926537,
+    "p": 0.6762399001820447,
+    "n": 30
+   },
+   "logistic_regression:fpr~attack_category_tv_distance": {
+    "rho": 0.29771629323926885,
+    "p": 0.11007776548912343,
+    "n": 30
+   },
+   "xgboost:f1~target_attack_prevalence": {
+    "rho": -0.23339227271615134,
+    "p": 0.21451251901287643,
+    "n": 30
+   },
+   "logistic_regression:f1~target_attack_prevalence": {
+    "rho": 0.12289738031913285,
+    "p": 0.5176359517896774,
+    "n": 30
+   }
+  }
+ },
+ "common7": {
+  "datasets": [
+   "cic-ids2017",
+   "cse-cic-ids2018",
+   "unsw-nb15",
+   "uwf_zeekdata"
+  ],
+  "attack_category_mix_test": {
+   "cic-ids2017": {
+    "DoS": 0.4530929175371428,
+    "Probe/Reconnaissance": 0.28500210707528983,
+    "DDoS": 0.22958154381371662,
+    "Brute Force": 0.027517506657461287,
+    "Botnet": 0.003523747186830331,
+    "Web Attack": 0.001201481229097365,
+    "Infiltration": 6.276394480359369e-05,
+    "Exploitation": 1.7932555658169623e-05
+   },
+   "cse-cic-ids2018": {
+    "DDoS": 0.583194603633904,
+    "DoS": 0.14773867458334117,
+    "Botnet": 0.10863005204712425,
+    "Infiltration": 0.08905131433080926,
+    "Brute Force": 0.07072396234569062,
+    "Web Attack": 0.0006613930591307943
+   },
+   "unsw-nb15": {
+    "Other": 0.550008823788935,
+    "Exploitation": 0.25390452660372365,
+    "Probe/Reconnaissance": 0.0920541780640607,
+    "DoS": 0.09020118238771728,
+    "Infiltration": 0.012860672372716845,
+    "Botnet": 0.0009706167828465543
+   },
+   "uwf_zeekdata": {
+    "Credential/Access Attack": 0.9262949160291546,
+    "Probe/Reconnaissance": 0.06156798741101855,
+    "Other": 0.007070669480757678,
+    "Infiltration": 0.0050664270790692235
+   }
+  },
+  "pairs": [
+   {
+    "source": "cic-ids2017",
+    "target": "cic-ids2017",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "xgboost": {
+     "f1": 0.9822293447293448,
+     "attack_recall": 0.9891956352159528,
+     "fpr": 0.006130354161580034,
+     "predicted_attack_rate": 0.19978910257316057,
+     "recall_by_class": {
+      "Botnet": 0.6208651399491094,
+      "Brute Force": 0.9071358748778103,
+      "DDoS": 0.9984378051161883,
+      "DoS": 0.9887796093641779,
+      "Exploitation": 1.0,
+      "Infiltration": 0.5714285714285714,
+      "Probe/Reconnaissance": 0.9990561882589819,
+      "Web Attack": 0.022388059701492536
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.8115418100410431,
+     "attack_recall": 0.877583408799505,
+     "fpr": 0.06995906498351381,
+     "predicted_attack_rate": 0.22905686105498171,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "Brute Force": 0.7539915281850765,
+      "DDoS": 0.7017379418082406,
+      "DoS": 0.9086933291116696,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.9939910652488517,
+      "Web Attack": 0.5970149253731343
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "cic-ids2017",
+    "target": "cse-cic-ids2018",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "ks": {
+     "duration": 0.3190550208091736,
+     "src_bytes": 0.2149749994277954,
+     "dst_bytes": 0.1898450255393982,
+     "src_packets": 0.25835999846458435,
+     "dst_packets": 0.20765995979309082
+    },
+    "psi": {
+     "duration": 0.9286154605653739,
+     "src_bytes": 0.6068042672700702,
+     "dst_bytes": 0.8697415028307476,
+     "src_packets": 0.11342033708684844,
+     "dst_packets": 0.040504755713622984
+    },
+    "ks_mean": 0.23797900080680848,
+    "ks_max": 0.3190550208091736,
+    "psi_mean": 0.5118172646933326,
+    "target_protocol_other_share": 0.014992743509138373,
+    "target_service_other_share": 1.0,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.24161007440195603,
+    "target_unseen_protocol_share": 0.014992743509138373,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.5909143707547162,
+    "xgboost": {
+     "f1": 0.14924949800005802,
+     "attack_recall": 0.08700700851167772,
+     "fpr": 0.01970433643646217,
+     "predicted_attack_rate": 0.03315086368383473,
+     "recall_by_class": {
+      "Botnet": 0.7265714186875152,
+      "Brute Force": 0.0,
+      "DDoS": 0.0,
+      "DoS": 0.04128300351019993,
+      "Infiltration": 0.021310714436426553,
+      "Web Attack": 0.125
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.5642804226758907,
+     "attack_recall": 0.5753368031416171,
+     "fpr": 0.1158118832132677,
+     "predicted_attack_rate": 0.20762122994704602,
+     "recall_by_class": {
+      "Botnet": 0.007576019649219912,
+      "Brute Force": 0.00010626992561105207,
+      "DDoS": 0.7853483771610467,
+      "DoS": 0.72549219107697,
+      "Infiltration": 0.10178503608051652,
+      "Web Attack": 0.375
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "cic-ids2017",
+    "target": "unsw-nb15",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "ks": {
+     "duration": 0.3371860384941101,
+     "src_bytes": 0.6607650518417358,
+     "dst_bytes": 0.1869119107723236,
+     "src_packets": 0.35096508264541626,
+     "dst_packets": 0.2775511145591736
+    },
+    "psi": {
+     "duration": 2.850541763370326,
+     "src_bytes": 4.384664358347534,
+     "dst_bytes": 1.4524088026798607,
+     "src_packets": 0.999168860644502,
+     "dst_packets": 2.9787775216621117
+    },
+    "ks_mean": 0.3626758396625519,
+    "ks_max": 0.6607650518417358,
+    "psi_mean": 2.533112261340867,
+    "target_protocol_other_share": 0.11887237040275955,
+    "target_service_other_share": 0.5953456736141476,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.24161007440195603,
+    "target_unseen_protocol_share": 0.11887237040275955,
+    "target_unseen_service_share": 0.023150172472428704,
+    "attack_category_tv_distance": 0.8166933262649138,
+    "xgboost": {
+     "f1": 0.0029743679468113024,
+     "attack_recall": 0.001500044118944675,
+     "fpr": 0.008756756756756757,
+     "predicted_attack_rate": 0.004761210707865714,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.008314991440449988,
+      "Exploitation": 0.002780191138140747,
+      "Infiltration": 0.0,
+      "Other": 8.02149761360446e-05,
+      "Probe/Reconnaissance": 0.0
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.001013573065397497,
+     "attack_recall": 0.0005073678637606988,
+     "fpr": 0.0007837837837837838,
+     "predicted_attack_rate": 0.000631589175533207,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.0007336757153338225,
+      "Exploitation": 0.0008688097306689834,
+      "Infiltration": 0.0,
+      "Other": 0.000401074880680223,
+      "Probe/Reconnaissance": 0.0
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "cic-ids2017",
+    "target": "uwf_zeekdata",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19699672037908833,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "ks": {
+     "duration": 0.35346999764442444,
+     "src_bytes": 0.32748496532440186,
+     "dst_bytes": 0.3368249535560608,
+     "src_packets": 0.43959498405456543,
+     "dst_packets": 0.4408249855041504
+    },
+    "psi": {
+     "duration": 2.9443121925481934,
+     "src_bytes": 1.047482327711211,
+     "dst_bytes": 1.2505148971960791,
+     "src_packets": 1.3201950489616625,
+     "dst_packets": 1.3935380212899071
+    },
+    "ks_mean": 0.3796399772167206,
+    "ks_max": 0.4408249855041504,
+    "psi_mean": 1.5912084975414107,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5273185980306697,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.24161007440195603,
+    "target_unseen_protocol_share": 0.0008032170819255089,
+    "target_unseen_service_share": 0.000434527273828554,
+    "attack_category_tv_distance": 0.9383692486441779,
+    "xgboost": {
+     "f1": 1.062439573749243e-05,
+     "attack_recall": 5.316292842674946e-06,
+     "fpr": 0.0007514794752168331,
+     "predicted_attack_rate": 0.0003818573012432747,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.0,
+      "Infiltration": 0.0,
+      "Other": 0.0007518796992481203,
+      "Probe/Reconnaissance": 0.0
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.06206153224331893,
+     "attack_recall": 0.034284772542410726,
+     "fpr": 0.0692822327290186,
+     "predicted_attack_rate": 0.05194576046223168,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.0,
+      "Infiltration": 0.0,
+      "Other": 0.0,
+      "Probe/Reconnaissance": 0.5568603747517485
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "cic-ids2017",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "ks": {
+     "duration": 0.3167800009250641,
+     "src_bytes": 0.21584999561309814,
+     "dst_bytes": 0.18755000829696655,
+     "src_packets": 0.25992998480796814,
+     "dst_packets": 0.20850002765655518
+    },
+    "psi": {
+     "duration": 1.0256544158321739,
+     "src_bytes": 0.6072411838344436,
+     "dst_bytes": 0.5658005697875869,
+     "src_packets": 0.29942523077797817,
+     "dst_packets": 0.21006683517139715
+    },
+    "ks_mean": 0.23772200345993041,
+    "ks_max": 0.3167800009250641,
+    "psi_mean": 0.541637647080716,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.24161532591954105,
+    "source_protocol_other_share": 0.015081215424295384,
+    "source_service_other_share": 1.0,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.758384674080459,
+    "attack_category_tv_distance": 0.5909143707547162,
+    "xgboost": {
+     "f1": 0.03700518993950189,
+     "attack_recall": 0.021608729568094398,
+     "fpr": 0.03588247844917657,
+     "predicted_attack_rate": 0.0330706241433396,
+     "recall_by_class": {
+      "Botnet": 0.1984732824427481,
+      "Brute Force": 0.010426849136526556,
+      "DDoS": 0.0006639328256199961,
+      "DoS": 0.043001602912947974,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.003366261876297741,
+      "Web Attack": 0.022388059701492536
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.48139228229242725,
+     "attack_recall": 0.5941145352329887,
+     "fpr": 0.21446121291707634,
+     "predicted_attack_rate": 0.28925094320959743,
+     "recall_by_class": {
+      "Botnet": 0.6310432569974554,
+      "Brute Force": 0.26881720430107525,
+      "DDoS": 0.6353837141183363,
+      "DoS": 0.33938218589832386,
+      "Exploitation": 0.0,
+      "Infiltration": 0.0,
+      "Probe/Reconnaissance": 0.9954697036431133,
+      "Web Attack": 0.9477611940298507
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "cse-cic-ids2018",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "xgboost": {
+     "f1": 0.9338692734961568,
+     "attack_recall": 0.9053869713083181,
+     "fpr": 0.008392709367370797,
+     "predicted_attack_rate": 0.18760487750307642,
+     "recall_by_class": {
+      "Botnet": 0.9919396685923825,
+      "Brute Force": 0.9973432518597237,
+      "DDoS": 0.9897738915272148,
+      "DoS": 0.9862898712926693,
+      "Infiltration": 0.043887411908680424,
+      "Web Attack": 0.3693181818181818
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.5436671957471321,
+     "attack_recall": 0.5657127825482422,
+     "fpr": 0.128679140481476,
+     "predicted_attack_rate": 0.21599491257298722,
+     "recall_by_class": {
+      "Botnet": 0.04102812467568409,
+      "Brute Force": 0.0028161530286928797,
+      "DDoS": 0.7567449143313723,
+      "DoS": 0.7010734089637279,
+      "Infiltration": 0.17879900409334515,
+      "Web Attack": 0.3465909090909091
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "unsw-nb15",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "ks": {
+     "duration": 0.40899592638015747,
+     "src_bytes": 0.47479504346847534,
+     "dst_bytes": 0.18010690808296204,
+     "src_packets": 0.32079505920410156,
+     "dst_packets": 0.24565190076828003
+    },
+    "psi": {
+     "duration": 1.8110890703756415,
+     "src_bytes": 3.1322654417432316,
+     "dst_bytes": 0.286085953374135,
+     "src_packets": 1.484070856076569,
+     "dst_packets": 1.936096241547998
+    },
+    "ks_mean": 0.3260689675807953,
+    "ks_max": 0.47479504346847534,
+    "psi_mean": 1.729921512623515,
+    "target_protocol_other_share": 0.11887237040275955,
+    "target_service_other_share": 0.5953456736141476,
+    "source_protocol_other_share": 0.015081215424295384,
+    "source_service_other_share": 1.0,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.4046543263858524,
+    "attack_category_tv_distance": 0.8959675284567193,
+    "xgboost": {
+     "f1": 0.025628991776684963,
+     "attack_recall": 0.013853348627900821,
+     "fpr": 0.08235135135135135,
+     "predicted_attack_rate": 0.04463635038624107,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.05037906578625581,
+      "Exploitation": 0.022154648132059078,
+      "Infiltration": 0.036020583190394515,
+      "Other": 0.003850318854530141,
+      "Probe/Reconnaissance": 0.011981787682722261
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.03965076660988075,
+     "attack_recall": 0.02053736874613959,
+     "fpr": 0.018837837837837837,
+     "predicted_attack_rate": 0.019773599572462712,
+     "recall_by_class": {
+      "Botnet": 0.0,
+      "DoS": 0.013206162876008804,
+      "Exploitation": 0.07080799304952215,
+      "Infiltration": 0.0,
+      "Other": 0.0024465567721493604,
+      "Probe/Reconnaissance": 0.00023963575365444525
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "cse-cic-ids2018",
+    "target": "uwf_zeekdata",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.19979255281109523,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "ks": {
+     "duration": 0.34995999932289124,
+     "src_bytes": 0.25927498936653137,
+     "dst_bytes": 0.43571996688842773,
+     "src_packets": 0.44628000259399414,
+     "dst_packets": 0.4417450428009033
+    },
+    "psi": {
+     "duration": 1.1733875382456538,
+     "src_bytes": 0.8952910967457101,
+     "dst_bytes": 3.025721499811269,
+     "src_packets": 1.501786378771481,
+     "dst_packets": 1.9997404256016593
+    },
+    "ks_mean": 0.38659600019454954,
+    "ks_max": 0.44628000259399414,
+    "psi_mean": 1.7191853878351548,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5273185980306697,
+    "source_protocol_other_share": 0.015081215424295384,
+    "source_service_other_share": 1.0,
+    "target_unseen_protocol_share": 0.0008032170819255089,
+    "target_unseen_service_share": 0.4726814019693303,
+    "attack_category_tv_distance": 0.9949335729209309,
+    "xgboost": {
+     "f1": 0.009826778738981941,
+     "attack_recall": 0.005108957421810623,
+     "fpr": 0.03405663232822954,
+     "predicted_attack_rate": 0.019717004237299295,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.005435125719565879,
+      "Infiltration": 0.002098635886673662,
+      "Other": 0.007518796992481203,
+      "Probe/Reconnaissance": 0.00017269665831966152
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.12783142944779574,
+     "attack_recall": 0.07311497546530853,
+     "fpr": 0.06951185145755706,
+     "predicted_attack_rate": 0.07129670839006329,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.006628902012775702,
+      "Infiltration": 0.002098635886673662,
+      "Other": 0.7721804511278195,
+      "Probe/Reconnaissance": 0.998963820050082
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "cic-ids2017",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "ks": {
+     "duration": 0.37530726194381714,
+     "src_bytes": 0.6696666479110718,
+     "dst_bytes": 0.2307697981595993,
+     "src_packets": 0.32317161560058594,
+     "dst_packets": 0.3202648162841797
+    },
+    "psi": {
+     "duration": 1.1280428178963189,
+     "src_bytes": 2.8517236617044914,
+     "dst_bytes": 0.15126068754414093,
+     "src_packets": 1.1460752350029975,
+     "dst_packets": 0.7758624793150266
+    },
+    "ks_mean": 0.3838360279798508,
+    "ks_max": 0.6696666479110718,
+    "psi_mean": 1.210592976292595,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.24161532591954105,
+    "source_protocol_other_share": 0.18248441608066568,
+    "source_service_other_share": 0.5666729401566091,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.011534005002190225,
+    "attack_category_tv_distance": 0.8166933262649138,
+    "xgboost": {
+     "f1": 0.13942946575339196,
+     "attack_recall": 0.2620036044436873,
+     "fpr": 0.6123777283595419,
+     "predicted_attack_rate": 0.543355847899504,
+     "recall_by_class": {
+      "Botnet": 0.32061068702290074,
+      "Brute Force": 0.2997719126751385,
+      "DDoS": 0.49623120484280414,
+      "DoS": 0.3033265390932658,
+      "Exploitation": 1.0,
+      "Infiltration": 0.8571428571428571,
+      "Probe/Reconnaissance": 0.003964009312275845,
+      "Web Attack": 0.05223880597014925
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.42055303615396294,
+     "attack_recall": 0.85686234073649,
+     "fpr": 0.5441409695505947,
+     "predicted_attack_rate": 0.6057454535177832,
+     "recall_by_class": {
+      "Botnet": 0.6564885496183206,
+      "Brute Force": 0.6158357771260997,
+      "DDoS": 0.5449326303456357,
+      "DoS": 0.9419785090930679,
+      "Exploitation": 1.0,
+      "Infiltration": 1.0,
+      "Probe/Reconnaissance": 0.9979236141697603,
+      "Web Attack": 1.0
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "cse-cic-ids2018",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "ks": {
+     "duration": 0.4464474320411682,
+     "src_bytes": 0.4828566908836365,
+     "dst_bytes": 0.22258979082107544,
+     "src_packets": 0.2912966012954712,
+     "dst_packets": 0.28874480724334717
+    },
+    "psi": {
+     "duration": 2.2441238392468574,
+     "src_bytes": 2.5888384348949347,
+     "dst_bytes": 0.25829655097937837,
+     "src_packets": 0.8100086908550397,
+     "dst_packets": 0.7600535098129987
+    },
+    "ks_mean": 0.3463870644569397,
+    "ks_max": 0.4828566908836365,
+    "psi_mean": 1.3322642051578417,
+    "target_protocol_other_share": 0.014992743509138373,
+    "target_service_other_share": 1.0,
+    "source_protocol_other_share": 0.18248441608066568,
+    "source_service_other_share": 0.5666729401566091,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.8959675284567193,
+    "xgboost": {
+     "f1": 0.24049093284216044,
+     "attack_recall": 0.4016046297514139,
+     "fpr": 0.4839370391985033,
+     "predicted_attack_rate": 0.46748769249597005,
+     "recall_by_class": {
+      "Botnet": 0.9885494862835992,
+      "Brute Force": 0.00010626992561105207,
+      "DDoS": 0.37630403824964076,
+      "DoS": 0.20674568855878314,
+      "Infiltration": 0.4917922099843862,
+      "Web Attack": 0.625
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.24300623549724518,
+     "attack_recall": 0.4151894928693561,
+     "fpr": 0.4998292372157785,
+     "predicted_attack_rate": 0.48291890374056523,
+     "recall_by_class": {
+      "Botnet": 0.014667727540042204,
+      "Brute Force": 0.0028161530286928797,
+      "DDoS": 0.41598417434000684,
+      "DoS": 0.8697156229333062,
+      "Infiltration": 0.4680339283453602,
+      "Web Attack": 0.9488636363636364
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "unsw-nb15",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "xgboost": {
+     "f1": 0.9080046039552161,
+     "attack_recall": 0.9571384452483896,
+     "fpr": 0.1851081081081081,
+     "predicted_attack_rate": 0.610188019239178,
+     "recall_by_class": {
+      "Botnet": 1.0,
+      "DoS": 0.9819026656884324,
+      "Exploitation": 0.9718505647263249,
+      "Infiltration": 0.9965694682675815,
+      "Other": 0.9396783379456944,
+      "Probe/Reconnaissance": 0.9906542056074766
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.7536747806867414,
+     "attack_recall": 0.8499955881055326,
+     "fpr": 0.49694594594594593,
+     "predicted_attack_rate": 0.6913350823495117,
+     "recall_by_class": {
+      "Botnet": 0.8181818181818182,
+      "DoS": 0.8870139398385913,
+      "Exploitation": 0.6467419635099914,
+      "Infiltration": 0.9365351629502573,
+      "Other": 0.9228733004451931,
+      "Probe/Reconnaissance": 0.9271507308890486
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "unsw-nb15",
+    "target": "uwf_zeekdata",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.6806223302022916,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "ks": {
+     "duration": 0.4554949104785919,
+     "src_bytes": 0.3632257878780365,
+     "dst_bytes": 0.36157047748565674,
+     "src_packets": 0.3416064977645874,
+     "dst_packets": 0.37497109174728394
+    },
+    "psi": {
+     "duration": 2.8107027453930353,
+     "src_bytes": 3.09169853056866,
+     "dst_bytes": 2.5789921495573336,
+     "src_packets": 2.22244035638391,
+     "dst_packets": 1.885060382745317
+    },
+    "ks_mean": 0.3793737530708313,
+    "ks_max": 0.4554949104785919,
+    "psi_mean": 2.5177788329296513,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.5273185980306697,
+    "source_protocol_other_share": 0.18248441608066568,
+    "source_service_other_share": 0.5666729401566091,
+    "target_unseen_protocol_share": 0.0008032170819255089,
+    "target_unseen_service_share": 0.0035104536728088635,
+    "attack_category_tv_distance": 0.9262949160291546,
+    "xgboost": {
+     "f1": 0.5053722489584416,
+     "attack_recall": 0.4656009271614718,
+     "fpr": 0.3700775485069564,
+     "predicted_attack_rate": 0.4173963652451919,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.5014778720937574,
+      "Infiltration": 0.03147953830010493,
+      "Other": 0.12330827067669173,
+      "Probe/Reconnaissance": 0.0008634832915983075
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.1634358112894412,
+     "attack_recall": 0.10732531990792181,
+     "fpr": 0.20225235098266378,
+     "predicted_attack_rate": 0.15522894320333505,
+     "recall_by_class": {
+      "Credential/Access Attack": 0.05194648668193323,
+      "Infiltration": 1.0,
+      "Other": 0.9097744360902256,
+      "Probe/Reconnaissance": 0.7748899058803213
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "cic-ids2017",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.19699479998304342,
+    "ks": {
+     "duration": 0.3538450002670288,
+     "src_bytes": 0.327394962310791,
+     "dst_bytes": 0.3353099822998047,
+     "src_packets": 0.438414990901947,
+     "dst_packets": 0.4395449757575989
+    },
+    "psi": {
+     "duration": 1.7240963343911717,
+     "src_bytes": 1.3497288271529735,
+     "dst_bytes": 1.528244234247604,
+     "src_packets": 2.1474360079164874,
+     "dst_packets": 1.92647472018102
+    },
+    "ks_mean": 0.3789019823074341,
+    "ks_max": 0.4395449757575989,
+    "psi_mean": 1.7351960247778515,
+    "target_protocol_other_share": 0.0,
+    "target_service_other_share": 0.24161532591954105,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5278005648861998,
+    "target_unseen_protocol_share": 0.0,
+    "target_unseen_service_share": 0.014188769093812262,
+    "attack_category_tv_distance": 0.9383692486441779,
+    "xgboost": {
+     "f1": 0.36538902774421117,
+     "attack_recall": 0.5354571456751159,
+     "fpr": 0.3423297985363697,
+     "predicted_attack_rate": 0.3803748816572228,
+     "recall_by_class": {
+      "Botnet": 0.4198473282442748,
+      "Brute Force": 0.8299120234604106,
+      "DDoS": 0.4868580355399336,
+      "DoS": 0.2543684325094493,
+      "Exploitation": 1.0,
+      "Infiltration": 0.8571428571428571,
+      "Probe/Reconnaissance": 0.9963820549927641,
+      "Web Attack": 0.05970149253731343
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.2418777755802873,
+     "attack_recall": 0.3618700069040339,
+     "fpr": 0.39994896870593877,
+     "predicted_attack_rate": 0.39244761124221056,
+     "recall_by_class": {
+      "Botnet": 0.6234096692111959,
+      "Brute Force": 0.2476376669925057,
+      "DDoS": 0.6612770943175161,
+      "DoS": 0.44008865493835714,
+      "Exploitation": 1.0,
+      "Infiltration": 0.7142857142857143,
+      "Probe/Reconnaissance": 0.005096583401497515,
+      "Web Attack": 0.1044776119402985
+     },
+     "support_by_class": {
+      "Botnet": 393,
+      "Brute Force": 3069,
+      "DDoS": 25605,
+      "DoS": 50533,
+      "Exploitation": 2,
+      "Infiltration": 7,
+      "Probe/Reconnaissance": 31786,
+      "Web Attack": 134
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "cse-cic-ids2018",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.1997918779858414,
+    "ks": {
+     "duration": 0.3498850166797638,
+     "src_bytes": 0.25519999861717224,
+     "dst_bytes": 0.43540000915527344,
+     "src_packets": 0.4463199973106384,
+     "dst_packets": 0.4420899748802185
+    },
+    "psi": {
+     "duration": 0.9418786368578926,
+     "src_bytes": 0.8744872094154394,
+     "dst_bytes": 2.996692099338734,
+     "src_packets": 2.7727381742988735,
+     "dst_packets": 2.287503293989758
+    },
+    "ks_mean": 0.38577899932861326,
+    "ks_max": 0.4463199973106384,
+    "psi_mean": 1.9746598827801392,
+    "target_protocol_other_share": 0.014992743509138373,
+    "target_service_other_share": 1.0,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5278005648861998,
+    "target_unseen_protocol_share": 0.014992743509138373,
+    "target_unseen_service_share": 0.0,
+    "attack_category_tv_distance": 0.9949335729209309,
+    "xgboost": {
+     "f1": 0.33260294880860647,
+     "attack_recall": 0.591247815711843,
+     "fpr": 0.4903687913184951,
+     "predicted_attack_rate": 0.5105236010514216,
+     "recall_by_class": {
+      "Botnet": 0.988445705192514,
+      "Brute Force": 0.999893730074389,
+      "DDoS": 0.5859231527601472,
+      "DoS": 0.22979091417815536,
+      "Infiltration": 0.41777440182301556,
+      "Web Attack": 0.44886363636363635
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.33153994258392055,
+     "attack_recall": 0.6325397869262134,
+     "fpr": 0.5450973254044357,
+     "predicted_attack_rate": 0.5625676190075763,
+     "recall_by_class": {
+      "Botnet": 0.9904521396201612,
+      "Brute Force": 0.9971838469713071,
+      "DDoS": 0.5873020987041774,
+      "DoS": 0.5353563616014652,
+      "Infiltration": 0.36456091488374054,
+      "Web Attack": 0.5340909090909091
+     },
+     "support_by_class": {
+      "Botnet": 28907,
+      "Brute Force": 18820,
+      "DDoS": 155191,
+      "DoS": 39314,
+      "Infiltration": 23697,
+      "Web Attack": 176
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "unsw-nb15",
+    "same_dataset": false,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.5506000097167566,
+    "ks": {
+     "duration": 0.4178643226623535,
+     "src_bytes": 0.35404646396636963,
+     "dst_bytes": 0.36894911527633667,
+     "src_packets": 0.3586199879646301,
+     "dst_packets": 0.38922154903411865
+    },
+    "psi": {
+     "duration": 2.0986053274286807,
+     "src_bytes": 1.629382392154435,
+     "dst_bytes": 2.97773296208503,
+     "src_packets": 2.0853754552881596,
+     "dst_packets": 1.8322161051678725
+    },
+    "ks_mean": 0.37774028778076174,
+    "ks_max": 0.4178643226623535,
+    "psi_mean": 2.1246624484248358,
+    "target_protocol_other_share": 0.11887237040275955,
+    "target_service_other_share": 0.5953456736141476,
+    "source_protocol_other_share": 0.0,
+    "source_service_other_share": 0.5278005648861998,
+    "target_unseen_protocol_share": 0.11887237040275955,
+    "target_unseen_service_share": 0.04416265850459117,
+    "attack_category_tv_distance": 0.9262949160291546,
+    "xgboost": {
+     "f1": 0.3581720872787155,
+     "attack_recall": 0.3358554663372452,
+     "fpr": 0.661027027027027,
+     "predicted_attack_rate": 0.4819875625516203,
+     "recall_by_class": {
+      "Botnet": 0.8636363636363636,
+      "DoS": 0.2577647346539496,
+      "Exploitation": 0.6895742832319722,
+      "Infiltration": 0.08747855917667238,
+      "Other": 0.16949424457546225,
+      "Probe/Reconnaissance": 0.4598610112628804
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.3554340087468499,
+     "attack_recall": 0.34690726197829347,
+     "fpr": 0.7413783783783784,
+     "predicted_attack_rate": 0.5241825778555118,
+     "recall_by_class": {
+      "Botnet": 0.8636363636363636,
+      "DoS": 0.2990951332844216,
+      "Exploitation": 0.7078192875760209,
+      "Infiltration": 0.11492281303602059,
+      "Other": 0.17218144627601972,
+      "Probe/Reconnaissance": 0.4692068056554038
+     },
+     "support_by_class": {
+      "Botnet": 44,
+      "DoS": 4089,
+      "Exploitation": 11510,
+      "Infiltration": 583,
+      "Other": 24933,
+      "Probe/Reconnaissance": 4173
+     }
+    }
+   },
+   {
+    "source": "uwf_zeekdata",
+    "target": "uwf_zeekdata",
+    "same_dataset": true,
+    "attack_prevalence_source_train": 0.4953637195583617,
+    "attack_prevalence_target_test": 0.49536372566318077,
+    "xgboost": {
+     "f1": 0.9987495719075798,
+     "attack_recall": 0.9999946837071573,
+     "fpr": 0.0024527455093882747,
+     "predicted_attack_rate": 0.49659883652030556,
+     "recall_by_class": {
+      "Credential/Access Attack": 1.0,
+      "Infiltration": 1.0,
+      "Other": 0.9992481203007518,
+      "Probe/Reconnaissance": 1.0
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    },
+    "logistic_regression": {
+     "f1": 0.9987389391690804,
+     "attack_recall": 0.9999734185357866,
+     "fpr": 0.0024527455093882747,
+     "predicted_attack_rate": 0.49658830252578856,
+     "recall_by_class": {
+      "Credential/Access Attack": 1.0,
+      "Infiltration": 1.0,
+      "Other": 1.0,
+      "Probe/Reconnaissance": 0.9995682583542008
+     },
+     "support_by_class": {
+      "Credential/Access Attack": 174237,
+      "Infiltration": 953,
+      "Other": 1330,
+      "Probe/Reconnaissance": 11581
+     }
+    }
+   }
+  ],
+  "correlations": {
+   "xgboost:f1~ks_mean": {
+    "rho": 0.02097902097902098,
+    "p": 0.9484022252365222,
+    "n": 12
+   },
+   "xgboost:f1~ks_max": {
+    "rho": -0.15384615384615385,
+    "p": 0.6330906812462617,
+    "n": 12
+   },
+   "xgboost:f1~psi_mean": {
+    "rho": 0.2517482517482518,
+    "p": 0.4299187850328841,
+    "n": 12
+   },
+   "xgboost:f1~target_service_other_share": {
+    "rho": 0.06477502756312958,
+    "p": 0.8414811337938278,
+    "n": 12
+   },
+   "xgboost:f1~target_unseen_service_share": {
+    "rho": -0.3028244105377194,
+    "p": 0.33868990778028957,
+    "n": 12
+   },
+   "xgboost:f1~attack_category_tv_distance": {
+    "rho": 0.1554857684028483,
+    "p": 0.6294281537794734,
+    "n": 12
+   },
+   "xgboost:attack_recall~ks_mean": {
+    "rho": 0.1398601398601399,
+    "p": 0.6646331617926677,
+    "n": 12
+   },
+   "xgboost:attack_recall~ks_max": {
+    "rho": -0.02097902097902098,
+    "p": 0.9484022252365222,
+    "n": 12
+   },
+   "xgboost:attack_recall~psi_mean": {
+    "rho": 0.18881118881118883,
+    "p": 0.5567370561768314,
+    "n": 12
+   },
+   "xgboost:attack_recall~target_service_other_share": {
+    "rho": 0.12955005512625917,
+    "p": 0.6882128190799854,
+    "n": 12
+   },
+   "xgboost:attack_recall~target_unseen_service_share": {
+    "rho": -0.41550326097035933,
+    "p": 0.17918196554757052,
+    "n": 12
+   },
+   "xgboost:attack_recall~attack_category_tv_distance": {
+    "rho": 0.24029618753167464,
+    "p": 0.45187256460572595,
+    "n": 12
+   },
+   "xgboost:fpr~ks_mean": {
+    "rho": 0.20979020979020982,
+    "p": 0.512840943181826,
+    "n": 12
+   },
+   "xgboost:fpr~ks_max": {
+    "rho": 0.2027972027972028,
+    "p": 0.5273023541661079,
+    "n": 12
+   },
+   "xgboost:fpr~psi_mean": {
+    "rho": 0.16783216783216784,
+    "p": 0.6020994277865379,
+    "n": 12
+   },
+   "xgboost:fpr~target_service_other_share": {
+    "rho": 0.043183351708753044,
+    "p": 0.8939922611240125,
+    "n": 12
+   },
+   "xgboost:fpr~target_unseen_service_share": {
+    "rho": -0.1126788504326398,
+    "p": 0.7273453279440117,
+    "n": 12
+   },
+   "xgboost:fpr~attack_category_tv_distance": {
+    "rho": 0.1413506985480439,
+    "p": 0.6612465802144195,
+    "n": 12
+   },
+   "logistic_regression:f1~ks_mean": {
+    "rho": -0.2377622377622378,
+    "p": 0.45680085263992326,
+    "n": 12
+   },
+   "logistic_regression:f1~ks_max": {
+    "rho": -0.4685314685314686,
+    "p": 0.12445479118883407,
+    "n": 12
+   },
+   "logistic_regression:f1~psi_mean": {
+    "rho": -0.5944055944055945,
+    "p": 0.04152149441031857,
+    "n": 12
+   },
+   "logistic_regression:f1~target_service_other_share": {
+    "rho": 0.0,
+    "p": 1.0,
+    "n": 12
+   },
+   "logistic_regression:f1~target_unseen_service_share": {
+    "rho": -0.20423041640915962,
+    "p": 0.5243243274359985,
+    "n": 12
+   },
+   "logistic_regression:f1~attack_category_tv_distance": {
+    "rho": -0.3957819559345229,
+    "p": 0.20282693748881753,
+    "n": 12
+   },
+   "logistic_regression:attack_recall~ks_mean": {
+    "rho": 0.034965034965034975,
+    "p": 0.9140933424107599,
+    "n": 12
+   },
+   "logistic_regression:attack_recall~ks_max": {
+    "rho": -0.16783216783216784,
+    "p": 0.6020994277865379,
+    "n": 12
+   },
+   "logistic_regression:attack_recall~psi_mean": {
+    "rho": -0.5244755244755246,
+    "p": 0.08001937592027474,
+    "n": 12
+   },
+   "logistic_regression:attack_recall~target_service_other_share": {
+    "rho": -0.06477502756312958,
+    "p": 0.8414811337938278,
+    "n": 12
+   },
+   "logistic_regression:attack_recall~target_unseen_service_share": {
+    "rho": -0.33099412314587934,
+    "p": 0.29329806302833333,
+    "n": 12
+   },
+   "logistic_regression:attack_recall~attack_category_tv_distance": {
+    "rho": -0.19789097796726146,
+    "p": 0.5375513413439648,
+    "n": 12
+   },
+   "logistic_regression:fpr~ks_mean": {
+    "rho": 0.2027972027972028,
+    "p": 0.5273023541661079,
+    "n": 12
+   },
+   "logistic_regression:fpr~ks_max": {
+    "rho": -0.1328671328671329,
+    "p": 0.6805975082860817,
+    "n": 12
+   },
+   "logistic_regression:fpr~psi_mean": {
+    "rho": -0.055944055944055944,
+    "p": 0.8628980736949713,
+    "n": 12
+   },
+   "logistic_regression:fpr~target_service_other_share": {
+    "rho": 0.021591675854376522,
+    "p": 0.9468972505712082,
+    "n": 12
+   },
+   "logistic_regression:fpr~target_unseen_service_share": {
+    "rho": -0.24648498532139956,
+    "p": 0.43994311321635404,
+    "n": 12
+   },
+   "logistic_regression:fpr~attack_category_tv_distance": {
+    "rho": 0.1554857684028483,
+    "p": 0.6294281537794734,
+    "n": 12
+   },
+   "xgboost:f1~target_attack_prevalence": {
+    "rho": -0.2806917861068948,
+    "p": 0.3768448236890313,
+    "n": 12
+   },
+   "logistic_regression:f1~target_attack_prevalence": {
+    "rho": -0.6477502756312957,
+    "p": 0.022751806072576704,
+    "n": 12
+   }
+  }
+ }
+}
