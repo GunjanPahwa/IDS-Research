@@ -76,14 +76,15 @@ def main():
          "Rule: protocol/service exact; duration (ms), bytes (and packets for Common-7) binned as floor(B*log2(1+x)); "
          "a test row is a near-duplicate if its binned vector occurs in train. exact ⊂ near16 (B=16) ⊂ near4 (B=4). "
          "Cells: all test rows → rows that are NOT duplicates under the rule.", "",
-         "| Dataset | Space | Rule | % test rows dup (benign / attack) | non-dup test rows | Stage 1 F1 | Stage 1 FPR | Cascaded Macro-F1 | Unified Macro-F1 | attack classes left |", "|---|---|---|---|---|---|---|---|---|---|"]
+         "Flag: TOO SMALL = <1000 rows or <100 benign or <100 attack rows; macro-F1 unreliable = some attack class has <30 rows.", "",
+         "| Dataset | Space | Rule | % test rows dup (benign / attack) | rows left (benign / attack) | attack recall (Stage 1) | Stage 1 F1 | Stage 1 FPR | Cascaded Macro-F1 | Unified Macro-F1 | attack classes left | Flag |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, r in out.items():
         A = r["all_rows"]
         for name in ("exact", "near16", "near4"):
             x = r[name]; n = x["non_duplicate_rows"]
             f = lambda m: f"{A[m]:.4f} → " + (f"{n[m]:.4f}" if n and n[m] is not None else "n/a")
             L.append(f"| {k.rsplit('_',1)[0]} | {k.rsplit('_',1)[1]} | {name} | {100*x['fraction_duplicate']:.1f} ({100*x['fraction_duplicate_benign']:.1f} / {100*x['fraction_duplicate_attack']:.1f}) | "
-                     f"{(n['n'] if n else 0):,} | {f('stage1_f1')} | {f('stage1_fpr')} | {f('cascaded_macro_f1')} | {f('unified_macro_f1')} | {len(x['attack_classes_left_in_non_duplicate'])} |")
+                     f"{(n['n_benign'] if n else 0):,} / {(n['n_attack'] if n else 0):,} | {f('attack_recall')} | {f('stage1_f1')} | {f('stage1_fpr')} | {f('cascaded_macro_f1')} | {f('unified_macro_f1')} | {len(x['attack_classes_left_in_non_duplicate'])} | {(n['flag'] if n else 'TOO SMALL')} |")
     (ROOT / "results" / "near_duplicate_analysis.md").write_text("\n".join(L) + "\n")
 
 

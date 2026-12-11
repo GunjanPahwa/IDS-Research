@@ -145,7 +145,7 @@
 | Defense Evasion | Other | Low | 4,821 | 1,227 |
 | Exfiltration | Other | Medium | 456 | 103 |
 | Lateral Movement | Other | Medium | 0 | 0 |
-| Persistence | Other | (not in CSV) | 4,859 | 1,189 |
+| Persistence | Other | Low | 4,859 | 1,189 |
 | Privilege Escalation | Privilege Escalation | High | 4,822 | 1,226 |
 | Discovery | Probe/Reconnaissance | High | 0 | 0 |
 | Reconnaissance | Probe/Reconnaissance | High | 46,514 | 11,581 |
