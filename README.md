@@ -134,13 +134,14 @@ Macro-F1, mean ± std over 10 repeats. **\*** = significant after Holm adjustmen
 | UWF-ZeekData24 | Common-7 | none | 0.889 ± 0.003 | 0.884 ± 0.004 | +0.005 **\*** | 0.015 |
 | UWF-ZeekData24 | Common-7 | balanced | 0.886 ± 0.002 | 0.886 ± 0.003 | +0.000 | 1 |
 
-**What survives the repeats**
+**What survives the repeats** (significance after Holm adjustment; Δ = two-stage − unified; full list in `results/scheme_comparison.md`)
 
-* **CSE-CIC-IDS2018 is the only dataset where the cascade is significantly ahead under the default weights** (Δ ≈ +0.05 on Common-5 and Common-7). The advantage also holds under `balanced` weights (+0.044 to +0.053) but **disappears with no weights**: there the unified model is nominally ahead (−0.023 on Common-5, −0.016 on Common-7) and the difference is not significant. The architecture effect therefore depends on the weighting.
-* **CIC-IDS2017**: no significant difference under `sqrt_balanced` or `none`. Under `balanced` the cascade is significantly ahead (+0.10 / +0.13), mainly because the unified model degrades (0.64 vs 0.75 with sqrt weights).
-* **KDD99**: the unified model is ahead in every scheme (Δ ≈ −0.10) but the difference is significant only under `balanced` (p = 9e-5); under `sqrt_balanced` (p = 0.42) and `none` (p = 0.23) the spread across repeats is too large to call.
-* **UWF-ZeekData24**: differences are at most 0.027 and mostly below 0.005 (none significant under the default weights). **NSL-KDD** and **UNSW-NB15**: no significant difference in any scheme.
-* Gaps seen on a single fixed split (for example KDD99 unified ahead by 0.11, CIC-IDS2017 unified ahead by 0.05) are of the same size as the repeat-to-repeat spread and are not significant. They should not be read as a ranking.
+* **Under the default `sqrt_balanced` weights the cascade is significantly ahead on one dataset only: CSE-CIC-IDS2018** (Common-5 +0.051, Common-7 +0.054). No other dataset shows a significant difference under these weights in either direction.
+* **Under `balanced` weights the cascade is significantly ahead on CIC-IDS2017 (Common-5 +0.102, Common-7 +0.131), CSE-CIC-IDS2018 (+0.053 / +0.044) and UWF-ZeekData24 Common-5 (+0.027).** On CIC-IDS2017 this comes mainly from the unified model degrading (0.640 vs 0.747 with sqrt weights on Common-5), not from the cascade improving. **KDD99 goes the other way under `balanced`: the unified model is significantly ahead (−0.103).** UWF-ZeekData24 Common-7, NSL-KDD and UNSW-NB15 (p_holm 0.085 / 0.14) are not significant.
+* **With no class weights the cascade advantage on CSE-CIC-IDS2018 and CIC-IDS2017 disappears.** The only significant differences are tiny and on UWF-ZeekData24: the cascade is ahead by +0.005 on Common-7, and the unified model is ahead by 0.001 on Common-5. On CSE-CIC-IDS2018 the unified model is nominally ahead (−0.023 on Common-5, −0.016 on Common-7) but not significantly.
+* **KDD99**: the unified model is ahead in every scheme (Δ ≈ −0.10), but the difference is significant only under `balanced` (p = 9e-5); under `sqrt_balanced` (p = 0.42) and `none` (p = 0.23) the spread across repeats is too large to call.
+* **NSL-KDD and UNSW-NB15**: no significant difference in any scheme (NSL-KDD and UNSW are bootstrap-based, so their spread reflects resampling noise only).
+* The architecture effect therefore depends on the weighting scheme and on the dataset; no architecture is consistently better. Gaps seen on a single fixed split (for example KDD99 unified ahead by 0.11 or CIC-IDS2017 unified ahead by 0.05) are of the same size as the repeat-to-repeat spread and are not significant under the default weights.
 
 ### 4.4 Weighting sensitivity (sqrt-balanced vs. none / balanced)
 
@@ -170,7 +171,7 @@ Macro-F1, mean ± std over 10 repeats. **\*** = significant after Holm adjustmen
 | UWF-ZeekData24 | Common-7 | unified | +0.012 **\*** (0.0069) | +0.010 **\*** (0.00062) |
 
 * `sqrt_balanced` is significantly better than `balanced` for the unified model on CIC-IDS2017, CSE-CIC-IDS2018 and UWF-ZeekData24, and for the cascade on CSE-CIC-IDS2018 and UWF-ZeekData24.
-* Against no weights, `sqrt_balanced` helps the UNSW-NB15 cascade (+0.06) but **hurts the CSE-CIC-IDS2018 unified model (−0.05 / −0.06)**. No single weighting is best everywhere.
+* Against no weights, `sqrt_balanced` helps the UNSW-NB15 cascade (+0.06 on Common-5 and +0.057 on Common-7) and the UWF-ZeekData24 Common-7 unified model (+0.012), but **hurts the CSE-CIC-IDS2018 unified model (−0.052 / −0.057)**. No single weighting is best everywhere.
 
 ### 4.5 Train/test overlap
 
@@ -208,7 +209,7 @@ Reference points, F1 of "predict every flow an attack" on each target:
 | Target attack rate | 0.197 | 0.200 | 0.801 | 0.569 | 0.551 | 0.495 |
 
 * **Off the diagonal, XGBoost beats the best trivial baseline (all-attack, stratified random, logistic regression) in only 4 of 30 Common-5 pairs** (KDD99 ↔ NSL-KDD, and KDD99 / NSL-KDD → CSE-CIC-IDS2018). Logistic regression has a higher F1 than XGBoost in 23 of 30 pairs (mean F1 0.361 vs 0.193) at a higher false-positive rate (median 0.214 vs 0.109). The logistic-regression baseline is fitted on the source training split only (log1p, standardization and class weights from source rows); see `results/lr_baseline_verification.json`.
-* In 17 of 30 pairs XGBoost's attack recall on the new dataset is below 0.1 with a low false-positive rate: the models mostly predict "benign" on unseen datasets. Per-class recall and distribution-shift measures (KS, PSI, unseen categories, label mix) are in `results/cross_dataset_diagnosis.md`.
+* In 17 of 30 pairs XGBoost's attack recall on the new dataset is below 0.1. In all 17 it flags at most 15% of target flows as attacks (target attack rates are 0.2–0.8), i.e. it mostly predicts "benign". Its false-positive rate in those pairs is not uniformly low: median 0.08, below 0.05 in 7 pairs and above 0.2 in 4. Per-class recall and distribution-shift measures (KS, PSI, unseen categories, label mix) are in `results/cross_dataset_diagnosis.md`.
 * **Measured, correlational only**: across the 30 pairs XGBoost F1 correlates negatively with mean PSI (Spearman ρ = −0.45, p = 0.012) and attack recall with the share of unseen service categories (ρ = −0.37, p = 0.044); mean KS and the label-mix distance do not correlate significantly. **Likely but untested**: threshold-based tree splits on absolute duration and byte values do not transfer when those ranges shift between datasets. No intervention experiment was run, so no cause is established.
 
 ### 4.7 Exploratory: TabNet and autoencoder (UNSW-NB15 native, single run each)
@@ -252,7 +253,7 @@ On validation the best split of the false-positive budget gave the autoencoder n
 ### 4.8 Further analyses
 
 * **Feature ablation** (Common-5, drop one feature group at a time, single fixed split; `results/feature_ablation.md`): on CSE-CIC-IDS2018 dropping `duration` lowers Stage 1 F1 from 0.910 to 0.740 (FPR 0.019 to 0.144); on KDD99 dropping `duration` or `dst_bytes` reverses the cascade/unified order. Changes below about 0.02 Macro-F1 are within repeat-to-repeat spread. UWF-ZeekData24 is unaffected by dropping `src_bytes`, `dst_bytes` or `service`; the reason has not been investigated.
-* **Common-5 vs Common-7 per class** (10 repeats; `results/c5_vs_c7_per_class.md`): adding packet counts improves majority-class F1 slightly (significant for most classes on CIC-IDS2017, CSE-CIC-IDS2018 and UWF-ZeekData24, none on UNSW-NB15). Rare-class gains are larger on average but rarely significant; the clear exception is UWF-ZeekData24 "Other" (recall 0.34 to 0.89 for the cascade).
+* **Common-5 vs Common-7 per class** (10 repeats; `results/c5_vs_c7_per_class.md`): adding packet counts improves majority-class F1 slightly (significant for most classes on CIC-IDS2017, CSE-CIC-IDS2018 and UWF-ZeekData24, none on UNSW-NB15). Mean rare-class gains (classes under 1% of test rows) are larger than majority-class gains on UWF-ZeekData24 (F1 +0.087 cascade, +0.084 unified) and CIC-IDS2017 (+0.106 and +0.064), but only a few individual classes are significant (UWF-ZeekData24 "Other", recall 0.34 to 0.89 for the cascade, is the clearest); on UNSW-NB15 there is no difference between rare and majority classes.
 * **Label mapping**: `results/label_mapping_table.md` lists every original label, its mapped category, confidence and train/test counts. The httptunnel and worm mappings remain Low confidence.
 
 ---
